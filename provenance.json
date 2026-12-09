@@ -1,0 +1,1568 @@
+{
+  "schemaVersion": 1,
+  "release": "1.0.15",
+  "publicationStatus": "owner_approved_public_release",
+  "licenceStatus": "MIT_code_CC_BY_4_0_project_owned_assets_only",
+  "entries": [
+    {
+      "category": "hero",
+      "id": "wukong",
+      "version": "1.0.4",
+      "name": "孙悟空",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "bailong",
+      "version": "1.0.2",
+      "name": "小白龙",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "tangseng",
+      "version": "1.0.3",
+      "name": "唐僧",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "change",
+      "version": "1.0.3",
+      "name": "嫦娥",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "guanyin",
+      "version": "1.0.2",
+      "name": "观世音",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "wujing",
+      "version": "1.0.3",
+      "name": "沙悟净",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "nezha",
+      "version": "1.0.3",
+      "name": "哪吒",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "houyi",
+      "version": "1.0.2",
+      "name": "后羿",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "red-boy",
+      "version": "1.0.2",
+      "name": "红孩儿",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "iron-fan",
+      "version": "1.0.4",
+      "name": "铁扇公主",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "scorpion",
+      "version": "1.0.1",
+      "name": "蝎子精",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "yangjian",
+      "version": "1.0.3",
+      "name": "杨戬",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "bajie",
+      "version": "1.0.2",
+      "name": "猪八戒",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "taibai",
+      "version": "1.0.4",
+      "name": "太白金星",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "white-bone",
+      "version": "1.0.1",
+      "name": "白骨精",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "zhenyuan",
+      "version": "1.0.1",
+      "name": "镇元子",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "bull-king",
+      "version": "1.0.2",
+      "name": "牛魔王",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "gold-horn",
+      "version": "0.1.3",
+      "name": "金角大王",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "silver-horn",
+      "version": "0.1.3",
+      "name": "银角大王",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "yellow-wind",
+      "version": "0.1.1",
+      "name": "黄风怪",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "spider",
+      "version": "0.1.1",
+      "name": "蜘蛛精",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "six-ear",
+      "version": "0.1.3",
+      "name": "六耳猕猴",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "green-bull",
+      "version": "0.1.1",
+      "name": "青牛精",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "yellow-brow",
+      "version": "0.1.3",
+      "name": "黄眉大王",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "golden-wing",
+      "version": "0.1.3",
+      "name": "金翅大鹏",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "azure-lion",
+      "version": "0.1.1",
+      "name": "青狮精",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "white-elephant",
+      "version": "0.1.1",
+      "name": "白象精",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "nine-spirit",
+      "version": "0.1.3",
+      "name": "九灵元圣",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "hero",
+      "id": "hundred-eyes",
+      "version": "0.1.3",
+      "name": "百眼魔君",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "traditional mythology subject; first sprite frame visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-iceheart",
+      "version": "1.0.0",
+      "name": "玄冰心",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-starbow",
+      "version": "1.0.0",
+      "name": "碎星弓",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-emberring",
+      "version": "1.0.0",
+      "name": "赤焰戒",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-soulpendant",
+      "version": "1.0.0",
+      "name": "还魂佩",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-spiritorb",
+      "version": "1.0.0",
+      "name": "聚灵珠",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-mountainarmor",
+      "version": "1.0.0",
+      "name": "镇岳甲",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-harmonybell",
+      "version": "1.0.0",
+      "name": "同心铃",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-breakhalberd",
+      "version": "1.0.0",
+      "name": "破军戟",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-cloudboots",
+      "version": "1.0.0",
+      "name": "流云履",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-turtleshield",
+      "version": "1.0.0",
+      "name": "玄武盾",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-moonmirror",
+      "version": "1.0.0",
+      "name": "月华镜",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-soulblade",
+      "version": "1.0.0",
+      "name": "噬魂刃",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-thunderdrum",
+      "version": "1.0.0",
+      "name": "惊雷鼓",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-demonrope",
+      "version": "1.0.0",
+      "name": "缚妖索",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-flamecrown",
+      "version": "1.0.0",
+      "name": "焚天冠",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-springjade",
+      "version": "1.0.0",
+      "name": "回春玉",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-heavencharm",
+      "version": "1.0.0",
+      "name": "天机符",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-frostpendant",
+      "version": "1.0.0",
+      "name": "霜锋佩",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-reboundarmor",
+      "version": "1.0.0",
+      "name": "反震甲",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-sunblade",
+      "version": "1.0.0",
+      "name": "逐日刃",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-tidehalberd",
+      "version": "1.0.1",
+      "name": "破海戟",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "equipment-store",
+      "id": "equipment-corrosionblade",
+      "version": "1.0.0",
+      "name": "蚀甲刃",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-starfall-omen",
+      "version": "1.0.0",
+      "name": "星陨预兆",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-purifying-chime",
+      "version": "1.0.0",
+      "name": "净世清音",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-mirror-echo",
+      "version": "1.0.0",
+      "name": "镜影分身",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-snare-trap",
+      "version": "1.0.0",
+      "name": "天罗缚网",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-war-drum",
+      "version": "1.0.0",
+      "name": "雷鸣战鼓",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-armor-break",
+      "version": "1.0.0",
+      "name": "断岳重击",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-shadow-exchange",
+      "version": "1.0.0",
+      "name": "幽影换位",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-soul-harvest",
+      "version": "1.0.0",
+      "name": "噬魂收割",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-orbit-blades",
+      "version": "1.0.0",
+      "name": "百刃剑阵",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-moon-resonance",
+      "version": "1.0.0",
+      "name": "月轮回响",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-thunder-lattice",
+      "version": "1.0.0",
+      "name": "雷狱连锁",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-soul-bond",
+      "version": "1.0.0",
+      "name": "双生契约",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-ember-mark",
+      "version": "1.0.0",
+      "name": "烬印传火",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-earth-bulwark",
+      "version": "1.0.0",
+      "name": "磐岩反震",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-lotus-sanctum",
+      "version": "1.0.0",
+      "name": "莲灯续命",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-frost-path",
+      "version": "1.0.0",
+      "name": "霜痕封路",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-star-mirror",
+      "version": "1.0.0",
+      "name": "星镜折光",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-titan-fury",
+      "version": "1.0.0",
+      "name": "巨神战意",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-time-rewind",
+      "version": "1.0.0",
+      "name": "时砂逆流",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-returning-blade",
+      "version": "1.0.0",
+      "name": "赤羽回锋",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-spin-dash",
+      "version": "1.0.0",
+      "name": "旋影破阵",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-singularity",
+      "version": "1.0.0",
+      "name": "万象归墟",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "reinforcement-store",
+      "id": "augment-shatterseal",
+      "version": "1.0.0",
+      "name": "碎铠印",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed reinforcement; identifier/definition reviewed, FX/SFX full audit pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-dinghai",
+      "version": "1.0.0",
+      "name": "定海棍",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-soulflag",
+      "version": "1.0.0",
+      "name": "招魂幡",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-xuntian",
+      "version": "1.0.0",
+      "name": "巡天靴",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-juxing",
+      "version": "1.0.0",
+      "name": "聚星盘",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-springorder",
+      "version": "1.0.0",
+      "name": "春风令",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-guardseal",
+      "version": "1.0.0",
+      "name": "护军印",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-thunderorder",
+      "version": "1.0.0",
+      "name": "惊雷令",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-frostbell",
+      "version": "1.0.0",
+      "name": "寒霜铃",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-skyscreen",
+      "version": "1.0.0",
+      "name": "天幕伞",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-lightwheel",
+      "version": "1.0.0",
+      "name": "流光轮",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-breakwardrum",
+      "version": "1.0.0",
+      "name": "破阵鼓",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "commander-equipment-store",
+      "id": "commander-yuanlamp",
+      "version": "1.0.0",
+      "name": "聚元灯",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-designed commander item; icon visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "augment-effects-store",
+      "id": "side-by-side",
+      "version": "1.0.0",
+      "name": "并肩出阵",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-defined gameplay effect; rights approval pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "augment-effects-store",
+      "id": "light-cavalry",
+      "version": "1.0.0",
+      "name": "轻骑先行",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-defined gameplay effect; rights approval pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "augment-effects-store",
+      "id": "emergency-supplies",
+      "version": "1.0.0",
+      "name": "应急补给",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-defined gameplay effect; rights approval pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "augment-effects-store",
+      "id": "formation-echo",
+      "version": "1.0.0",
+      "name": "连阵回响",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-defined gameplay effect; rights approval pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "augment-effects-store",
+      "id": "prepared-supplies",
+      "version": "1.0.1",
+      "name": "预备物资",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "project-defined gameplay effect; rights approval pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "sky-water-stairs-portrait",
+      "version": "1.0.0",
+      "name": "垂天水阶",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "beast-lantern-cavern-portrait",
+      "version": "1.0.0",
+      "name": "兽灯古窟",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "mist-temple-portrait",
+      "version": "1.0.0",
+      "name": "云雾古寺",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "wukong-cloud-palace-portrait",
+      "version": "1.0.0",
+      "name": "齐天云宫",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "moon-palace-portrait",
+      "version": "1.0.0",
+      "name": "嫦娥月宫",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "flaming-mountain-portrait",
+      "version": "1.0.0",
+      "name": "火焰山",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "east-sea-palace-portrait",
+      "version": "1.0.0",
+      "name": "东海龙宫",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "nezha-lotus-flame-portrait",
+      "version": "1.0.0",
+      "name": "哪吒莲火",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "iron-fan-portrait",
+      "version": "1.0.0",
+      "name": "铁扇公主·风火芭蕉",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "guanyin-portrait",
+      "version": "1.0.0",
+      "name": "观世音·莲台净海",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "white-bone-portrait",
+      "version": "1.0.0",
+      "name": "白骨精·幽骨花庭",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; thumbnail visually reviewed",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "mist-temple",
+      "version": "1.0.0",
+      "name": "云雾古寺",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; full artwork review pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    },
+    {
+      "category": "background",
+      "id": "wukong-cloud-palace",
+      "version": "1.0.0",
+      "name": "齐天云宫",
+      "rightsStatus": "unconfirmed",
+      "candidateSelection": "selected scenic or mythology-related backdrop; full artwork review pending",
+      "source": "project asset/definition release; exact authorship and redistribution permission pending owner confirmation",
+      "reviewRequired": [
+        "authorship/creation evidence",
+        "reference/source and tool terms",
+        "redistribution licence",
+        "full asset review"
+      ]
+    }
+  ]
+}

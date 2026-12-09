@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "beast-lantern-cavern-portrait",
+  "name": "兽灯古窟",
+  "category": "高清场景",
+  "collection": "scenes",
+  "orientation": "portrait",
+  "version": "1.0.0",
+  "status": "ready",
+  "description": "青铜兽面灯盏与古祭窟",
+  "width": 941,
+  "height": 1672,
+  "aspectRatio": "9:16",
+  "recommendedViewportAspectRatio": "9:16",
+  "fitPolicy": "contain-with-blurred-edges",
+  "heroId": null,
+  "artStyle": "hd-illustration",
+  "recommendedOverlayOpacity": 0.1,
+  "manifestUrl": "/api/backgrounds/beast-lantern-cavern-portrait/1.0.0",
+  "image": {
+    "url": "/api/backgrounds/beast-lantern-cavern-portrait/1.0.0/image.png",
+    "bytes": 2523746,
+    "sha256": "92223ee17a7df994547111516ef8878c99fdfda06e1e786c633db2df5bce4e2c",
+    "contentType": "image/png"
+  },
+  "thumbnail": {
+    "url": "/api/backgrounds/beast-lantern-cavern-portrait/1.0.0/thumb.webp",
+    "bytes": 25310,
+    "sha256": "0b7874583668d8d06103ade050d1831f198ddd65d8c16fdf2cd17bfc97804832",
+    "contentType": "image/webp"
+  },
+  "previewUrl": "/backgrounds",
+  "downloadUrl": "/api/backgrounds/beast-lantern-cavern-portrait/1.0.0/image.png"
+}

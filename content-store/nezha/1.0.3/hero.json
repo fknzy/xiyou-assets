@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "id": "nezha",
+  "name": "哪吒",
+  "version": "1.0.3",
+  "status": "prototype",
+  "modelId": "nezha",
+  "modelVersion": "1.0.0",
+  "role": "战士",
+  "materials": [
+    "哪",
+    "吒"
+  ],
+  "summonThreshold": 4,
+  "stats": {
+    "hp": 650,
+    "armor": 15,
+    "attack": 41,
+    "interval": 1.1,
+    "range": 1.4,
+    "speed": 1.65,
+    "maxEnergy": 100,
+    "energyPerAttack": 25
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "flame-thrust",
+          "attach": "caster",
+          "orient": "target"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "pierce",
+      "name": "火尖突",
+      "type": "active",
+      "description": "满能量，向1.4格内最近敌人突刺；前方长3格宽1.6格内全体敌人各受185%攻击伤害，其中50%直接扣血，不受护盾和护甲保护；自身恢复160%攻击力生命。每次普攻恢复25能量。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "frontalRect",
+        "facing": "nearestEnemy",
+        "primaryRange": 1.4,
+        "length": 3,
+        "width": 1.6,
+        "sort": [
+          "distance",
+          "id"
+        ],
+        "team": "enemy"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 1.85,
+          "bypass": 0.5
+        },
+        {
+          "op": "heal",
+          "target": "caster",
+          "multiplier": 1.6
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "flame-thrust",
+            "attach": "caster",
+            "orient": "target",
+            "rotate": "castDirection"
+          },
+          {
+            "event": "onHit",
+            "effect": "flame-impact",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-pierce-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-pierce-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "combo",
+      "name": "连环枪",
+      "type": "passive",
+      "description": "连续攻击同一目标3次，追加50%攻击伤害并恢复自身100%攻击力的生命；切换目标重置连续计数。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 3,
+        "sameTarget": true
+      },
+      "selector": {
+        "type": "currentEnemy",
+        "range": "stats.range"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 0.5,
+          "requiresAlive": true
+        },
+        {
+          "op": "heal",
+          "target": "caster",
+          "multiplier": 1
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onHit",
+            "effect": "triple-strike",
+            "attach": "target",
+            "orient": "casterToTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-combo-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "breakShield",
+      "name": "破甲",
+      "type": "passive",
+      "description": "普攻前目标有盾或护甲且存活时，追加65%攻击的无视护甲伤害，其中25%直接扣血不受护盾保护。对每个目标独立冷却4秒。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "cooldown": 4,
+        "cooldownScope": "target",
+        "condition": "hadShieldOrArmor"
+      },
+      "selector": {
+        "type": "currentEnemy",
+        "range": "stats.range"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 0.65,
+          "armorPierce": 1,
+          "requiresAlive": true,
+          "bypass": 0.25
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onHit",
+            "effect": "armor-crack",
+            "attach": "target"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-break-shield-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "flame-thrust",
+      "file": "flame-thrust.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.28,
+      "fps": 42.857142857142854,
+      "loop": false,
+      "anchor": {
+        "x": 0.15,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.53,
+        "height": 1.6
+      },
+      "sha256": "ab051ea7b39f794047a198caee122ec0083ca4f91c7981623da2ba9ba125788a"
+    },
+    {
+      "id": "flame-impact",
+      "file": "flame-impact.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.95,
+        "height": 0.95
+      },
+      "sha256": "5f7a95c6341ac4d68e8c3026070035dbd52462de6c9206c14e6e01fced6c0b56"
+    },
+    {
+      "id": "triple-strike",
+      "file": "triple-strike.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.3,
+      "fps": 40,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.9,
+        "height": 0.9
+      },
+      "sha256": "48e2c74ea8eaa0945edccef3cb5abb059396f5bbc2bf2f77fb4d39b6ddec5bb9"
+    },
+    {
+      "id": "armor-crack",
+      "file": "armor-crack.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.42,
+      "fps": 28.571428571428573,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.85,
+        "height": 0.85
+      },
+      "sha256": "9992979857af156d2a0d011d39cf008bef84c6744904fb6979c08849ce9c3b2f"
+    }
+  ],
+  "preview": {
+    "engine": "flame_combo_v1",
+    "gameplayNote": "火尖突单目标，直接生命伤害与普通部分分开；破甲并非永久降甲，仍可被护盾吸收。各特效独立定位，不固定目标距离。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "nezha",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/nezha/1.0.0",
+    "downloadUrl": "/api/audio/heroes/nezha/1.0.0/download",
+    "sha256": "c701cd327a6a9eeb4fdfac56e55dc649538913b79c8d7ebd7cb811a3515ce455"
+  }
+}

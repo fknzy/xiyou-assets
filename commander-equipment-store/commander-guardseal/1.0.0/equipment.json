@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-guardseal",
+  "name": "护军印",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "召唤强化",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "summonArmorFlat": 8
+  },
+  "description": "召唤护甲+8。正常棋盘召唤成功赋予12%最大HP护盾，持续4秒。复制体不计。",
+  "skill": {
+    "id": "guardseal-skill",
+    "name": "护军灵印",
+    "type": "automatic",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-guardseal",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "shieldMaxHpRatio": 0.12,
+      "duration": 4
+    }
+  },
+  "icon": {
+    "id": "guardseal-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-guardseal/1.0.0/icons/icon.png",
+    "bytes": 4115,
+    "sha256": "fbc20539cd27194231c08f7a39aeea8ded694c8b21d420a8239b8287414ff24e",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "guardseal-shield",
+      "file": "guardseal-shield.png",
+      "url": "/api/commander-equipment/commander-guardseal/1.0.0/effects/guardseal-shield.png",
+      "bytes": 303860,
+      "sha256": "37544cde4ba51f8f6233773d3d800f528db7bf540a13f82a5a11fba773f38c7a",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 30,
+      "duration": 0.8,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.8,
+        "height": 1.8
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "guardseal-sfx",
+      "file": "guardseal.mp3",
+      "url": "/api/commander-equipment/commander-guardseal/1.0.0/sounds/guardseal.mp3",
+      "bytes": 4581,
+      "sha256": "256bf3ad973f528c4ff4d42768846597bc1123da13c5d6b568db1ac7e8ea388d",
+      "contentType": "audio/mpeg",
+      "duration": 0.7,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-guardseal/1.0.0/implementation",
+    "bytes": 1637,
+    "sha256": "3f5d8f1b4581ad103fc511e8a557c10422f866951f0620d406244f774a312992",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/guardseal",
+  "downloadUrl": "/api/commander-equipment/commander-guardseal/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-guardseal/1.0.0"
+}

@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "id": "tangseng",
+  "name": "唐僧",
+  "version": "1.0.3",
+  "status": "prototype",
+  "modelId": "tangseng",
+  "modelVersion": "1.0.0",
+  "role": "辅助",
+  "materials": [
+    "唐",
+    "僧"
+  ],
+  "summonThreshold": 7,
+  "stats": {
+    "hp": 680,
+    "armor": 12,
+    "attack": 32,
+    "interval": 1.05,
+    "range": 3.45,
+    "speed": 1.38,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "projectile": {
+        "effect": "scripture-orb",
+        "speed": 8,
+        "attach": "target",
+        "visualOnly": true
+      },
+      "events": [
+        {
+          "event": "onVisualImpact",
+          "effect": "purify-burst",
+          "attach": "target",
+          "offsetWorld": {
+            "y": -0.25
+          }
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "purify",
+      "name": "诵经净障",
+      "type": "active",
+      "description": "满能量时，为5格内最多4名友方英雄（含自身）优先净化负面状态，每人最多清除2种，并在6秒内抵挡下一次冻结、中毒或减速。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "nearbyAlly",
+        "radius": 5,
+        "limit": 4,
+        "includeSelf": true,
+        "sort": [
+          "hasAfflictionDesc",
+          "hpRatioAsc",
+          "id"
+        ],
+        "heroOnly": true
+      },
+      "effects": [
+        {
+          "op": "remove_status",
+          "target": "selected",
+          "priority": [
+            "freeze",
+            "poison",
+            "slow"
+          ],
+          "limit": 2
+        },
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "purifyWard",
+            "duration": 6,
+            "stacking": "refresh",
+            "charges": 1,
+            "blocks": [
+              "freeze",
+              "poison",
+              "slow"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "scripture-cast",
+            "attach": "caster"
+          },
+          {
+            "event": "onCleanse",
+            "effect": "purify-burst",
+            "attach": "eachTarget",
+            "offsetWorld": {
+              "y": -0.35
+            }
+          },
+          {
+            "event": "status_active",
+            "status": "purifyWard",
+            "effect": "ward-shell",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "consumed_or_expired"
+          },
+          {
+            "event": "onConsume",
+            "status": "purifyWard",
+            "effect": "ward-break",
+            "attach": "eachTarget",
+            "offsetWorld": {
+              "y": -0.35
+            }
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-purify-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-purify-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "ward",
+      "name": "护经",
+      "type": "passive",
+      "description": "每3次普攻命中，为5格内生命比例最低的最多2名友方英雄（含自身）护持5秒，下一次受到伤害降低45%后消耗。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 3
+      },
+      "selector": {
+        "type": "nearbyAlly",
+        "radius": 5,
+        "limit": 2,
+        "includeSelf": true,
+        "sort": [
+          "hpRatioAsc",
+          "id"
+        ],
+        "heroOnly": true
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "damageWard",
+            "duration": 5,
+            "stacking": "refresh",
+            "charges": 1,
+            "damageReduction": 0.45
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "damageWard",
+            "effect": "ward-shell",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "consumed_or_expired"
+          },
+          {
+            "event": "onConsume",
+            "status": "damageWard",
+            "effect": "ward-break",
+            "attach": "eachTarget",
+            "offsetWorld": {
+              "y": -0.35
+            }
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-ward-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "scripture-cast",
+      "file": "scripture-cast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.3,
+      "fps": 40.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.73
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "sha256": "90e2fa48ad2dff481c35886caf8bc63653c305f1da0cc1b47322ddb41007e221"
+    },
+    {
+      "id": "purify-burst",
+      "file": "purify-burst.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.4,
+      "fps": 30.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.95,
+        "height": 0.95
+      },
+      "sha256": "35b9bf686212e71139cf740ec8f00ff78d2798ca73e02d60a3401b27e430e699"
+    },
+    {
+      "id": "ward-shell",
+      "file": "ward-shell.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.91
+      },
+      "worldSize": {
+        "width": 0.95,
+        "height": 1.16
+      },
+      "sha256": "5ce7c606ec1d5671e936a2c73cddec99de1fdd6f479b01676c85b52cb0a5986a"
+    },
+    {
+      "id": "ward-break",
+      "file": "ward-break.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.0,
+        "height": 1.0
+      },
+      "sha256": "2d738dd9cc6eae7191eb40ea5071f0ca7281943b386b5f91b7923f5597ccb1de"
+    },
+    {
+      "id": "scripture-orb",
+      "file": "scripture-orb.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.8,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.65,
+        "height": 0.3
+      },
+      "sha256": "3354361dae2fbad3b8a969b19f7304d02cf6ad55a177d1e0740d124bdc130813"
+    }
+  ],
+  "preview": {
+    "engine": "support_ward_v1",
+    "critical": false,
+    "gameplayNote": "诵经净障和护经是两种独立状态，使用同一个单单位护盾图集；多个目标动态创建相同资源的实例，按各自状态消耗或到期。普攻伤害按旧核心立即结算，弹道仅为独立表现。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "tangseng",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/tangseng/1.0.0",
+    "downloadUrl": "/api/audio/heroes/tangseng/1.0.0/download",
+    "sha256": "d40aa9eaf4131c3c4d106852266d32e4a5ac19df40729a1d2856b37387270d29"
+  }
+}

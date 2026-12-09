@@ -1,0 +1,25 @@
+{
+  "id": "side-by-side",
+  "key": "并肩出阵",
+  "name": "并肩出阵",
+  "description": "新召唤的小兵生命 +8%；新召唤的英雄获得最大生命 10% 的护盾。",
+  "version": "1.0.0",
+  "hostContractVersion": "1",
+  "type": "config",
+  "modifiers": [
+    {
+      "field": "summonHpBonus",
+      "amount": 0.08,
+      "when": {
+        "kind": "troop"
+      }
+    },
+    {
+      "field": "summonHeroShieldRatio",
+      "amount": 0.1,
+      "when": {
+        "kind": "hero"
+      }
+    }
+  ]
+}

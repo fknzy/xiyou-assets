@@ -1,0 +1,31 @@
+{
+  "heroId": "guanyin",
+  "name": "观世音",
+  "version": "1.0.2",
+  "manifestUrl": "/api/content/heroes/guanyin/1.0.2",
+  "definitionSha256": "7c35794f5538d2effcbc0e44068a67a96400ebabdf5a56f0fa60c95e8fd30284",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "heal",
+      "name": "净瓶普渡",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "nectar",
+      "name": "甘露",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "energy",
+      "name": "点化",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

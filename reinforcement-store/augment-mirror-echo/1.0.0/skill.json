@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-mirror-echo",
+  "name": "镜影分身",
+  "version": "1.0.0",
+  "category": "普攻联动",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "镜影跟随本体6秒，每次成功普攻后0.35秒对该次主目标追加45%攻击力伤害，继承本次暴击与实际倍率，不触发普攻或递归。最多3次，目标死亡则回声消散，最后回声结算或持续结束后冷却14秒。",
+  "rules": {
+    "type": "delayedBasicAttackEcho",
+    "duration": 6,
+    "echoDelay": 0.35,
+    "echoMultiplier": 0.45,
+    "maxEchoes": 3,
+    "cooldown": 14,
+    "cooldownStarts": "onEchoesSettledOrDurationIncludingPending",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "inheritCritical": true,
+    "dedupeAttackId": true,
+    "echoTriggersBasicAttack": false,
+    "targetDeathPolicy": "miss",
+    "visualOnlyClone": true
+  },
+  "presentation": {
+    "summon": "augment-mirror-echo-summon",
+    "aura": "augment-mirror-echo-aura",
+    "queue": "augment-mirror-echo-queue",
+    "echo": "augment-mirror-echo-echo",
+    "critical": "augment-mirror-echo-critical",
+    "shatter": "augment-mirror-echo-shatter"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-mirror-echo-summon",
+      "file": "augment-mirror-echo-summon.png",
+      "bytes": 636139,
+      "sha256": "ec8ad80c9f6770c4d1455a79d6f7d454500389dd889e80895025ea6ec71b37e9",
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/effects/augment-mirror-echo-summon.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-mirror-echo-aura",
+      "file": "augment-mirror-echo-aura.png",
+      "bytes": 681432,
+      "sha256": "ffcd36ff9fb2ee26d519cfb74cb61578b1fe847dd9675f5890197ee5c3701a0c",
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/effects/augment-mirror-echo-aura.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 4,
+      "frames": 32,
+      "fps": 24,
+      "duration": 1.3333333333333333,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-mirror-echo-queue",
+      "file": "augment-mirror-echo-queue.png",
+      "bytes": 188419,
+      "sha256": "3b1e2ad3e2c459d8fff60013b67cf161ba0ff7337bbbce4463bd007744638784",
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/effects/augment-mirror-echo-queue.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 11,
+      "fps": 30,
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.68,
+        "height": 0.68
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-mirror-echo-echo",
+      "file": "augment-mirror-echo-echo.png",
+      "bytes": 268038,
+      "sha256": "47060101bcdca173bbd1cc8a1dd008bd6a789162b93ce8b01246bf896e1bfc31",
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/effects/augment-mirror-echo-echo.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 14,
+      "fps": 30,
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.9,
+        "height": 1.9
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-mirror-echo-critical",
+      "file": "augment-mirror-echo-critical.png",
+      "bytes": 289297,
+      "sha256": "49c5a7e263541953943c206f4b67eec4466e4af4b5e09de379684dd5cc9d2227",
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/effects/augment-mirror-echo-critical.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 14,
+      "fps": 30,
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.15,
+        "height": 2.15
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-mirror-echo-shatter",
+      "file": "augment-mirror-echo-shatter.png",
+      "bytes": 217394,
+      "sha256": "a4563cc87896c1f9fa8e064a709139e48a2390d35b6d9abd95dc873597995a00",
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/effects/augment-mirror-echo-shatter.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.55,
+        "height": 1.55
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-mirror-echo-summon",
+      "file": "augment-mirror-echo-summon.mp3",
+      "bytes": 6957,
+      "sha256": "fd25c431fbb664b2c07e01b885742ce2ca45d918c8007db78d88695f4fef6e6c",
+      "event": "summon",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.52,
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/sounds/augment-mirror-echo-summon.mp3"
+    },
+    {
+      "id": "augment-mirror-echo-queue",
+      "file": "augment-mirror-echo-queue.mp3",
+      "bytes": 3501,
+      "sha256": "046c99d1b69c857be215499963c38f7e32679ac45cf7d8e724b60e652d467fd0",
+      "event": "queue",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.24,
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/sounds/augment-mirror-echo-queue.mp3"
+    },
+    {
+      "id": "augment-mirror-echo-echo",
+      "file": "augment-mirror-echo-echo.mp3",
+      "bytes": 3933,
+      "sha256": "2f26c6453855a8ab6fb5d8c873f01a4016a86c3a4d72277d6e605b2caa50604a",
+      "event": "echo",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.28,
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/sounds/augment-mirror-echo-echo.mp3"
+    },
+    {
+      "id": "augment-mirror-echo-critical",
+      "file": "augment-mirror-echo-critical.mp3",
+      "bytes": 5229,
+      "sha256": "9dc7fcc1f9301fdda6cf60ddbd874200959e6a32ec0a098ce9586cb091f46503",
+      "event": "critical",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.38,
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/sounds/augment-mirror-echo-critical.mp3"
+    },
+    {
+      "id": "augment-mirror-echo-shatter",
+      "file": "augment-mirror-echo-shatter.mp3",
+      "bytes": 5661,
+      "sha256": "3c2c03d9bccf6db10c3fb7a1be98ef16b33e02c4d4b8824eee754e3bd044d5ed",
+      "event": "shatter",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.42,
+      "url": "/api/reinforcements/augment-mirror-echo/1.0.0/sounds/augment-mirror-echo-shatter.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-mirror-echo/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-mirror-echo/1.0.0/download",
+  "previewUrl": "/reinforcements/mirror-echo",
+  "implementationUrl": "/api/reinforcements/augment-mirror-echo/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "6a60d433a434f961b01124273acfea19d797025a0af40ec2b27639d9745af625",
+    "url": "/api/reinforcements/augment-mirror-echo/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

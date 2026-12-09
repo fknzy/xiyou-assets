@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "hero-azure-lion",
+  "version": "0.1.1",
+  "category": "hero",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/content/heroes/azure-lion/0.1.1",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "8d465c81f57cd352cf0698a4386055c6bb7ef591561442f6fb8adb9ce982cdee",
+      "bytes": 7905
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "7571a2b6bc88cd16b8062fd44e9f4d7c3ffcde14e2676c0a0e2afeaadb0d42d4",
+      "bytes": 12204
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "723704ff7414d6e28019f61daf3d8626cd40f6dc50e67d146ba2eb82a9a6f20c",
+      "bytes": 192
+    }
+  ],
+  "heroId": "azure-lion",
+  "definitionSha256": "8d465c81f57cd352cf0698a4386055c6bb7ef591561442f6fb8adb9ce982cdee",
+  "package": {
+    "url": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/download",
+    "sha256": "8195114547a51214b26787764e251fa8ac0b11e619a02980a913914972976d67",
+    "bytes": 7030,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/manifest"
+}

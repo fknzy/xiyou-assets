@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "id": "scorpion",
+  "name": "蝎子精",
+  "version": "1.0.1",
+  "status": "prototype",
+  "modelId": "scorpion",
+  "modelVersion": "1.0.0",
+  "role": "刺客",
+  "materials": [
+    "蝎",
+    "子",
+    "精"
+  ],
+  "summonThreshold": 36,
+  "stats": {
+    "hp": 630,
+    "armor": 10,
+    "attack": 50,
+    "interval": 0.95,
+    "range": 1.45,
+    "speed": 2.25,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "scorpion-slash",
+          "attach": "caster",
+          "orient": "target"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "venomSting",
+      "name": "倒马毒桩",
+      "type": "active",
+      "description": "对当前射程内敌人造成160%攻击伤害；目标仍存活且有自己的淬毒时额外结算一次该状态伤害，不消耗状态、不重置下次结算。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "currentEnemy",
+        "range": "stats.range"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 1.6
+        },
+        {
+          "op": "trigger_status_tick",
+          "target": "selected",
+          "status": "venom",
+          "source": "caster",
+          "keepSchedule": true,
+          "requiresAlive": true
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "sting-strike",
+            "attach": "caster",
+            "orient": "target"
+          },
+          {
+            "event": "onStatusTick",
+            "effect": "curse-tick",
+            "attach": "target"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-venom-sting-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-venom-sting-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "venom",
+      "name": "淬毒",
+      "type": "passive",
+      "description": "连续攻击同一目标3次，给予独立4秒游戏状态，每秒20%攻击伤害；重复触发刷新持续时间，保留原下一次结算时点，按施法者独立记录。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 3,
+        "sameTarget": true
+      },
+      "selector": {
+        "type": "currentEnemy"
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "requiresAlive": true,
+          "status": {
+            "id": "venom",
+            "duration": 4,
+            "tickInterval": 1,
+            "tickDamageMultiplier": 0.2,
+            "stacking": "refreshPerSource",
+            "preserveTickSchedule": true,
+            "blockedBy": "purifyWard"
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "venom",
+            "effect": "curse-mark",
+            "attach": "eachTarget",
+            "offsetWorld": {
+              "y": -0.82
+            },
+            "loop": true,
+            "stop": "expired_or_cleansed"
+          },
+          {
+            "event": "onStatusTick",
+            "effect": "curse-tick",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-venom-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "scorpion-slash",
+      "file": "scorpion-slash.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.3,
+      "fps": 40.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.3,
+        "height": 1.3
+      },
+      "sha256": "5ab765b5189ae7757cd0df540755ec04dee03d252936b490cf25fdf09d2bf66c"
+    },
+    {
+      "id": "sting-strike",
+      "file": "sting-strike.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.3,
+      "fps": 40.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.12,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.7,
+        "height": 0.65
+      },
+      "sha256": "fb6096062511a79fda76e0d8fe3faa7d8a5a5753b3a49dd2f58257c3ce62fcc8"
+    },
+    {
+      "id": "curse-mark",
+      "file": "curse-mark.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.9,
+      "fps": 13.333333333333332,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.55,
+        "height": 0.55
+      },
+      "sha256": "9ef6b1be76dd3d9e80e344adbf6430acc329005cdade283c6c3612fcb2843782"
+    },
+    {
+      "id": "curse-tick",
+      "file": "curse-tick.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.4,
+      "fps": 30.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.85,
+        "height": 0.85
+      },
+      "sha256": "4bc3b4e3d238bfe5f804c17314aaa08e13255d1eaa7a059f633559e17a6dddf3"
+    }
+  ],
+  "preview": {
+    "engine": "scorpion_status_v1",
+    "gameplayNote": "独立头顶状态图标与单目标跳伤特效，多个单位可分别保留状态。主动仅额外结算自己的标记，不改变后续每秒结算节奏。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "scorpion",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/scorpion/1.0.0",
+    "downloadUrl": "/api/audio/heroes/scorpion/1.0.0/download",
+    "sha256": "259e636cfb6a7a0e8cd90feb588e213fa222da4efe3ea302fd7da69914988d96"
+  }
+}

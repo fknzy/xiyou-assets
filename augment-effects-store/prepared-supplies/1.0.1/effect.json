@@ -1,0 +1,21 @@
+{
+  "id": "prepared-supplies",
+  "key": "预备物资",
+  "name": "预备物资",
+  "description": "选中时立即获得 20 灵石和 1 张拓阵令。",
+  "version": "1.0.1",
+  "hostContractVersion": "1",
+  "type": "config",
+  "events": {
+    "selected": [
+      {
+        "op": "gainGold",
+        "amount": 20
+      },
+      {
+        "op": "gainExpansion",
+        "amount": 1
+      }
+    ]
+  }
+}

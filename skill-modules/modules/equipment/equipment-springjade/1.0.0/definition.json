@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-springjade",
+  "name": "回春玉",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "生存·周期恢复",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "maxHpFlat": 200
+  },
+  "description": "生命+200。每5秒为自身恢复最大生命的5%，仅受伤且存活时结算，满血跳过但周期不重置。",
+  "skill": {
+    "id": "springjade-passive",
+    "name": "回春",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-springjade"
+    },
+    "rules": {
+      "interval": 5,
+      "maxHpRatio": 0.05,
+      "battleClockAnchor": 0,
+      "skipAtFullHealth": true,
+      "noResurrection": true,
+      "triggerBasicAttack": false
+    }
+  },
+  "icon": {
+    "id": "equipment-springjade-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-springjade/1.0.0/icons/icon.png",
+    "bytes": 19651,
+    "sha256": "c3a03a354cfd71331f9440fb262e180d2b2b658900d344c4d4c648a81dd698f9",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-springjade-bloom",
+      "file": "equipment-springjade-bloom.png",
+      "url": "/api/equipment/equipment-springjade/1.0.0/effects/equipment-springjade-bloom.png",
+      "bytes": 581470,
+      "sha256": "e40717c5859b3d37bf81afe47e85b91e61f94726fa2f879a70324ba72502b94c",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 21,
+      "fps": 30,
+      "duration": 0.7,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.2,
+        "height": 2.2
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-springjade-restore",
+      "file": "equipment-springjade-restore.png",
+      "url": "/api/equipment/equipment-springjade/1.0.0/effects/equipment-springjade-restore.png",
+      "bytes": 256888,
+      "sha256": "13428a69fbc65ffc2d55f0bdcfad235b9d9109a9a3289edf4b9353d3cbb63734",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-springjade-restore",
+      "file": "equipment-springjade-restore.mp3",
+      "url": "/api/equipment/equipment-springjade/1.0.0/sounds/equipment-springjade-restore.mp3",
+      "bytes": 8685,
+      "sha256": "279c20d8f7314b9dc1aea2b110dc89b1bc2011fea0c1d0dc0808431cfaed03e0",
+      "contentType": "audio/mpeg",
+      "event": "restore",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.68
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-springjade/1.0.0/implementation",
+    "bytes": 1773,
+    "sha256": "2b19332fff24b2ecba4f6786bdf08be51b4cd5dce8d5a37163ef12978004165c",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-springjade/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-springjade/1.0.0/download",
+  "previewUrl": "/equipment/springjade"
+}

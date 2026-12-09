@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.15",
+  "coreVersion": "1.0.0",
+  "hostProtocolVersion": "1.4.0",
+  "heroCount": 29,
+  "scriptHeroCount": 6,
+  "equipmentCount": 22,
+  "reinforcementCount": 23,
+  "heroRoutesUrl": "/api/skill-content/1.0.15/hero-routes",
+  "heroRoutesSha256": "9e66ffcf98984227ab64e2c97956c5bd6eab7636ffd9db6095e30343168e1e1d",
+  "modules": [
+    {
+      "id": "hero-yellow-brow",
+      "version": "0.1.3",
+      "category": "hero",
+      "manifestUrl": "/api/skill-content/modules/hero/hero-yellow-brow/0.1.3/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/hero/hero-yellow-brow/0.1.3/download",
+        "sha256": "d7acdd14918a27937737c38dab97aec7eaa0bbc93b7a6b177766c3f333c9d407",
+        "bytes": 6933,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "hero-golden-wing",
+      "version": "0.1.3",
+      "category": "hero",
+      "manifestUrl": "/api/skill-content/modules/hero/hero-golden-wing/0.1.3/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/hero/hero-golden-wing/0.1.3/download",
+        "sha256": "eb3c63634c478c722201461df77831ed1c65931c2e415cdae9e121a60236fb57",
+        "bytes": 7221,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "hero-azure-lion",
+      "version": "0.1.1",
+      "category": "hero",
+      "manifestUrl": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/download",
+        "sha256": "8195114547a51214b26787764e251fa8ac0b11e619a02980a913914972976d67",
+        "bytes": 7030,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "hero-white-elephant",
+      "version": "0.1.1",
+      "category": "hero",
+      "manifestUrl": "/api/skill-content/modules/hero/hero-white-elephant/0.1.1/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/hero/hero-white-elephant/0.1.1/download",
+        "sha256": "620d40d22f00c2c76306a24c09a5f4690ec38d4c10a2642ea42ccf44e69b804e",
+        "bytes": 6994,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "hero-nine-spirit",
+      "version": "0.1.3",
+      "category": "hero",
+      "manifestUrl": "/api/skill-content/modules/hero/hero-nine-spirit/0.1.3/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/hero/hero-nine-spirit/0.1.3/download",
+        "sha256": "6cce993a43abed346d40b3236a6fc709422173653e07895d4471e68bfcd75667",
+        "bytes": 7091,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "hero-hundred-eyes",
+      "version": "0.1.3",
+      "category": "hero",
+      "manifestUrl": "/api/skill-content/modules/hero/hero-hundred-eyes/0.1.3/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/hero/hero-hundred-eyes/0.1.3/download",
+        "sha256": "c072b0123a1b138f2c59d63bb2e3a7685024c1686e55e17917ac648175920fce",
+        "bytes": 7160,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-breakhalberd",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-breakhalberd/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-breakhalberd/1.0.0/download",
+        "sha256": "5b58af5490f1a1a4a3397974a359b336fe77898baecce6d8882113d5b5281746",
+        "bytes": 3402,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-cloudboots",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-cloudboots/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-cloudboots/1.0.0/download",
+        "sha256": "1515cb741bfa6de8fe732738c1878dc7ce116b701218474550454647964c55c5",
+        "bytes": 4242,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-demonrope",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-demonrope/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-demonrope/1.0.0/download",
+        "sha256": "10d14ac596640dc56b041edbe87eb1b4e85e8fd78fe5c647add435b63a2a7a4f",
+        "bytes": 3999,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-emberring",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-emberring/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-emberring/1.0.0/download",
+        "sha256": "7b08e13fa005395a19e0465fbaff023cc4f3778889841419fa89de735349e086",
+        "bytes": 4558,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-flamecrown",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-flamecrown/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-flamecrown/1.0.0/download",
+        "sha256": "fea5ef669d778a98b94fc2eff0b326aeeaf4b3ef6860d5454f35339d63ce8414",
+        "bytes": 4165,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-frostpendant",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-frostpendant/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-frostpendant/1.0.0/download",
+        "sha256": "5e9963df51ced9dec95b028a1d394e484ae376648f2c4685d69244c84b041efc",
+        "bytes": 2873,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-harmonybell",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-harmonybell/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-harmonybell/1.0.0/download",
+        "sha256": "4d3e183ebe6ee6c487423c54661e7471d735d8a263f75b9a5e324e768c1cf0e5",
+        "bytes": 4338,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-heavencharm",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-heavencharm/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-heavencharm/1.0.0/download",
+        "sha256": "0d1655553c5c536ad92258697b5614c8df171680f554022fdebe1976a4604fe7",
+        "bytes": 3819,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-iceheart",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-iceheart/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-iceheart/1.0.0/download",
+        "sha256": "0e46d1c89749ba812376f6d40f9b98f18eacf7c982cf18cf43af2abcfdeb1352",
+        "bytes": 4292,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-moonmirror",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-moonmirror/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-moonmirror/1.0.0/download",
+        "sha256": "ac3856d31f9d3a29bde3751640e01d38ce64cb54514caf2a0453b58ff66e6bac",
+        "bytes": 3832,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-mountainarmor",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-mountainarmor/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-mountainarmor/1.0.0/download",
+        "sha256": "4649beb4e9bca0f872c18eeb37e089d0e1955dd85f31151f05412a9266893988",
+        "bytes": 3935,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-reboundarmor",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-reboundarmor/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-reboundarmor/1.0.0/download",
+        "sha256": "db50b7f49f8c846bae150c08fc4aa22cbc46602623f289dcaaed16acac3f7aa9",
+        "bytes": 2909,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-soulblade",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-soulblade/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-soulblade/1.0.0/download",
+        "sha256": "b72c985f5ba7dc2fd90f910c33476f96aa136f31818806992bcb6a80bb817f9b",
+        "bytes": 3263,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-soulpendant",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-soulpendant/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-soulpendant/1.0.0/download",
+        "sha256": "4627666d596df792e7fe3d5b61f74d728b595bb6d888ed629a5a492bd6b3f97a",
+        "bytes": 3876,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-spiritorb",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-spiritorb/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-spiritorb/1.0.0/download",
+        "sha256": "b982e85997bc54ae42045157d7ab3f21466590d2184ce3bc8fb5bde1ae5efc69",
+        "bytes": 3720,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-springjade",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-springjade/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-springjade/1.0.0/download",
+        "sha256": "ff627a6b2912e172104ea5641394918c761bac71ee7bb768006ffb803d3b1775",
+        "bytes": 3040,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-starbow",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-starbow/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-starbow/1.0.0/download",
+        "sha256": "a9b70e7fbe4ba3cd076ce8f645978ec200e2a4a959b4593d62f0d580e5092b14",
+        "bytes": 4658,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-thunderdrum",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-thunderdrum/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-thunderdrum/1.0.0/download",
+        "sha256": "18be2fbf32904937de6495301d9c6af2091bf7ac71ea1b65844a9d3d13e04bae",
+        "bytes": 3886,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-turtleshield",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-turtleshield/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-turtleshield/1.0.0/download",
+        "sha256": "33c1422d75b4862ac168a8dcdb59914621a54cdfe0ab9cf448610776f4061372",
+        "bytes": 3546,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-armor-break",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-armor-break/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-armor-break/1.0.0/download",
+        "sha256": "e07de9f89042155e6b43c1edc1929c7dea56053c73080562a2d4691b410daaff",
+        "bytes": 8585,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-earth-bulwark",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-earth-bulwark/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-earth-bulwark/1.0.0/download",
+        "sha256": "b93e34e1a35d4f0ff8de9d73aca800280beb29379b072921f7a188677061d2de",
+        "bytes": 8802,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-ember-mark",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-ember-mark/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-ember-mark/1.0.0/download",
+        "sha256": "d9fb779d4c840782b3757b4a79808faa2b678ef58e54cf269ab033369a950275",
+        "bytes": 8876,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-frost-path",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-frost-path/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-frost-path/1.0.0/download",
+        "sha256": "6c5e154d8e4fb29d4f3c02542cff425db33229aa78e79ae3e764ea65bc3734cd",
+        "bytes": 8605,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-lotus-sanctum",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-lotus-sanctum/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-lotus-sanctum/1.0.0/download",
+        "sha256": "05dae82062b9564433976fdc325b28275af78697d4ff7550b8a5621b76670bcf",
+        "bytes": 8742,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-mirror-echo",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-mirror-echo/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-mirror-echo/1.0.0/download",
+        "sha256": "e1a3a69a7a6eb3cbfbf4c2d2e4b84c523e462d3028f9c67dbd1804001f2cf7a9",
+        "bytes": 8463,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-moon-resonance",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-moon-resonance/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-moon-resonance/1.0.0/download",
+        "sha256": "5bbc87b65275c3bf2d9fcf4b464c4fbdbc693e3068e06812bf14b3593d8104f6",
+        "bytes": 8737,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-orbit-blades",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-orbit-blades/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-orbit-blades/1.0.0/download",
+        "sha256": "9a717a6952fd6e2ba3ac7dacf4320faa7a67484451132dc29c3d77e2f374e1e4",
+        "bytes": 9135,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-purifying-chime",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-purifying-chime/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-purifying-chime/1.0.0/download",
+        "sha256": "ec5250d273e9465fe5a6e1d13f85b7d87744d781ca038d04c36c7f24141eac82",
+        "bytes": 8536,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-returning-blade",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-returning-blade/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-returning-blade/1.0.0/download",
+        "sha256": "180a23e4e08fdfcbe4520e81ba62a6d9548fb491524787b0009e080e511e7cf1",
+        "bytes": 9556,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-shadow-exchange",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-shadow-exchange/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-shadow-exchange/1.0.0/download",
+        "sha256": "2dcc204d13c755b7a056f701e8b8751d8b29fbdda9f1dd2b2052677c0e06445d",
+        "bytes": 8786,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-singularity",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-singularity/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-singularity/1.0.0/download",
+        "sha256": "313220aa8cbc0cf065c5289706590942af21e04c4d10c7d75ca662c265040cd8",
+        "bytes": 9584,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-snare-trap",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-snare-trap/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-snare-trap/1.0.0/download",
+        "sha256": "a25f60a33cb20ba23b923c1ccbac1d55413acada2008e924969569803034c2d3",
+        "bytes": 8554,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-soul-bond",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-soul-bond/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-soul-bond/1.0.0/download",
+        "sha256": "6071ff971e1fbdc174b7f972271c1200b81dddae3455fe20516c546c783a44bf",
+        "bytes": 8777,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-soul-harvest",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-soul-harvest/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-soul-harvest/1.0.0/download",
+        "sha256": "7a961ea27a8a9d49c435ff68168896ec3911d203eeba5f74eace4e2d648d4d73",
+        "bytes": 8598,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-spin-dash",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-spin-dash/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-spin-dash/1.0.0/download",
+        "sha256": "d5a48c23d8bfc09224e0e526a86dc88ce45f0d3adce95eeca8288766e5942a2b",
+        "bytes": 9415,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-star-mirror",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-star-mirror/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-star-mirror/1.0.0/download",
+        "sha256": "296ffbe31fc962e27f902c5959de577b42b71f388a2dbfa2a511e0984964e56b",
+        "bytes": 8674,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-starfall-omen",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-starfall-omen/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-starfall-omen/1.0.0/download",
+        "sha256": "8a2373e025dc26de2eafb560bc11fb3dc7079f2d272e4718b72888166c158152",
+        "bytes": 8802,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-thunder-lattice",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-thunder-lattice/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-thunder-lattice/1.0.0/download",
+        "sha256": "56b17e5ec27635ed16a74424bb1a1e984170dfbd6943855e9952e1e32c07676f",
+        "bytes": 8504,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-time-rewind",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-time-rewind/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-time-rewind/1.0.0/download",
+        "sha256": "1ef64ed119cba6d1e5daf099d3f2ffd0dcf94f4f394293cd04fa740bc72b8345",
+        "bytes": 9625,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-titan-fury",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-titan-fury/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-titan-fury/1.0.0/download",
+        "sha256": "1ff419627061548f2840b45ef8ab9569b1dfff9efe36c514b15a8deb365c9415",
+        "bytes": 9228,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-war-drum",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-war-drum/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-war-drum/1.0.0/download",
+        "sha256": "03d1af183ad8cb5cc8db0c1e28bc7044fc391f3d690106a58729143ff1d4bc11",
+        "bytes": 8849,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-sunblade",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-sunblade/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-sunblade/1.0.0/download",
+        "bytes": 2976,
+        "sha256": "7e33bc8faa5ab2d0f6bb79ee5eedd5d6b60be28d6f14d800f2202227485e1385",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-tidehalberd",
+      "version": "1.0.1",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-tidehalberd/1.0.1/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-tidehalberd/1.0.1/download",
+        "bytes": 3084,
+        "sha256": "e6166615309e6cf89b7d42911e7c16bc40b60ef3dadb62947f0dd83f4f3c0646",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-corrosionblade",
+      "version": "1.0.0",
+      "category": "equipment",
+      "manifestUrl": "/api/skill-content/modules/equipment/equipment-corrosionblade/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/equipment/equipment-corrosionblade/1.0.0/download",
+        "sha256": "82ebad0e8730bf852df2bd6ff54de5e6b853d7e33edbb99d791b13ece50d6c4e",
+        "bytes": 3708,
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "augment-shatterseal",
+      "version": "1.0.0",
+      "category": "reinforcement",
+      "manifestUrl": "/api/skill-content/modules/reinforcement/augment-shatterseal/1.0.0/manifest",
+      "package": {
+        "url": "/api/skill-content/modules/reinforcement/augment-shatterseal/1.0.0/download",
+        "sha256": "89254df40600ba37b66a8fe0152defb5a92e39ae96d0b03c08b09d01a40c8d51",
+        "bytes": 3898,
+        "contentType": "application/zip"
+      }
+    }
+  ],
+  "assetsUrl": "/api/skill-content/1.0.15/assets",
+  "assetsSha256": "ef8cb5dd3483921152380507469cccc4ae506eed050b01a692228bdfc8f67b77",
+  "nativeSkillFeatures": [
+    "allAreaTargets",
+    "effectiveArmorShred"
+  ]
+}

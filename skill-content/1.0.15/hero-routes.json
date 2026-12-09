@@ -1,0 +1,885 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "1.1.0",
+  "heroCount": 29,
+  "heroes": {
+    "wukong": {
+      "heroId": "wukong",
+      "name": "孙悟空",
+      "version": "1.0.4",
+      "manifestUrl": "/api/content/heroes/wukong/1.0.4",
+      "definitionSha256": "ca6243d565b20026cb4fe68cf47017b8e848e32183d825c4d1877d8da32c225a",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "sweep",
+          "name": "横扫千军",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "momentum",
+          "name": "斗意",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "bailong": {
+      "heroId": "bailong",
+      "name": "小白龙",
+      "version": "1.0.2",
+      "manifestUrl": "/api/content/heroes/bailong/1.0.2",
+      "definitionSha256": "59d97a2d0982d8f737412abee8ea463a37eaa06f865bfafb3d53d0dfbf38ffe1",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "freeze",
+          "name": "寒潭龙息",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "slow",
+          "name": "凝霜",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "chill",
+          "name": "寒鳞",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "tangseng": {
+      "heroId": "tangseng",
+      "name": "唐僧",
+      "version": "1.0.3",
+      "manifestUrl": "/api/content/heroes/tangseng/1.0.3",
+      "definitionSha256": "db48547af3b42a42d965300ed8f31903afb39124c6f19ac6e1df1ece5bd66e37",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "purify",
+          "name": "诵经净障",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "ward",
+          "name": "护经",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "change": {
+      "heroId": "change",
+      "name": "嫦娥",
+      "version": "1.0.3",
+      "manifestUrl": "/api/content/heroes/change/1.0.3",
+      "definitionSha256": "d21c272c66c6df66393235d79f21f7ff3e4fb9e4fbe02223d0a11718fd166634",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "moonburst",
+          "name": "广寒清辉",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "moonMark",
+          "name": "月印",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "guanyin": {
+      "heroId": "guanyin",
+      "name": "观世音",
+      "version": "1.0.2",
+      "manifestUrl": "/api/content/heroes/guanyin/1.0.2",
+      "definitionSha256": "7c35794f5538d2effcbc0e44068a67a96400ebabdf5a56f0fa60c95e8fd30284",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "heal",
+          "name": "净瓶普渡",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "nectar",
+          "name": "甘露",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "energy",
+          "name": "点化",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "wujing": {
+      "heroId": "wujing",
+      "name": "沙悟净",
+      "version": "1.0.3",
+      "manifestUrl": "/api/content/heroes/wujing/1.0.3",
+      "definitionSha256": "a238c2501377fdf2263b117b748edb3713c00a94a5f9805e5532db974ac249cb",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "shield",
+          "name": "流沙金身",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "guard",
+          "name": "流沙护体",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "renew",
+          "name": "流沙甲",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "nezha": {
+      "heroId": "nezha",
+      "name": "哪吒",
+      "version": "1.0.3",
+      "manifestUrl": "/api/content/heroes/nezha/1.0.3",
+      "definitionSha256": "1e4e2884398a68e32da04d61e4521cb0a9d33d609a80ed598b5fb77d8a0f245b",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "pierce",
+          "name": "火尖突",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "combo",
+          "name": "连环枪",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "breakShield",
+          "name": "破甲",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "houyi": {
+      "heroId": "houyi",
+      "name": "后羿",
+      "version": "1.0.2",
+      "manifestUrl": "/api/content/heroes/houyi/1.0.2",
+      "definitionSha256": "03f00bcfcc73096145e5eb873538e9c1f7dc9976334c7bc463834d8db1bd1fb8",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "sunshot",
+          "name": "射日",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "piercingArrow",
+          "name": "逐日",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "red-boy": {
+      "heroId": "red-boy",
+      "name": "红孩儿",
+      "version": "1.0.2",
+      "manifestUrl": "/api/content/heroes/red-boy/1.0.2",
+      "definitionSha256": "acc13441a5bd3e727ffbc8e5151eb7d5eea868bd85f84a1c0cd39e683a75310d",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "blast",
+          "name": "三昧真火",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "splash",
+          "name": "火星",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "iron-fan": {
+      "heroId": "iron-fan",
+      "name": "铁扇公主",
+      "version": "1.0.4",
+      "manifestUrl": "/api/content/heroes/iron-fan/1.0.4",
+      "definitionSha256": "c45c3ca4fdeb7888c9a2899cd312c09d0e37cc00a22bba3b888cc8b83453347e",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "wind",
+          "name": "芭蕉罡风",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "bolt",
+          "name": "追风刃",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "inspire",
+          "name": "顺风",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "scorpion": {
+      "heroId": "scorpion",
+      "name": "蝎子精",
+      "version": "1.0.1",
+      "manifestUrl": "/api/content/heroes/scorpion/1.0.1",
+      "definitionSha256": "1680ea2ece220b5efa1d24e40b4ad8eb832724d29594efea46a428f672344cff",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "venomSting",
+          "name": "倒马毒桩",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "venom",
+          "name": "淬毒",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "yangjian": {
+      "heroId": "yangjian",
+      "name": "杨戬",
+      "version": "1.0.3",
+      "manifestUrl": "/api/content/heroes/yangjian/1.0.3",
+      "definitionSha256": "d6057fadd85a5fbad919b4f8b9e7d894b7b7c9eece8b1bfcc1fa097a386fbcce",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "houndHunt",
+          "name": "哮天追猎",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "insight",
+          "name": "天眼",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "prepareStrike",
+          "name": "蓄势",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "bajie": {
+      "heroId": "bajie",
+      "name": "猪八戒",
+      "version": "1.0.2",
+      "manifestUrl": "/api/content/heroes/bajie/1.0.2",
+      "definitionSha256": "4f6ebeb8eddd4eef8756f5e589187a28a0c1fb906d090f1e20bb1f5d94c0e80d",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "taunt",
+          "name": "倒打一耙",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "thickHide",
+          "name": "厚皮",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "taibai": {
+      "heroId": "taibai",
+      "name": "太白金星",
+      "version": "1.0.4",
+      "manifestUrl": "/api/content/heroes/taibai/1.0.4",
+      "definitionSha256": "35918d45f40fb33a200c58ab91b8affd1b057c47902c0cef38281bfe396f0a8d",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "starlightWard",
+          "name": "金星照护",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "rescueCharm",
+          "name": "护身符",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "white-bone": {
+      "heroId": "white-bone",
+      "name": "白骨精",
+      "version": "1.0.1",
+      "manifestUrl": "/api/content/heroes/white-bone/1.0.1",
+      "definitionSha256": "4e4e14e829b62e897a91ccfd9a1a352e45bdecf936ace2efcfc0e451a43d322b",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "boneStrike",
+          "name": "白骨索命",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "boneBlight",
+          "name": "蚀骨",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "zhenyuan": {
+      "heroId": "zhenyuan",
+      "name": "镇元子",
+      "version": "1.0.1",
+      "manifestUrl": "/api/content/heroes/zhenyuan/1.0.1",
+      "definitionSha256": "6d167c7dab3859eb0ec78a94b11d19e19d2dcedea14796fd03852a701c0c8d7a",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "banish",
+          "name": "袖里乾坤",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "sideSweep",
+          "name": "拂尘拨阵",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "bull-king": {
+      "heroId": "bull-king",
+      "name": "牛魔王",
+      "version": "1.0.2",
+      "manifestUrl": "/api/content/heroes/bull-king/1.0.2",
+      "definitionSha256": "e9d8a2e02928060e52d61c3cc950f8bc69138b580fa0c28b87b7180a7a8223f6",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "summonBull",
+          "name": "铁牛护阵",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "stomp",
+          "name": "踏阵",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "gold-horn": {
+      "heroId": "gold-horn",
+      "name": "金角大王",
+      "version": "0.1.3",
+      "manifestUrl": "/api/content/heroes/gold-horn/0.1.3",
+      "definitionSha256": "0aa4ff5516c659ebb2a2ceb2ab4b63561e85d03bd08bdb1c0899f3d834d2e462",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "gourd_seal",
+          "name": "紫金收摄",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "gourd_charge",
+          "name": "宝葫聚气",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "silver-horn": {
+      "heroId": "silver-horn",
+      "name": "银角大王",
+      "version": "0.1.3",
+      "manifestUrl": "/api/content/heroes/silver-horn/0.1.3",
+      "definitionSha256": "3b89eba0a3647ea4e1588077fa30b5416eb5c760eecf57ee9f66404b69237863",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "golden_rope",
+          "name": "幌金缚",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "star_guard",
+          "name": "七星护佑",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "yellow-wind": {
+      "heroId": "yellow-wind",
+      "name": "黄风怪",
+      "version": "0.1.1",
+      "manifestUrl": "/api/content/heroes/yellow-wind/0.1.1",
+      "definitionSha256": "48a4e99abba35c7b75f82292521d2fe9cd69d169bdd937d71e5be2e2cfb33903",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "samadhi_wind",
+          "name": "三昧神风",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "sand_grain",
+          "name": "风沙侵袭",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "spider": {
+      "heroId": "spider",
+      "name": "蜘蛛精",
+      "version": "0.1.1",
+      "manifestUrl": "/api/content/heroes/spider/0.1.1",
+      "definitionSha256": "91ddd1f4e66779c92ae4087448ea6d99cd42e83293670654eaebbf31c8bfb480",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "silk_trap",
+          "name": "盘丝缠绕",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "silk_hunt",
+          "name": "蛛丝追猎",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "six-ear": {
+      "heroId": "six-ear",
+      "name": "六耳猕猴",
+      "version": "0.1.3",
+      "manifestUrl": "/api/content/heroes/six-ear/0.1.3",
+      "definitionSha256": "6522c54336239ed4edd5ad830492542d2eaa3489366f567c624c6c959ac09279",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "mirror_echo",
+          "name": "幻影重击",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "mirror_strike",
+          "name": "同声幻击",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "green-bull": {
+      "heroId": "green-bull",
+      "name": "青牛精",
+      "version": "0.1.1",
+      "manifestUrl": "/api/content/heroes/green-bull/0.1.1",
+      "definitionSha256": "66abcf0581276fb99b8cedf12335a8eb66b5dcbd243537d0965947863634f294",
+      "mode": "json",
+      "skills": [
+        {
+          "id": "diamond_ring",
+          "name": "金刚收兵",
+          "execution": {
+            "mode": "json"
+          }
+        },
+        {
+          "id": "iron_bull",
+          "name": "铁牛护体",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "yellow-brow": {
+      "heroId": "yellow-brow",
+      "name": "黄眉大王",
+      "version": "0.1.3",
+      "manifestUrl": "/api/content/heroes/yellow-brow/0.1.3",
+      "definitionSha256": "536bdde3dc9dc1b4500f68c9064e73b27dea329df1c8e72118ee5f8a2f25223a",
+      "mode": "script",
+      "skills": [
+        {
+          "id": "gold_seal",
+          "name": "金铙封阵",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-yellow-brow",
+            "entrypoint": "gold_seal",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-yellow-brow/0.1.3/manifest",
+            "moduleVersion": "0.1.3",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-yellow-brow/0.1.3/download",
+              "sha256": "d7acdd14918a27937737c38dab97aec7eaa0bbc93b7a6b177766c3f333c9d407",
+              "bytes": 6933,
+              "contentType": "application/zip"
+            }
+          }
+        },
+        {
+          "id": "demon_chant",
+          "name": "佛音扰心",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-yellow-brow",
+            "entrypoint": "demon_chant",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-yellow-brow/0.1.3/manifest",
+            "moduleVersion": "0.1.3",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-yellow-brow/0.1.3/download",
+              "sha256": "d7acdd14918a27937737c38dab97aec7eaa0bbc93b7a6b177766c3f333c9d407",
+              "bytes": 6933,
+              "contentType": "application/zip"
+            }
+          }
+        }
+      ]
+    },
+    "golden-wing": {
+      "heroId": "golden-wing",
+      "name": "金翅大鹏",
+      "version": "0.1.3",
+      "manifestUrl": "/api/content/heroes/golden-wing/0.1.3",
+      "definitionSha256": "3f5ceceeb2dff2dd2bb36c25aae1797a1d72b6535240ae4f21e24d4b136436a1",
+      "mode": "hybrid",
+      "skills": [
+        {
+          "id": "dive",
+          "name": "扶摇直下",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-golden-wing",
+            "entrypoint": "dive",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-golden-wing/0.1.3/manifest",
+            "moduleVersion": "0.1.3",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-golden-wing/0.1.3/download",
+              "sha256": "eb3c63634c478c722201461df77831ed1c65931c2e415cdae9e121a60236fb57",
+              "bytes": 7221,
+              "contentType": "application/zip"
+            }
+          }
+        },
+        {
+          "id": "afterimage",
+          "name": "掠影",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-golden-wing",
+            "entrypoint": "afterimage",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-golden-wing/0.1.3/manifest",
+            "moduleVersion": "0.1.3",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-golden-wing/0.1.3/download",
+              "sha256": "eb3c63634c478c722201461df77831ed1c65931c2e415cdae9e121a60236fb57",
+              "bytes": 7221,
+              "contentType": "application/zip"
+            }
+          }
+        },
+        {
+          "id": "soaring_start",
+          "name": "振翅聚气",
+          "execution": {
+            "mode": "json"
+          }
+        }
+      ]
+    },
+    "azure-lion": {
+      "heroId": "azure-lion",
+      "name": "青狮精",
+      "version": "0.1.1",
+      "manifestUrl": "/api/content/heroes/azure-lion/0.1.1",
+      "definitionSha256": "8d465c81f57cd352cf0698a4386055c6bb7ef591561442f6fb8adb9ce982cdee",
+      "mode": "script",
+      "skills": [
+        {
+          "id": "lion_roar",
+          "name": "狮吼",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-azure-lion",
+            "entrypoint": "lion_roar",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/manifest",
+            "moduleVersion": "0.1.1",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/download",
+              "sha256": "8195114547a51214b26787764e251fa8ac0b11e619a02980a913914972976d67",
+              "bytes": 7030,
+              "contentType": "application/zip"
+            }
+          }
+        },
+        {
+          "id": "mountain_king",
+          "name": "山君",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-azure-lion",
+            "entrypoint": "mountain_king",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/manifest",
+            "moduleVersion": "0.1.1",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/download",
+              "sha256": "8195114547a51214b26787764e251fa8ac0b11e619a02980a913914972976d67",
+              "bytes": 7030,
+              "contentType": "application/zip"
+            }
+          }
+        }
+      ]
+    },
+    "white-elephant": {
+      "heroId": "white-elephant",
+      "name": "白象精",
+      "version": "0.1.1",
+      "manifestUrl": "/api/content/heroes/white-elephant/0.1.1",
+      "definitionSha256": "2a07268656cc89ac82721d7afde7c8973de75e9432123b9722327fbefb1f0b2a",
+      "mode": "script",
+      "skills": [
+        {
+          "id": "trunk_pull",
+          "name": "象鼻牵阵",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-white-elephant",
+            "entrypoint": "trunk_pull",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-white-elephant/0.1.1/manifest",
+            "moduleVersion": "0.1.1",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-white-elephant/0.1.1/download",
+              "sha256": "620d40d22f00c2c76306a24c09a5f4690ec38d4c10a2642ea42ccf44e69b804e",
+              "bytes": 6994,
+              "contentType": "application/zip"
+            }
+          }
+        },
+        {
+          "id": "heavy_stomp",
+          "name": "重踏",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-white-elephant",
+            "entrypoint": "heavy_stomp",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-white-elephant/0.1.1/manifest",
+            "moduleVersion": "0.1.1",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-white-elephant/0.1.1/download",
+              "sha256": "620d40d22f00c2c76306a24c09a5f4690ec38d4c10a2642ea42ccf44e69b804e",
+              "bytes": 6994,
+              "contentType": "application/zip"
+            }
+          }
+        }
+      ]
+    },
+    "nine-spirit": {
+      "heroId": "nine-spirit",
+      "name": "九灵元圣",
+      "version": "0.1.3",
+      "manifestUrl": "/api/content/heroes/nine-spirit/0.1.3",
+      "definitionSha256": "833eae663ea039c1372f9774bb80c887f0197d64b75e02b3e8749d3ea1dfe542",
+      "mode": "script",
+      "skills": [
+        {
+          "id": "nine_guard",
+          "name": "九灵护阵",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-nine-spirit",
+            "entrypoint": "nine_guard",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-nine-spirit/0.1.3/manifest",
+            "moduleVersion": "0.1.3",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-nine-spirit/0.1.3/download",
+              "sha256": "6cce993a43abed346d40b3236a6fc709422173653e07895d4471e68bfcd75667",
+              "bytes": 7091,
+              "contentType": "application/zip"
+            }
+          }
+        },
+        {
+          "id": "spirit_cycle",
+          "name": "灵息轮转",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-nine-spirit",
+            "entrypoint": "spirit_cycle",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-nine-spirit/0.1.3/manifest",
+            "moduleVersion": "0.1.3",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-nine-spirit/0.1.3/download",
+              "sha256": "6cce993a43abed346d40b3236a6fc709422173653e07895d4471e68bfcd75667",
+              "bytes": 7091,
+              "contentType": "application/zip"
+            }
+          }
+        }
+      ],
+      "hostRequirements": [
+        {
+          "code": "material-namespace-conflict",
+          "glyph": "灵",
+          "description": "原配置配方九灵元圣的「灵」与原游戏基础棋子同名。保留原配方，须宿主按独立材料ID与显示字解耦，避免改变英雄名称或配方。"
+        }
+      ]
+    },
+    "hundred-eyes": {
+      "heroId": "hundred-eyes",
+      "name": "百眼魔君",
+      "version": "0.1.3",
+      "manifestUrl": "/api/content/heroes/hundred-eyes/0.1.3",
+      "definitionSha256": "99e5831e00570eef2f99f86dff670d7dc25ed95828c6a5ae30352685634c796f",
+      "mode": "script",
+      "skills": [
+        {
+          "id": "golden_eyes",
+          "name": "金光百眼",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-hundred-eyes",
+            "entrypoint": "golden_eyes",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-hundred-eyes/0.1.3/manifest",
+            "moduleVersion": "0.1.3",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-hundred-eyes/0.1.3/download",
+              "sha256": "c072b0123a1b138f2c59d63bb2e3a7685024c1686e55e17917ac648175920fce",
+              "bytes": 7160,
+              "contentType": "application/zip"
+            }
+          }
+        },
+        {
+          "id": "gaze_cycle",
+          "name": "目光轮转",
+          "execution": {
+            "mode": "script",
+            "moduleId": "hero-hundred-eyes",
+            "entrypoint": "gaze_cycle",
+            "moduleManifestUrl": "/api/skill-content/modules/hero/hero-hundred-eyes/0.1.3/manifest",
+            "moduleVersion": "0.1.3",
+            "package": {
+              "url": "/api/skill-content/modules/hero/hero-hundred-eyes/0.1.3/download",
+              "sha256": "c072b0123a1b138f2c59d63bb2e3a7685024c1686e55e17917ac648175920fce",
+              "bytes": 7160,
+              "contentType": "application/zip"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "nativeHeroCount": 23,
+  "scriptHeroCount": 6,
+  "skillValidationCount": 29,
+  "contentReleaseVersion": "1.0.15",
+  "coreVersion": "1.0.0",
+  "hostProtocolVersion": "1.4.0"
+}

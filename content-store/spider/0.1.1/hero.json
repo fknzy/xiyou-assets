@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "id": "spider",
+  "name": "蜘蛛精",
+  "version": "0.1.1",
+  "status": "prototype",
+  "modelId": "spider",
+  "modelVersion": "1.0.0",
+  "role": "刺客",
+  "materials": [
+    "蜘",
+    "蛛",
+    "精"
+  ],
+  "summonThreshold": 12,
+  "stats": {
+    "hp": 625,
+    "armor": 12,
+    "attack": 53,
+    "interval": 0.95,
+    "range": 1.5,
+    "speed": 2,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "silk-slash",
+          "attach": "eachTarget"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "silk_trap",
+      "name": "盘丝缠绕",
+      "type": "active",
+      "description": "当前目标受到140%攻击伤害并被束缚1.5秒；首领只受伤害，可净化。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "currentEnemy",
+        "range": "stats.range"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 1.4,
+          "triggersHit": false
+        },
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "silk_root",
+            "duration": 1.5,
+            "moveSpeedPct": -1,
+            "stacking": "refresh",
+            "dispellable": true,
+            "bossImmune": true
+          }
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "silk-cast",
+            "attach": "caster"
+          },
+          {
+            "event": "onImpact",
+            "effect": "silk-impact",
+            "attach": "eachTarget"
+          },
+          {
+            "event": "status_active",
+            "status": "silk_root",
+            "effect": "silk-root",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "expired_or_cleansed"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-silk-trap-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-silk-trap-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "silk_hunt",
+      "name": "蛛丝追猎",
+      "type": "passive",
+      "description": "攻击带有盘丝缠绕的目标额外造成35%攻击伤害。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "condition": {
+          "targetHasStatus": "silk_root"
+        }
+      },
+      "selector": {
+        "type": "currentTarget"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 0.35,
+          "triggersHit": false
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "onHit",
+            "effect": "silk-hunt",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-silk-hunt-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "silk-cast",
+      "file": "silk-cast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.45,
+      "fps": 26.666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "sha256": "44f31ce88a7fb720b3f9e69b1bfaedd42b6ab6df3d73f1552f96a674f6cd2cb7"
+    },
+    {
+      "id": "silk-impact",
+      "file": "silk-impact.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.42,
+      "fps": 28.571428571428573,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.15,
+        "height": 1.15
+      },
+      "sha256": "44f31ce88a7fb720b3f9e69b1bfaedd42b6ab6df3d73f1552f96a674f6cd2cb7"
+    },
+    {
+      "id": "silk-root",
+      "file": "silk-root.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "worldSize": {
+        "width": 1,
+        "height": 1
+      },
+      "sha256": "1a949fea0fffadd6de46611839a91c525835429a3ade361c40f4efde9ff30adc"
+    },
+    {
+      "id": "silk-hunt",
+      "file": "silk-hunt.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.1,
+        "height": 1.1
+      },
+      "sha256": "6f8d31c6cb37f8bd81cfc27b30502e5b28c04d42bbd4991f4edb23d6347a6d9e"
+    },
+    {
+      "id": "silk-slash",
+      "file": "silk-slash.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1,
+        "height": 1
+      },
+      "sha256": "1c6e494385c574ec28d1b32c50f18581534a1dd640f9a14e11ebb3e8b813664d"
+    }
+  ],
+  "preview": {
+    "engine": "spider_v1",
+    "gameplayNote": "近战控制原型：束缚期间追猎增伤；首领免疫束缚。点击首领切换进行测试。"
+  },
+  "sourceStatus": "draft",
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "spider",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/spider/1.0.0",
+    "downloadUrl": "/api/audio/heroes/spider/1.0.0/download",
+    "sha256": "cdc17dbbae3c2af92ab9db350ac74feeac925b7d5d60f46cb258ab2663c0b3a5"
+  }
+}

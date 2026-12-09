@@ -1,0 +1,31 @@
+{
+  "heroId": "yangjian",
+  "name": "杨戬",
+  "version": "1.0.3",
+  "manifestUrl": "/api/content/heroes/yangjian/1.0.3",
+  "definitionSha256": "d6057fadd85a5fbad919b4f8b9e7d894b7b7c9eece8b1bfcc1fa097a386fbcce",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "houndHunt",
+      "name": "哮天追猎",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "insight",
+      "name": "天眼",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "prepareStrike",
+      "name": "蓄势",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

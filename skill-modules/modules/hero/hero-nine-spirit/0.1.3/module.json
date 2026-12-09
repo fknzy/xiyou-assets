@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "hero-nine-spirit",
+  "version": "0.1.3",
+  "category": "hero",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/content/heroes/nine-spirit/0.1.3",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "833eae663ea039c1372f9774bb80c887f0197d64b75e02b3e8749d3ea1dfe542",
+      "bytes": 8141
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "7571a2b6bc88cd16b8062fd44e9f4d7c3ffcde14e2676c0a0e2afeaadb0d42d4",
+      "bytes": 12204
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "723704ff7414d6e28019f61daf3d8626cd40f6dc50e67d146ba2eb82a9a6f20c",
+      "bytes": 192
+    }
+  ],
+  "heroId": "nine-spirit",
+  "definitionSha256": "833eae663ea039c1372f9774bb80c887f0197d64b75e02b3e8749d3ea1dfe542"
+}

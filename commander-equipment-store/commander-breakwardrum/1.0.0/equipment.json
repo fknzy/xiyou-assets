@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-breakwardrum",
+  "name": "破阵鼓",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "全图战术",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "summonAttackBonus": 0.06
+  },
+  "description": "召唤攻击+6%。每26秒，己方全图在场战斗单位获得15%移速与20%伤害减免，持续3秒，无附加伤害。",
+  "skill": {
+    "id": "breakwardrum-skill",
+    "name": "破阵战鼓",
+    "type": "automatic",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-breakwardrum",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "cooldown": 26,
+      "duration": 3,
+      "moveSpeedBonus": 0.15,
+      "damageReduction": 0.2
+    }
+  },
+  "icon": {
+    "id": "breakwardrum-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/icons/icon.png",
+    "bytes": 26114,
+    "sha256": "362fc8f45acbff979aba390adb6018bb3464ca4f38cda6fef236554b58df9f86",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "breakwardrum-wave",
+      "file": "breakwardrum-wave.png",
+      "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/effects/breakwardrum-wave.png",
+      "bytes": 619777,
+      "sha256": "11bf2bbe2f33432fe69a334be969f4a4f936d635d484cb69bd2b3615ff4bfc65",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 21,
+      "fps": 30,
+      "duration": 0.7,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 5,
+        "height": 5
+      },
+      "layer": "battlefield"
+    },
+    {
+      "id": "breakwardrum-buff",
+      "file": "breakwardrum-buff.png",
+      "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/effects/breakwardrum-buff.png",
+      "bytes": 674667,
+      "sha256": "038c78de311b953c9e3a25b85397c3f7860f84950b81b69db327f92becce5db9",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.7,
+        "height": 1.7
+      },
+      "layer": "battlefield"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "breakwardrum-sfx",
+      "file": "breakwardrum.mp3",
+      "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/sounds/breakwardrum.mp3",
+      "bytes": 4365,
+      "sha256": "84160d81bb47d683c0256c4d4a09d832f512631ca12f5c4a542141a285274e30",
+      "contentType": "audio/mpeg",
+      "duration": 0.65,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/implementation",
+    "bytes": 2362,
+    "sha256": "52fa3713b1b578be183694fa416e7b8b010205d8938df53e917f7709b041e5b3",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/breakwardrum",
+  "downloadUrl": "/api/commander-equipment/commander-breakwardrum/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-breakwardrum/1.0.0"
+}

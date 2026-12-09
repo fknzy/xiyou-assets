@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "hero-white-elephant",
+  "version": "0.1.1",
+  "category": "hero",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/content/heroes/white-elephant/0.1.1",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "2a07268656cc89ac82721d7afde7c8973de75e9432123b9722327fbefb1f0b2a",
+      "bytes": 7989
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "7571a2b6bc88cd16b8062fd44e9f4d7c3ffcde14e2676c0a0e2afeaadb0d42d4",
+      "bytes": 12204
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "723704ff7414d6e28019f61daf3d8626cd40f6dc50e67d146ba2eb82a9a6f20c",
+      "bytes": 192
+    }
+  ],
+  "heroId": "white-elephant",
+  "definitionSha256": "2a07268656cc89ac82721d7afde7c8973de75e9432123b9722327fbefb1f0b2a"
+}

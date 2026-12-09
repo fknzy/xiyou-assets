@@ -1,0 +1,1093 @@
+{
+  "sdkVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "equipment": [
+    {
+      "id": "commander-dinghai",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-dinghai/1.0.0",
+        "bytes": 4525,
+        "sha256": "e161370c93f292392995faeafebcd9c6960e98aba63ed56a865d5f1902536883",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "dinghai-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-dinghai/1.0.0/icons/icon.png",
+        "bytes": 24423,
+        "sha256": "7174e1800e1987f54eeb9eb5733cbee580cf2f8bed4da8c3a9eeada3eae4e7c9",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "dinghai-warning",
+          "file": "dinghai-warning.png",
+          "url": "/api/commander-equipment/commander-dinghai/1.0.0/effects/dinghai-warning.png",
+          "bytes": 107785,
+          "sha256": "9cbb7902d3177bcb0431ff9377a56bc763ffe08d4fc368373c715d410a10f50d",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 7,
+          "rows": 2,
+          "frames": 14,
+          "fps": 30,
+          "duration": 0.4666666666666667,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 9,
+            "height": 11
+          },
+          "layer": "battlefield"
+        },
+        {
+          "id": "dinghai-sweep",
+          "file": "dinghai-sweep.png",
+          "url": "/api/commander-equipment/commander-dinghai/1.0.0/effects/dinghai-sweep.png",
+          "bytes": 245481,
+          "sha256": "5ba97536cd5683ddf20f0850a89f5444c721307c7ad2f3c2997b3ede6bf093e0",
+          "contentType": "image/png",
+          "frameWidth": 512,
+          "frameHeight": 96,
+          "columns": 3,
+          "rows": 6,
+          "frames": 18,
+          "fps": 30,
+          "duration": 0.6,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 9,
+            "height": 1.9
+          },
+          "layer": "battlefield"
+        },
+        {
+          "id": "dinghai-impact",
+          "file": "dinghai-impact.png",
+          "url": "/api/commander-equipment/commander-dinghai/1.0.0/effects/dinghai-impact.png",
+          "bytes": 156248,
+          "sha256": "07f8aecd26105ee98d130e1587c726ebd78368dd2724ca84b5def98d651e4342",
+          "contentType": "image/png",
+          "frameWidth": 128,
+          "frameHeight": 128,
+          "columns": 7,
+          "rows": 2,
+          "frames": 14,
+          "fps": 30,
+          "duration": 0.4666666666666667,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.6,
+            "height": 1.6
+          },
+          "layer": "battlefield"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "dinghai-warning-sfx",
+          "file": "dinghai-warning.mp3",
+          "url": "/api/commander-equipment/commander-dinghai/1.0.0/sounds/dinghai-warning.mp3",
+          "bytes": 6314,
+          "sha256": "498561de4f960418fd5e7027b044c2eae1af6c83c2e14af0e880d15b1c65555f",
+          "contentType": "audio/mpeg",
+          "duration": 0.45,
+          "loop": false
+        },
+        {
+          "id": "dinghai-sweep-sfx",
+          "file": "dinghai-sweep.mp3",
+          "url": "/api/commander-equipment/commander-dinghai/1.0.0/sounds/dinghai-sweep.mp3",
+          "bytes": 8508,
+          "sha256": "88e62cf4f8f4035e3ef62eeb91ff1f30ba3d7947ad07bf08ecddc4cffa3d80f7",
+          "contentType": "audio/mpeg",
+          "duration": 0.65,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-dinghai/1.0.0/implementation",
+        "bytes": 2795,
+        "sha256": "463283a448c4e2cbf311f02086e4828ca06167866137b6b385e1e3076c511e6b",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-soulflag",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-soulflag/1.0.0",
+        "bytes": 3787,
+        "sha256": "0d23f104803a822bac6397cf585bc072f7f9caff4a7ab7734325c927fc765b4b",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "soulflag-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-soulflag/1.0.0/icons/icon.png",
+        "bytes": 10226,
+        "sha256": "5de684c0650f4b8f09256f91736941d9c0b7a8fb75a99ecd4742509f36fc7e25",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "soulflag-ready",
+          "file": "soulflag-ready.png",
+          "url": "/api/commander-equipment/commander-soulflag/1.0.0/effects/soulflag-ready.png",
+          "bytes": 456711,
+          "sha256": "254f20f7622fb060f73facd3ae01c734daea0ec7cb6302f5e294f74bfe7248a2",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 22,
+          "fps": 30,
+          "duration": 0.7333333333333333,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "worldSize": {
+            "width": 2.5,
+            "height": 3
+          },
+          "layer": "battlefield"
+        },
+        {
+          "id": "soulflag-portal",
+          "file": "soulflag-portal.png",
+          "url": "/api/commander-equipment/commander-soulflag/1.0.0/effects/soulflag-portal.png",
+          "bytes": 807898,
+          "sha256": "958688e795eeac6f6b54e0e298d1a7c69e5517dc25bd09bdfe48b0fbecabaf23",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 5,
+          "frames": 30,
+          "fps": 30,
+          "duration": 1.0,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "worldSize": {
+            "width": 2.5,
+            "height": 3
+          },
+          "layer": "battlefield"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "soulflag-ready-sfx",
+          "file": "soulflag-ready.mp3",
+          "url": "/api/commander-equipment/commander-soulflag/1.0.0/sounds/soulflag-ready.mp3",
+          "bytes": 9135,
+          "sha256": "2ff3f2476075e61bd25f5f8ef422003e4f4163e43d7d4d6de6237c31bebb4556",
+          "contentType": "audio/mpeg",
+          "duration": 0.7,
+          "loop": false
+        },
+        {
+          "id": "soulflag-portal-sfx",
+          "file": "soulflag-portal.mp3",
+          "url": "/api/commander-equipment/commander-soulflag/1.0.0/sounds/soulflag-portal.mp3",
+          "bytes": 11643,
+          "sha256": "096c69400d5b9ce4a143b713e2441870b2638fa60fce23f198a4108755e520ad",
+          "contentType": "audio/mpeg",
+          "duration": 0.9,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-soulflag/1.0.0/implementation",
+        "bytes": 2171,
+        "sha256": "c79bede3f203d9ade9ffb3b5c4d735b94960974f9ce5854c4391daaded6d7f96",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-xuntian",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-xuntian/1.0.0",
+        "bytes": 3264,
+        "sha256": "1b5d6f724417fb8c3bba495fc26d8b3103978a9425d3ecb6842808f57f1f9d1e",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "xuntian-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-xuntian/1.0.0/icons/icon.png",
+        "bytes": 23502,
+        "sha256": "13306be3176385583f18496908d3912cfb6aa0839aa45ae26d8cf0d62ce5e3d8",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "xuntian-start",
+          "file": "xuntian-start.png",
+          "url": "/api/commander-equipment/commander-xuntian/1.0.0/effects/xuntian-start.png",
+          "bytes": 298338,
+          "sha256": "959921c2c62fb3ce828edb4a4a027cc9f466593074dc9e7571e7c14e75460067",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 3,
+          "frames": 18,
+          "fps": 30,
+          "duration": 0.6,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.6,
+            "height": 1.6
+          },
+          "layer": "board"
+        },
+        {
+          "id": "xuntian-end",
+          "file": "xuntian-end.png",
+          "url": "/api/commander-equipment/commander-xuntian/1.0.0/effects/xuntian-end.png",
+          "bytes": 276669,
+          "sha256": "a8cc82e4fcc3f639d6af35919fca7793f8d1802631bb667715faf6caabac3bd4",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 2,
+          "frames": 12,
+          "fps": 30,
+          "duration": 0.4,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.6,
+            "height": 1.6
+          },
+          "layer": "board"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "xuntian-start-sfx",
+          "file": "xuntian-start.mp3",
+          "url": "/api/commander-equipment/commander-xuntian/1.0.0/sounds/xuntian-start.mp3",
+          "bytes": 6525,
+          "sha256": "50b788bc5377fe41ef3407d8c0788ebd4a016b6f76cd0d4a34c3bc942124a43b",
+          "contentType": "audio/mpeg",
+          "duration": 0.48,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-xuntian/1.0.0/implementation",
+        "bytes": 1696,
+        "sha256": "4c1245328e6f96c1aa815d8853728f6788315abb531a72634980646b58a34771",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-juxing",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-juxing/1.0.0",
+        "bytes": 2571,
+        "sha256": "504f026cc961ede65bca9ae2c8454ccdf259c3aed63cac6a60a1df795effa1ec",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "juxing-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-juxing/1.0.0/icons/icon.png",
+        "bytes": 31772,
+        "sha256": "dc80fa8c39fc5ab1a57406ab9d6513c0547af1e8bff25059d77ca77a1d136f3f",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "juxing-star",
+          "file": "juxing-star.png",
+          "url": "/api/commander-equipment/commander-juxing/1.0.0/effects/juxing-star.png",
+          "bytes": 479342,
+          "sha256": "9254f6e3ef4c6e1dce94f297a1f4f8595e9a31ee06aa43ad2d208e7f5c4223aa",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 20,
+          "fps": 30,
+          "duration": 0.6666666666666666,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.6,
+            "height": 1.6
+          },
+          "layer": "board"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "juxing-star-sfx",
+          "file": "juxing-star.mp3",
+          "url": "/api/commander-equipment/commander-juxing/1.0.0/sounds/juxing-star.mp3",
+          "bytes": 6525,
+          "sha256": "9e247862baf5c6ec4b91ab69ab837ada5b31091d1a99a770eea8d5b4f69d174e",
+          "contentType": "audio/mpeg",
+          "duration": 0.48,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-juxing/1.0.0/implementation",
+        "bytes": 1633,
+        "sha256": "c3d2e2abb016774af1927459a7802da67ed812120c175bf8eec5d97ac1bb9478",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-springorder",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-springorder/1.0.0",
+        "bytes": 3213,
+        "sha256": "3e2ff20290d74e54fbede9a7ac037e65a25dfa005ac6f5a3a40ee12b126f0ed8",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "springorder-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-springorder/1.0.0/icons/icon.png",
+        "bytes": 4187,
+        "sha256": "50ac73930249446b9df5853cd1fd4398408ecc203e2bf21c128d3b800a1644eb",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "springorder-bloom",
+          "file": "springorder-bloom.png",
+          "url": "/api/commander-equipment/commander-springorder/1.0.0/effects/springorder-bloom.png",
+          "bytes": 522383,
+          "sha256": "34c5dbb8b532b3c9fc655365f9e3076a9ee2775fdefa10281fab14ff28599e08",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 24,
+          "fps": 30,
+          "duration": 0.8,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.6,
+            "height": 1.6
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "springorder-wave",
+          "file": "springorder-wave.png",
+          "url": "/api/commander-equipment/commander-springorder/1.0.0/effects/springorder-wave.png",
+          "bytes": 448091,
+          "sha256": "30397d32b284f5c9b67e645ea20ffdb99d2ab0b2eb901d3bb8a2afd0b229880b",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 24,
+          "fps": 30,
+          "duration": 0.8,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 8,
+            "height": 8
+          },
+          "layer": "battlefield"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "springorder-sfx",
+          "file": "springorder.mp3",
+          "url": "/api/commander-equipment/commander-springorder/1.0.0/sounds/springorder.mp3",
+          "bytes": 4581,
+          "sha256": "a7d8c091951c1d8cad49ce1d74b0526414835cc41c20536e1f5c1c0f1a7fadef",
+          "contentType": "audio/mpeg",
+          "duration": 0.7,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-springorder/1.0.0/implementation",
+        "bytes": 2195,
+        "sha256": "decf10166237815ef32e53471f79c7624a510ab34ed7c7e1a06b972f5927908e",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-guardseal",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-guardseal/1.0.0",
+        "bytes": 2514,
+        "sha256": "025cb86d1be5fa8be56cbdd6a4f06c1689fb3b42edf4a3cb9474463ec175b05b",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "guardseal-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-guardseal/1.0.0/icons/icon.png",
+        "bytes": 4115,
+        "sha256": "fbc20539cd27194231c08f7a39aeea8ded694c8b21d420a8239b8287414ff24e",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "guardseal-shield",
+          "file": "guardseal-shield.png",
+          "url": "/api/commander-equipment/commander-guardseal/1.0.0/effects/guardseal-shield.png",
+          "bytes": 303860,
+          "sha256": "37544cde4ba51f8f6233773d3d800f528db7bf540a13f82a5a11fba773f38c7a",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 24,
+          "fps": 30,
+          "duration": 0.8,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.8,
+            "height": 1.8
+          },
+          "layer": "actor"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "guardseal-sfx",
+          "file": "guardseal.mp3",
+          "url": "/api/commander-equipment/commander-guardseal/1.0.0/sounds/guardseal.mp3",
+          "bytes": 4581,
+          "sha256": "256bf3ad973f528c4ff4d42768846597bc1123da13c5d6b568db1ac7e8ea388d",
+          "contentType": "audio/mpeg",
+          "duration": 0.7,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-guardseal/1.0.0/implementation",
+        "bytes": 1637,
+        "sha256": "3f5d8f1b4581ad103fc511e8a557c10422f866951f0620d406244f774a312992",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-thunderorder",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-thunderorder/1.0.0",
+        "bytes": 3366,
+        "sha256": "819c6fa3bc7ad601c5067fe3a0d20195f4c0d04ea0fc3f80c30314947b5c84a2",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "thunderorder-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-thunderorder/1.0.0/icons/icon.png",
+        "bytes": 18182,
+        "sha256": "f3d74a07508b2acb7dbea997c5cd69edfcfcf24febf526567a3b248bbd30da50",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "thunderorder-wave",
+          "file": "thunderorder-wave.png",
+          "url": "/api/commander-equipment/commander-thunderorder/1.0.0/effects/thunderorder-wave.png",
+          "bytes": 467762,
+          "sha256": "60be21b29bfb17b7de679b807f6bf1faf388b10b47153f6626269e3685791fa8",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 20,
+          "fps": 30,
+          "duration": 0.6666666666666666,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 9,
+            "height": 11
+          },
+          "layer": "battlefield"
+        },
+        {
+          "id": "thunderorder-mark",
+          "file": "thunderorder-mark.png",
+          "url": "/api/commander-equipment/commander-thunderorder/1.0.0/effects/thunderorder-mark.png",
+          "bytes": 452937,
+          "sha256": "41f951de8987a89d12437a2dd7de18c6300b4704ed2119b07326b2a1ab06aa46",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 24,
+          "fps": 24,
+          "duration": 1.0,
+          "loop": true,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.5,
+            "height": 1.5
+          },
+          "layer": "battlefield"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "thunderorder-cast-sfx",
+          "file": "thunderorder-cast.mp3",
+          "url": "/api/commander-equipment/commander-thunderorder/1.0.0/sounds/thunderorder-cast.mp3",
+          "bytes": 4365,
+          "sha256": "f18424fe1bd962ef7324bb52010b06ff23f5be96c5ffeb0585304887e207379d",
+          "contentType": "audio/mpeg",
+          "duration": 0.65,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-thunderorder/1.0.0/implementation",
+        "bytes": 2436,
+        "sha256": "e6875c852b39948b6cd9bcdd60635ec1059aa48426e777185b4c8a8302652f81",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-frostbell",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-frostbell/1.0.0",
+        "bytes": 3331,
+        "sha256": "ac93185fadf501af9baf5465bff6488e0d7705c0f11a5bfc57d1e6c82d72224f",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "frostbell-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-frostbell/1.0.0/icons/icon.png",
+        "bytes": 19571,
+        "sha256": "398639179b86de89e8f741dbe969b9bc891d898f6a3dc9204c18e95c68c38e23",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "frostbell-wave",
+          "file": "frostbell-wave.png",
+          "url": "/api/commander-equipment/commander-frostbell/1.0.0/effects/frostbell-wave.png",
+          "bytes": 472002,
+          "sha256": "3c71cfc169b29bd26cf4e65dab421995a553b98fdac59870ab72aa3f31df7ef7",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 20,
+          "fps": 30,
+          "duration": 0.6666666666666666,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 9,
+            "height": 11
+          },
+          "layer": "battlefield"
+        },
+        {
+          "id": "frostbell-mark",
+          "file": "frostbell-mark.png",
+          "url": "/api/commander-equipment/commander-frostbell/1.0.0/effects/frostbell-mark.png",
+          "bytes": 472130,
+          "sha256": "b134a14ac1845d8e7b6a0d1ad9ffdbce68f643e225e167c5c0400f67f63da5e3",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 24,
+          "fps": 24,
+          "duration": 1.0,
+          "loop": true,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.5,
+            "height": 1.5
+          },
+          "layer": "battlefield"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "frostbell-cast-sfx",
+          "file": "frostbell-cast.mp3",
+          "url": "/api/commander-equipment/commander-frostbell/1.0.0/sounds/frostbell-cast.mp3",
+          "bytes": 4365,
+          "sha256": "80ac883df8aa7c83de6ae35bfc9e87985f15587e3afc059cae04a7cba3f6ad30",
+          "contentType": "audio/mpeg",
+          "duration": 0.65,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-frostbell/1.0.0/implementation",
+        "bytes": 2431,
+        "sha256": "1b79f267ae6e56407eaba7f81edc14aa07f114a9e4b02d6452581c9b54fbddbc",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-skyscreen",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-skyscreen/1.0.0",
+        "bytes": 3330,
+        "sha256": "0bef3e69d2800b0200761fc16531eec3443e4941aca01a13bc3ed12933179bbd",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "skyscreen-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-skyscreen/1.0.0/icons/icon.png",
+        "bytes": 25905,
+        "sha256": "32798041127e062a5a88aee150bf8d1f59a38c5766675f6c284ece197093a99c",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "skyscreen-canopy",
+          "file": "skyscreen-canopy.png",
+          "url": "/api/commander-equipment/commander-skyscreen/1.0.0/effects/skyscreen-canopy.png",
+          "bytes": 531640,
+          "sha256": "0e1471220fac21c982563ed2049710c17d0aa87f70d44d85aa841ce35d7e8a88",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 3,
+          "frames": 18,
+          "fps": 30,
+          "duration": 0.6,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 5,
+            "height": 5
+          },
+          "layer": "battlefield"
+        },
+        {
+          "id": "skyscreen-shield",
+          "file": "skyscreen-shield.png",
+          "url": "/api/commander-equipment/commander-skyscreen/1.0.0/effects/skyscreen-shield.png",
+          "bytes": 520585,
+          "sha256": "29045195f2d6d13d5bb5b4d6cdab9775a974bc82e14cde52557aefeb04d4f83b",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 24,
+          "fps": 24,
+          "duration": 1.0,
+          "loop": true,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.6,
+            "height": 1.6
+          },
+          "layer": "battlefield"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "skyscreen-canopy-sfx",
+          "file": "skyscreen-canopy.mp3",
+          "url": "/api/commander-equipment/commander-skyscreen/1.0.0/sounds/skyscreen-canopy.mp3",
+          "bytes": 8685,
+          "sha256": "201a1b563d5e991f3fbb30f4bad419cf9e39672424f49aae2b2949616bc49868",
+          "contentType": "audio/mpeg",
+          "duration": 0.65,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-skyscreen/1.0.0/implementation",
+        "bytes": 2096,
+        "sha256": "dd40b5b173f40915af6f78e579a4159a28b8a3aa123df47c0ac5735d7528c360",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-lightwheel",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-lightwheel/1.0.0",
+        "bytes": 3354,
+        "sha256": "ba62018fa9e8c5b594a7371e6326930695c435bf14a43a108be09c589036b3cb",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "lightwheel-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-lightwheel/1.0.0/icons/icon.png",
+        "bytes": 27084,
+        "sha256": "4193488d4c5278d630a9c3cb4c9555b0faf00703cf1f0461d265c52af7545353",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "lightwheel-boost",
+          "file": "lightwheel-boost.png",
+          "url": "/api/commander-equipment/commander-lightwheel/1.0.0/effects/lightwheel-boost.png",
+          "bytes": 697526,
+          "sha256": "e552ca7c753a4292e1b9c305cebcf7f41c6b4708e591d4cce0039c83c52e3da8",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 20,
+          "fps": 30,
+          "duration": 0.6666666666666666,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 2.3,
+            "height": 2.3
+          },
+          "layer": "commander"
+        },
+        {
+          "id": "lightwheel-fade",
+          "file": "lightwheel-fade.png",
+          "url": "/api/commander-equipment/commander-lightwheel/1.0.0/effects/lightwheel-fade.png",
+          "bytes": 515605,
+          "sha256": "efd993113655948bd067a8a9cf757841272d9371ded621ddb7259afa60272746",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 3,
+          "frames": 15,
+          "fps": 30,
+          "duration": 0.5,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.7,
+            "height": 1.7
+          },
+          "layer": "commander"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "lightwheel-boost-sfx",
+          "file": "lightwheel-boost.mp3",
+          "url": "/api/commander-equipment/commander-lightwheel/1.0.0/sounds/lightwheel-boost.mp3",
+          "bytes": 6525,
+          "sha256": "2cf07e80a148be139fc3ee1050f8db33ce96e3c4c6a50b6f862de2c84c530b88",
+          "contentType": "audio/mpeg",
+          "duration": 0.5,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-lightwheel/1.0.0/implementation",
+        "bytes": 2253,
+        "sha256": "a9166318229bf4a061b13f20f3ce2281978e09c28e85827c03dee37f990a5a0e",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-breakwardrum",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-breakwardrum/1.0.0",
+        "bytes": 3305,
+        "sha256": "e9377744d8bdaebb85c2bde0df7d5014289aac9300dfee97c60bcf12c0864608",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "breakwardrum-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/icons/icon.png",
+        "bytes": 26114,
+        "sha256": "362fc8f45acbff979aba390adb6018bb3464ca4f38cda6fef236554b58df9f86",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "breakwardrum-wave",
+          "file": "breakwardrum-wave.png",
+          "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/effects/breakwardrum-wave.png",
+          "bytes": 619777,
+          "sha256": "11bf2bbe2f33432fe69a334be969f4a4f936d635d484cb69bd2b3615ff4bfc65",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 21,
+          "fps": 30,
+          "duration": 0.7,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 5,
+            "height": 5
+          },
+          "layer": "battlefield"
+        },
+        {
+          "id": "breakwardrum-buff",
+          "file": "breakwardrum-buff.png",
+          "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/effects/breakwardrum-buff.png",
+          "bytes": 674667,
+          "sha256": "038c78de311b953c9e3a25b85397c3f7860f84950b81b69db327f92becce5db9",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 24,
+          "fps": 24,
+          "duration": 1.0,
+          "loop": true,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.7,
+            "height": 1.7
+          },
+          "layer": "battlefield"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "breakwardrum-sfx",
+          "file": "breakwardrum.mp3",
+          "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/sounds/breakwardrum.mp3",
+          "bytes": 4365,
+          "sha256": "84160d81bb47d683c0256c4d4a09d832f512631ca12f5c4a542141a285274e30",
+          "contentType": "audio/mpeg",
+          "duration": 0.65,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/implementation",
+        "bytes": 2362,
+        "sha256": "52fa3713b1b578be183694fa416e7b8b010205d8938df53e917f7709b041e5b3",
+        "contentType": "application/javascript"
+      }
+    },
+    {
+      "id": "commander-yuanlamp",
+      "version": "1.0.0",
+      "definition": {
+        "url": "/api/commander-equipment/commander-yuanlamp/1.0.0",
+        "bytes": 3215,
+        "sha256": "3303c268ade349fd3b2e04bf0dfa5e3eb1b235688c181a4da9e522d4da0669b8",
+        "contentType": "application/json"
+      },
+      "icon": {
+        "id": "yuanlamp-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/icons/icon.png",
+        "bytes": 24622,
+        "sha256": "b25af498c396818ec96a52e6018a38f582e98eb8f6b58a5c6cb4b6ab4c8df1bd",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "visualEffects": [
+        {
+          "id": "yuanlamp-ready",
+          "file": "yuanlamp-ready.png",
+          "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/effects/yuanlamp-ready.png",
+          "bytes": 307952,
+          "sha256": "deda9caf64f1a86e7e2ec8a4c616ceb22f9a9e72dfa635edc2a857e3d4823611",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 3,
+          "frames": 18,
+          "fps": 30,
+          "duration": 0.6,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 1.8,
+            "height": 1.8
+          },
+          "layer": "battlefield"
+        },
+        {
+          "id": "yuanlamp-grant",
+          "file": "yuanlamp-grant.png",
+          "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/effects/yuanlamp-grant.png",
+          "bytes": 395632,
+          "sha256": "5275cdcbdd352462f761731a49893239149b171a4698ada8385f893f040394ef",
+          "contentType": "image/png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "columns": 6,
+          "rows": 4,
+          "frames": 24,
+          "fps": 30,
+          "duration": 0.8,
+          "loop": false,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "worldSize": {
+            "width": 2,
+            "height": 2
+          },
+          "layer": "battlefield"
+        }
+      ],
+      "audioTracks": [
+        {
+          "id": "yuanlamp-sfx",
+          "file": "yuanlamp.mp3",
+          "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/sounds/yuanlamp.mp3",
+          "bytes": 4365,
+          "sha256": "d854745e2c3a9e168b04944762f6dd472b1408f28546fd16482c87adec58a2a0",
+          "contentType": "audio/mpeg",
+          "duration": 0.65,
+          "loop": false
+        }
+      ],
+      "implementation": {
+        "file": "implementation.mjs",
+        "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/implementation",
+        "bytes": 1847,
+        "sha256": "9825d41c6c5fb12c15a7e49f76671b1447f7fdbcee024af3ae4e10ed1e8bdf0d",
+        "contentType": "application/javascript"
+      }
+    }
+  ]
+}

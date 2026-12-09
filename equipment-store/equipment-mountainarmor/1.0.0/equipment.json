@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-mountainarmor",
+  "name": "镇岳甲",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "防御·站桩减伤",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "maxHpFlat": 150,
+    "armorFlat": 20
+  },
+  "description": "生命值+150，护甲+20。原地连续停留2秒后获得20%伤害减免；任意实际移动（主动或强制）立即移除减伤并重新计时。不消耗能量。",
+  "skill": {
+    "id": "mountainarmor-fortify",
+    "name": "不动如山",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-mountainarmor"
+    },
+    "rules": {
+      "stationaryDuration": 2,
+      "damageReduction": 0.2,
+      "displacementEpsilon": 1e-06,
+      "resetOnIntentionalMovement": true,
+      "resetOnForcedMovement": true,
+      "resetOnUnavailable": true,
+      "energyCost": 0,
+      "cooldown": 0,
+      "damageTakenMultiplier": 0.8
+    }
+  },
+  "icon": {
+    "id": "equipment-mountainarmor-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-mountainarmor/1.0.0/icons/icon.png",
+    "bytes": 23918,
+    "sha256": "ee01171db05955c0d499850fc1433507065f91562517eda6c437a31e8a0ddf46",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-mountainarmor-rise",
+      "file": "equipment-mountainarmor-rise.png",
+      "url": "/api/equipment/equipment-mountainarmor/1.0.0/effects/equipment-mountainarmor-rise.png",
+      "bytes": 474116,
+      "sha256": "f3a5fec7c8204803d5d4c44664447799322166a29d3a3696415d059e21648da9",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 20,
+      "fps": 30,
+      "duration": 0.6666666666666666,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.5,
+        "height": 2.5
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-mountainarmor-crest",
+      "file": "equipment-mountainarmor-crest.png",
+      "url": "/api/equipment/equipment-mountainarmor/1.0.0/effects/equipment-mountainarmor-crest.png",
+      "bytes": 297553,
+      "sha256": "7dea1c61bdc53d5f7de8ebc0e7860c15d26d26462eb1146e02f455336923824b",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-mountainarmor-foundation",
+      "file": "equipment-mountainarmor-foundation.png",
+      "url": "/api/equipment/equipment-mountainarmor/1.0.0/effects/equipment-mountainarmor-foundation.png",
+      "bytes": 648378,
+      "sha256": "a30bb8d54723b93e47fa25bb9ba1f34417e9c0e8208f4eacffcd1c42dc72e155",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.05,
+        "height": 2.05
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-mountainarmor-aegis",
+      "file": "equipment-mountainarmor-aegis.png",
+      "url": "/api/equipment/equipment-mountainarmor/1.0.0/effects/equipment-mountainarmor-aegis.png",
+      "bytes": 398816,
+      "sha256": "43460172567e6d7b1fd1f2d17974da9779701ad23b310722865e36a53d57adc5",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-mountainarmor-break",
+      "file": "equipment-mountainarmor-break.png",
+      "url": "/api/equipment/equipment-mountainarmor/1.0.0/effects/equipment-mountainarmor-break.png",
+      "bytes": 288595,
+      "sha256": "2b921cfde31648183d9d4c48a7c680d548461998b68eed42aa4a95428a395608",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.5,
+        "height": 2.5
+      },
+      "layer": "ground"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-mountainarmor-fortify",
+      "file": "equipment-mountainarmor-fortify.mp3",
+      "url": "/api/equipment/equipment-mountainarmor/1.0.0/sounds/equipment-mountainarmor-fortify.mp3",
+      "bytes": 8685,
+      "sha256": "6e6fcceee4862ef1f994d02ff7a19abd689349b252686e6b1f0757a216b522d8",
+      "contentType": "audio/mpeg",
+      "event": "fortify",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.67
+    },
+    {
+      "id": "equipment-mountainarmor-break",
+      "file": "equipment-mountainarmor-break.mp3",
+      "url": "/api/equipment/equipment-mountainarmor/1.0.0/sounds/equipment-mountainarmor-break.mp3",
+      "bytes": 6525,
+      "sha256": "17ea0beabbbe7cb878e812f78e92cbc6cb606e4424743c72a0fc7e6e31cc4b76",
+      "contentType": "audio/mpeg",
+      "event": "break",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.48
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-mountainarmor/1.0.0/implementation",
+    "bytes": 3311,
+    "sha256": "66bed3ce2fc3e4fc6e015e3af84baa94a60f4c08af5e1b63c721a3140a8c76a4",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-mountainarmor/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-mountainarmor/1.0.0/download",
+  "previewUrl": "/equipment/mountainarmor"
+}

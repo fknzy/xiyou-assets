@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-thunderdrum",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-thunderdrum/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "dea0ec0ee1d91affc579c5147bfe5914b0577235ddc874fcbe29ca222a3f0704",
+      "bytes": 6841
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "8708525ca715ea8e214e7c2628ab2ce016943c75f431f790299f2d61d3ad2e5e",
+      "bytes": 2609
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "6cebb7c8fb6026ec5eb18565257bed42266edeaf20d545dc9efbd62abaef517e",
+      "bytes": 234
+    }
+  ]
+}

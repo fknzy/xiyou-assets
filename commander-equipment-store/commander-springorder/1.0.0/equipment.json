@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-springorder",
+  "name": "春风令",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "召唤强化",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "summonMaxHpBonus": 0.08
+  },
+  "description": "召唤生命+8%。每18秒治疗全场己方在场受伤战斗单位8%其最大HP，不复活，满血跳过。",
+  "skill": {
+    "id": "springorder-skill",
+    "name": "春风回生",
+    "type": "automatic",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-springorder",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "cooldown": 18,
+      "healMaxHpRatio": 0.08
+    }
+  },
+  "icon": {
+    "id": "springorder-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-springorder/1.0.0/icons/icon.png",
+    "bytes": 4187,
+    "sha256": "50ac73930249446b9df5853cd1fd4398408ecc203e2bf21c128d3b800a1644eb",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "springorder-bloom",
+      "file": "springorder-bloom.png",
+      "url": "/api/commander-equipment/commander-springorder/1.0.0/effects/springorder-bloom.png",
+      "bytes": 522383,
+      "sha256": "34c5dbb8b532b3c9fc655365f9e3076a9ee2775fdefa10281fab14ff28599e08",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 30,
+      "duration": 0.8,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "springorder-wave",
+      "file": "springorder-wave.png",
+      "url": "/api/commander-equipment/commander-springorder/1.0.0/effects/springorder-wave.png",
+      "bytes": 448091,
+      "sha256": "30397d32b284f5c9b67e645ea20ffdb99d2ab0b2eb901d3bb8a2afd0b229880b",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 30,
+      "duration": 0.8,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 8,
+        "height": 8
+      },
+      "layer": "battlefield"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "springorder-sfx",
+      "file": "springorder.mp3",
+      "url": "/api/commander-equipment/commander-springorder/1.0.0/sounds/springorder.mp3",
+      "bytes": 4581,
+      "sha256": "a7d8c091951c1d8cad49ce1d74b0526414835cc41c20536e1f5c1c0f1a7fadef",
+      "contentType": "audio/mpeg",
+      "duration": 0.7,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-springorder/1.0.0/implementation",
+    "bytes": 2195,
+    "sha256": "decf10166237815ef32e53471f79c7624a510ab34ed7c7e1a06b972f5927908e",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/springorder",
+  "downloadUrl": "/api/commander-equipment/commander-springorder/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-springorder/1.0.0"
+}

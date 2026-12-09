@@ -1,0 +1,24 @@
+{
+  "heroId": "zhenyuan",
+  "name": "镇元子",
+  "version": "1.0.1",
+  "manifestUrl": "/api/content/heroes/zhenyuan/1.0.1",
+  "definitionSha256": "6d167c7dab3859eb0ec78a94b11d19e19d2dcedea14796fd03852a701c0c8d7a",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "banish",
+      "name": "袖里乾坤",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "sideSweep",
+      "name": "拂尘拨阵",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-demonrope",
+  "name": "缚妖索",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "攻击·首击控速",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "attackFlat": 15
+  },
+  "description": "攻击+15。首次成功普攻命中每个存活敌方真实英雄时，施加40%减速2秒；同一目标每场仅触发一次，可净化，召唤物、普通单位及控制免疫目标不触发。",
+  "skill": {
+    "id": "demonrope-bind",
+    "name": "缚妖迟行",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-demonrope"
+    },
+    "rules": {
+      "moveSpeedReduction": 0.4,
+      "duration": 2,
+      "trigger": "firstSuccessfulBasicPerLivingEnemyHero",
+      "targetLimitPerBattle": 1,
+      "dispellable": true,
+      "deduplicateAttackId": true,
+      "ignoreSummonsOrdinary": true,
+      "controlImmuneExcluded": true,
+      "energyCost": 0
+    }
+  },
+  "icon": {
+    "id": "equipment-demonrope-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-demonrope/1.0.0/icons/icon.png",
+    "bytes": 23802,
+    "sha256": "a77038754db72e835069b4e2fe627d51d53a10fdcfd5123dbb88f77a9258fa70",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-demonrope-cast",
+      "file": "equipment-demonrope-cast.png",
+      "url": "/api/equipment/equipment-demonrope/1.0.0/effects/equipment-demonrope-cast.png",
+      "bytes": 309013,
+      "sha256": "843699f60a3e9889819d7fca2b87654637e057adeec0a2d8b354abe3bff47b6b",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.4,
+        "height": 1.4
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-demonrope-lash",
+      "file": "equipment-demonrope-lash.png",
+      "url": "/api/equipment/equipment-demonrope/1.0.0/effects/equipment-demonrope-lash.png",
+      "bytes": 184278,
+      "sha256": "bd17d5dc3c7386ea174006fbf1314f2f7c0defd47ac25e6066ba21e2dca6a4c9",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.5,
+        "height": 0.55
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-demonrope-knot",
+      "file": "equipment-demonrope-knot.png",
+      "url": "/api/equipment/equipment-demonrope/1.0.0/effects/equipment-demonrope-knot.png",
+      "bytes": 332325,
+      "sha256": "a708f38adbd8b91ab5ac061af6dc7da436394ae2b9d2217c54a99fb3649dddd1",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-demonrope-bind-loop",
+      "file": "equipment-demonrope-bind-loop.png",
+      "url": "/api/equipment/equipment-demonrope/1.0.0/effects/equipment-demonrope-bind-loop.png",
+      "bytes": 477327,
+      "sha256": "0e4ffd0e1f83efad6c3a7478a48cc57cd2e2143cdf22ab26721b45908457f44e",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.3,
+        "height": 1.3
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-demonrope-unravel",
+      "file": "equipment-demonrope-unravel.png",
+      "url": "/api/equipment/equipment-demonrope/1.0.0/effects/equipment-demonrope-unravel.png",
+      "bytes": 145317,
+      "sha256": "5c832d36e00175ff10af4a9f880d0664e184cd6497aad36891c3d7bc8e854653",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 13,
+      "fps": 30,
+      "duration": 0.43333333333333335,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-demonrope-bind",
+      "file": "equipment-demonrope-bind.mp3",
+      "url": "/api/equipment/equipment-demonrope/1.0.0/sounds/equipment-demonrope-bind.mp3",
+      "bytes": 6093,
+      "sha256": "ea68a8f641ba0ed1b782b39717c37717caa8b766cf7ccc12b9854f2b3c6cc497",
+      "contentType": "audio/mpeg",
+      "event": "bind",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.45
+    },
+    {
+      "id": "equipment-demonrope-release",
+      "file": "equipment-demonrope-release.mp3",
+      "url": "/api/equipment/equipment-demonrope/1.0.0/sounds/equipment-demonrope-release.mp3",
+      "bytes": 5661,
+      "sha256": "b823a16d5f86d4427cbd55e91a703407c7466bcc5ecd2d3ca4e7fd593428b957",
+      "contentType": "audio/mpeg",
+      "event": "release",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.43
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-demonrope/1.0.0/implementation",
+    "bytes": 2820,
+    "sha256": "fc7d591686b35c1eab5513e550e8f5b4854ec56c967cffeb592a7631773cf742",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-demonrope/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-demonrope/1.0.0/download",
+  "previewUrl": "/equipment/demonrope"
+}

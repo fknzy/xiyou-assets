@@ -1,0 +1,2 @@
+天罗缚网 · 独立强化技能 1.0.0
+createSnareTrap(rules)，cast(now,caster,currentAttackTarget,host) 在目标当前位置或根据 vx/vy（也支持 movementDirection.x/y）归一化方向向前预测0.6格。若世界有坐标限制，host.clampPosition 可提供合法坐标。锁定后不跟随。每帧 tick(now,units,host)；0.6秒准备完成，之后持续5秒。第一个圈内存活敌人（同一帧选择距中心最近，稳定ID平局规则）触发；所有此刻半径1格内存活敌人受到80%快照ATK伤害；幸存敌人定身1.5秒，每帧 modifiers(now,unit) 的 moveSpeedMultiplier=0，canAct=true 表示只禁止移动，不禁止普攻/施法。友军不触发也不伤害。陷阱先销毁再结算，确保不重复触发；到期仅消散。冷却13秒自触发或自然到期开始，host.cooldownMultiplier 提供倍率。host.damage 走宿主结算流程。onSetup/onArm/onTrigger/onRoot/onRootEnd/onEnd 驱动表现。世界格坐标；固定陷阱布设后独立存在。原游戏未修改，待 Codex 接入。

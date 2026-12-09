@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-soul-harvest",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-soul-harvest/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "9ac13011441a55f0f8ddb7632a575d2a5148e514c0111818d647505213143a14",
+      "bytes": 2363
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "bbf35fb584c4eef5f0ffb0f7d7eff93d5cc7c29390d859741f5a18e300f8e6a0",
+      "bytes": 5432
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/reinforcement/augment-soul-harvest/1.0.0/download",
+    "sha256": "7a961ea27a8a9d49c435ff68168896ec3911d203eeba5f74eace4e2d648d4d73",
+    "bytes": 8598,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/reinforcement/augment-soul-harvest/1.0.0/manifest"
+}

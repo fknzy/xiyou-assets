@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "red-boy",
+  "name": "红孩儿",
+  "role": "法师",
+  "weapon": "火尖枪",
+  "version": "1.0.0",
+  "type": "sprite-sheet",
+  "texture": "sprite.png",
+  "frameWidth": 209,
+  "frameHeight": 209,
+  "columns": 6,
+  "rows": 6,
+  "facing": "right",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "attack": {
+      "row": 2,
+      "frames": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "cast": {
+      "row": 3,
+      "frames": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "hit": {
+      "row": 4,
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "death": {
+      "row": 5,
+      "frames": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "fps": 8,
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "package": {
+    "url": "/api/commander-sdk/1.0.0/download",
+    "bytes": 60458,
+    "sha256": "0679de91ed1a362958ba6c82e418d4427458433550b2eef6790ac8c2210d7d78",
+    "contentType": "application/zip"
+  },
+  "assets": {
+    "url": "/api/commander-sdk/1.0.0/assets",
+    "bytes": 35668,
+    "sha256": "19423af35e2f75d2502611eb2739d6bc3058383378a85d57cc342b5cedf83a00",
+    "contentType": "application/json"
+  },
+  "documentation": {
+    "url": "/api/commander-sdk/1.0.0/docs",
+    "bytes": 3930,
+    "sha256": "c7a050fd5c959f021f798efc60b90c92008bb5e5593b4ec0d28cbaa08e9678b8",
+    "contentType": "text/plain"
+  },
+  "equipmentCount": 12
+}

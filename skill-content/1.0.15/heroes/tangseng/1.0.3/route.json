@@ -1,0 +1,24 @@
+{
+  "heroId": "tangseng",
+  "name": "唐僧",
+  "version": "1.0.3",
+  "manifestUrl": "/api/content/heroes/tangseng/1.0.3",
+  "definitionSha256": "db48547af3b42a42d965300ed8f31903afb39124c6f19ac6e1df1ece5bd66e37",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "purify",
+      "name": "诵经净障",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "ward",
+      "name": "护经",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-soulblade",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-soulblade/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "98293d69447ff9bdcd7aba2b5d5099b2d5e08e85570e0b3e50f528162ab0eadb",
+      "bytes": 4072
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "ef84e94bdecd7df98e9451ea9126f612121ee6cb5faa0492ea460bd38b790805",
+      "bytes": 2005
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "ab63563d6516a6eae99ca4f0fa6622943dd51c56b8c7dda8369a497176f86af7",
+      "bytes": 230
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-soulblade/1.0.0/download",
+    "sha256": "b72c985f5ba7dc2fd90f910c33476f96aa136f31818806992bcb6a80bb817f9b",
+    "bytes": 3263,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-soulblade/1.0.0/manifest"
+}

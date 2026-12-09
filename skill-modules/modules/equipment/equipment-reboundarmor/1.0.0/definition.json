@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-reboundarmor",
+  "name": "反震甲",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "防御·反伤",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "maxHpFlat": 180,
+    "armorFlat": 15
+  },
+  "description": "生命+180、护甲+15。实际受到敌方非装备、非转移生命伤害后，向伤害来源返还该次实际HP损失20%的魔法伤害，冷却2秒，不递归，致死不触发。",
+  "skill": {
+    "id": "reboundarmor-skill",
+    "name": "反震",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-reboundarmor"
+    },
+    "rules": {
+      "cooldown": 2,
+      "reflectRatio": 0.2
+    }
+  },
+  "icon": {
+    "id": "equipment-reboundarmor-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-reboundarmor/1.0.0/icons/icon.png",
+    "bytes": 20554,
+    "sha256": "53c3b123dbf8f910cdbfcf8524f93294c59d2a835588266e846f94b744007ab2",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-reboundarmor-pulse",
+      "file": "equipment-reboundarmor-pulse.png",
+      "url": "/api/equipment/equipment-reboundarmor/1.0.0/effects/equipment-reboundarmor-pulse.png",
+      "bytes": 287515,
+      "sha256": "ad349258a93fc033309f18a4ba773bfdbb2d18fdcf48ba847af61e4fb0726069",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-reboundarmor-impact",
+      "file": "equipment-reboundarmor-impact.png",
+      "url": "/api/equipment/equipment-reboundarmor/1.0.0/effects/equipment-reboundarmor-impact.png",
+      "bytes": 460410,
+      "sha256": "b7e0264a6a836a30bbb96d3ff601bbf3243908b4c75459dbcc1b8d9e43ffc624",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-reboundarmor-gain",
+      "file": "equipment-reboundarmor-gain.mp3",
+      "url": "/api/equipment/equipment-reboundarmor/1.0.0/sounds/equipment-reboundarmor-gain.mp3",
+      "bytes": 3933,
+      "sha256": "3524d221efe69ba1510afdeac40654518083adac60d07a638bdbff2435156555",
+      "contentType": "audio/mpeg",
+      "event": "gain",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.6
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/equipment/equipment-reboundarmor/1.0.0/implementation",
+    "bytes": 1553,
+    "sha256": "5b3730d26339fd831ddc5e6e91d078c579742d00a6148726ffae2786330167cc",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-reboundarmor/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-reboundarmor/1.0.0/download",
+  "previewUrl": "/equipment/reboundarmor"
+}

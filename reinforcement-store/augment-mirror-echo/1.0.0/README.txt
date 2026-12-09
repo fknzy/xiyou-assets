@@ -1,0 +1,3 @@
+镜影分身 · 独立强化技能
+cast(now,caster,host)成功即开始6秒镜影。镜像仅表现层对象，按实际施法者位置绘制，不加入单位列表或碰撞。onBasicAttack(now,caster,target,event,host)在主攻成功命中后调用，event需含稳定attackId、kind:'basic'、successful:true、critical、criticalMultiplier，以及可选attackSnapshot（该普攻实际攻击力快照；否则取caster.attack）。每个attackId只记一次，6秒内最多排队3次，均在0.35秒后用其攻击力快照*0.45*实际暴击倍率落到原主目标。死亡/变为友方则消散，不转移。镜影伤害不再触发普攻事件。host.damage(target,amount,{type:'mirror-echo',source,castId,attackId,critical,criticalMultiplier,triggerBasicAttack:false,time})应通过宿主真实伤害结算，critical表示已乘倍率，不应再次乘入。
+按帧调用step(now,host)；满3次结算（含消散）即开始冷却，否则满6秒并等最后一个已排队回声结算后开始14秒冷却，受host.cooldownMultiplier影响。该参考模块不修改原游戏，游戏宿主集成时应使用同一个稳定caster对象和目标实体，world-grid坐标仅表现层使用。

@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "id": "yellow-wind",
+  "name": "黄风怪",
+  "version": "0.1.1",
+  "status": "prototype",
+  "modelId": "yellow-wind",
+  "modelVersion": "1.0.0",
+  "role": "法师",
+  "materials": [
+    "黄",
+    "风",
+    "怪"
+  ],
+  "summonThreshold": 12,
+  "stats": {
+    "hp": 685,
+    "armor": 13,
+    "attack": 46,
+    "interval": 1.18,
+    "range": 3.5,
+    "speed": 1.45,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "projectile": {
+        "effect": "sand-bolt",
+        "speed": 8,
+        "visualOnly": true,
+        "attach": "target"
+      }
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "samadhi_wind",
+      "name": "三昧神风",
+      "type": "active",
+      "description": "以当前目标为中心2.5格内最多4名敌人，125%攻击伤害，攻速降低25%持续3秒，可净化，刷新不叠加。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "nearbyEnemy",
+        "center": "currentTarget",
+        "radius": 2.5,
+        "limit": 4,
+        "sort": [
+          "distanceAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 1.25,
+          "triggersHit": false
+        },
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "dust_wind",
+            "duration": 3,
+            "attackSpeedPct": -0.25,
+            "stacking": "refresh",
+            "dispellable": true
+          }
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "sand-cast",
+            "attach": "caster"
+          },
+          {
+            "event": "onImpact",
+            "effect": "sand-burst",
+            "attach": "targetPosition"
+          },
+          {
+            "event": "status_active",
+            "status": "dust_wind",
+            "effect": "dust-wind",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "expired_or_cleansed"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-samadhi-wind-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-samadhi-wind-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "sand_grain",
+      "name": "风沙侵袭",
+      "type": "passive",
+      "description": "每第4次普攻使当前目标移速降低20%持续2秒。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 4
+      },
+      "selector": {
+        "type": "currentTarget"
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "sand_slow",
+            "duration": 2,
+            "moveSpeedPct": -0.2,
+            "stacking": "refresh",
+            "dispellable": true
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "sand_slow",
+            "effect": "sand-slow",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "expired_or_cleansed"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-sand-grain-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "sand-cast",
+      "file": "sand-cast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.45,
+      "fps": 26.666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.3,
+        "height": 1.3
+      },
+      "sha256": "1b9804aa7e85d7fbf41b920ec698999e018ad2fce7032b493de9e862a7847188"
+    },
+    {
+      "id": "sand-burst",
+      "file": "sand-burst.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.7,
+      "fps": 17.142857142857142,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 5,
+        "height": 5
+      },
+      "sha256": "7e08b3dd539c534a779cde7e19518a24b4e6c52583145f3f7513467f65c3a10f"
+    },
+    {
+      "id": "dust-wind",
+      "file": "dust-wind.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.86
+      },
+      "worldSize": {
+        "width": 0.9,
+        "height": 1.1
+      },
+      "sha256": "1b9804aa7e85d7fbf41b920ec698999e018ad2fce7032b493de9e862a7847188"
+    },
+    {
+      "id": "sand-slow",
+      "file": "sand-slow.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.86
+      },
+      "worldSize": {
+        "width": 0.8,
+        "height": 0.8
+      },
+      "sha256": "bf77cbb68d17ced76475491469b5beda279dcfc075b91f1d3afe119d94ebfae6"
+    },
+    {
+      "id": "sand-bolt",
+      "file": "sand-bolt.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.8,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.65,
+        "height": 0.32
+      },
+      "sha256": "2d28f5248b39586e0a9b8908833a5529b23a0cde5f9120807fe59f75394234c6"
+    }
+  ],
+  "preview": {
+    "engine": "yellow_wind_v1",
+    "gameplayNote": "新增玩法原型；以当前目标中心筛选四敌，独立沙暴范围与单体减速状态。"
+  },
+  "sourceStatus": "draft",
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "yellow-wind",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/yellow-wind/1.0.0",
+    "downloadUrl": "/api/audio/heroes/yellow-wind/1.0.0/download",
+    "sha256": "b71971e646c27b31b9acd5b0c3cada09bb8316732cec1ebbe40be9558296f8bb"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-iceheart",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-iceheart/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "7255b7526304ee7ab900ebc96b7737a32468cb52ac67c5ea3b78e0e8193c962d",
+      "bytes": 6683
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "754a3e8d592de6ad77969ad8c36da56c89f86f99fab23d122d20ebeb6ad1f80f",
+      "bytes": 3107
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "06b67fdd6e4476e4ba0e64b4b6084eaa2a534d77199d7113eaa2bed610cc5172",
+      "bytes": 228
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-tidehalberd",
+  "name": "破海戟",
+  "version": "1.0.1",
+  "type": "equipment",
+  "category": "攻击·生命穿透",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {},
+  "description": "每次成功普攻命中，额外造成当前目标最大生命3%真实伤害，不暴击、不触发普攻、无护甲减伤；仍经过正常护盾。",
+  "skill": {
+    "id": "tidehalberd-passive",
+    "name": "破海浪潮",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-tidehalberd"
+    },
+    "rules": {
+      "hitCount": 1,
+      "maxHpRatio": 0.03,
+      "damageType": "true",
+      "criticalPolicy": "never",
+      "triggerBasicAttack": false,
+      "requiresSuccessfulBasic": true,
+      "resetOnDeath": true
+    }
+  },
+  "icon": {
+    "id": "equipment-tidehalberd-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-tidehalberd/1.0.1/icons/icon.png",
+    "bytes": 21881,
+    "sha256": "aa510392d86ca505afe4c132beaa519d8b93f10bc611548a8a7c4ab1133903f5",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-tidehalberd-charge",
+      "file": "equipment-tidehalberd-charge.png",
+      "url": "/api/equipment/equipment-tidehalberd/1.0.1/effects/equipment-tidehalberd-charge.png",
+      "bytes": 94594,
+      "sha256": "7e971bb9110385a00ea1953436ffa2c68cdc438e0281cfd79ac0c481842c18a0",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.2,
+        "height": 1.2
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-tidehalberd-wave",
+      "file": "equipment-tidehalberd-wave.png",
+      "url": "/api/equipment/equipment-tidehalberd/1.0.1/effects/equipment-tidehalberd-wave.png",
+      "bytes": 388538,
+      "sha256": "faa525774465fbb8d8dac7147643b19524cbd5c7b344df0205f18ced455d82eb",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.8,
+        "height": 1.8
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-tidehalberd-impact",
+      "file": "equipment-tidehalberd-impact.png",
+      "url": "/api/equipment/equipment-tidehalberd/1.0.1/effects/equipment-tidehalberd-impact.png",
+      "bytes": 195378,
+      "sha256": "e08e01fedc2d43f23e0d25d2759ad9b530b7016087e2c7636eeda70b6594b5dc",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.2,
+        "height": 1.2
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-tidehalberd-impact",
+      "file": "equipment-tidehalberd-impact.mp3",
+      "url": "/api/equipment/equipment-tidehalberd/1.0.1/sounds/equipment-tidehalberd-impact.mp3",
+      "bytes": 6093,
+      "sha256": "49e0db0d576c70b73802492b6ae21cd4e80e6a2b15ba4164ae7a8e94aec0d030",
+      "contentType": "audio/mpeg",
+      "event": "impact",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.45
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/equipment/equipment-tidehalberd/1.0.1/implementation",
+    "bytes": 1690,
+    "sha256": "90a23dd5f9c19ef336a800b92b802adcde3dd8ad8ea9267b2c4197b6eafeae35",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-tidehalberd/1.0.1",
+  "downloadUrl": "/api/equipment/equipment-tidehalberd/1.0.1/download",
+  "previewUrl": "/equipment/tidehalberd"
+}

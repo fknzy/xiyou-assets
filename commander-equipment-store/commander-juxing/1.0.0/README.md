@@ -1,0 +1,1 @@
+聚星盘 1.0.0：召唤攻击×1.08。真实合法棋盘踩格每6次，给第6次对应格额外1进度。宿主 onTileStep({ownerId,team,source:'board',copy:false,successful:true,legal:true,stepId,tileId,time})；唯一stepId去重。宿主 addTileProgress({ownerId,team,tileId,amount:1,source:'commander-equipment',sourceStepId,recursive:false}) 应按正常进度/激活流程处理，禁止强行直接召唤或跳越规则，不产生递归踩格事件；返回实际成功结果。宿主可拒绝不存在/不合法格子。modifiers返回召唤攻击乘数，drainEvents供客户端播放。

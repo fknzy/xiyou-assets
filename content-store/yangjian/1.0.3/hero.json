@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "id": "yangjian",
+  "name": "杨戬",
+  "version": "1.0.3",
+  "status": "prototype",
+  "modelId": "yangjian",
+  "modelVersion": "1.0.0",
+  "role": "战士",
+  "materials": [
+    "杨",
+    "戬"
+  ],
+  "summonThreshold": 36,
+  "stats": {
+    "hp": 850,
+    "armor": 22,
+    "attack": 44,
+    "interval": 1.1,
+    "range": 1.85,
+    "speed": 1.9,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "celestial-slash",
+          "attach": "caster",
+          "orient": "target"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "houndHunt",
+      "name": "哮天追猎",
+      "type": "active",
+      "description": "哮天犬扑咬当前目标造成200%攻击伤害；若目标被天眼识破且仍存活，再追咬两次各55%攻击。施法时自身恢复100%攻击力的生命，不超过最大生命。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "currentEnemy",
+        "range": "stats.range"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 2
+        },
+        {
+          "op": "conditional_repeat_damage",
+          "target": "selected",
+          "status": "insight",
+          "count": 2,
+          "multiplier": 0.55,
+          "requiresAlive": true
+        },
+        {
+          "op": "heal",
+          "target": "caster",
+          "multiplier": 1
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "projectile": {
+          "effect": "hound-run",
+          "speed": 6,
+          "visualOnly": true,
+          "attach": "target"
+        },
+        "events": [
+          {
+            "event": "onVisualImpact",
+            "effect": "hound-bite",
+            "attach": "target"
+          },
+          {
+            "event": "onFollowup",
+            "effect": "hound-bite",
+            "attach": "target",
+            "repeatInterval": 0.28
+          },
+          {
+            "event": "onHeal",
+            "effect": "prepared-aura",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-hound-hunt-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-hound-hunt-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "insight",
+      "name": "天眼",
+      "type": "passive",
+      "description": "连续普攻同一目标2次，使目标被识破5秒，装备和技能提供的额外攻速加成降低65%。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 2,
+        "sameTarget": true
+      },
+      "selector": {
+        "type": "currentEnemy"
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "insight",
+            "duration": 5,
+            "extraHasteMultiplier": 0.35,
+            "stacking": "refresh"
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "insight",
+            "effect": "insight-eye",
+            "attach": "eachTarget",
+            "offsetWorld": {
+              "y": -0.82
+            },
+            "loop": true,
+            "stop": "expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-insight-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "prepareStrike",
+      "name": "蓄势",
+      "type": "passive",
+      "description": "每2.5秒存一次蓄势，最多1次；下一次普攻攻击力提高30%，暴击率+10个百分点，暴击伤害+20个百分点，攻速提高20%。",
+      "trigger": {
+        "event": "interval",
+        "seconds": 2.5,
+        "maxCharges": 1
+      },
+      "selector": {
+        "type": "self"
+      },
+      "effects": [
+        {
+          "op": "prepare_basic_attack",
+          "target": "caster",
+          "charges": 1,
+          "attackBonus": 0.3,
+          "critChance": 0.1,
+          "critMultiplier": 0.2,
+          "attackSpeed": 0.2,
+          "shortenPendingInterval": true
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "preparedStrike",
+            "effect": "prepared-aura",
+            "attach": "caster",
+            "loop": true,
+            "stop": "consumed"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-prepare-strike-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "hound-run",
+      "file": "hound-run.png",
+      "frameWidth": 80,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.65,
+      "fps": 18.46153846153846,
+      "loop": true,
+      "anchor": {
+        "x": 0.55,
+        "y": 0.8
+      },
+      "worldSize": {
+        "width": 1.1,
+        "height": 0.65
+      },
+      "sha256": "bc79337d31633e066e7af0681c7089dbaf3e82861d0183c19724dbca4ab6d1ac"
+    },
+    {
+      "id": "celestial-slash",
+      "file": "celestial-slash.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.3,
+      "fps": 40.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.45,
+        "height": 1.45
+      },
+      "sha256": "af0dff4256cea219a7aebbf55ebc4650e11b4fe70b60738c97494801df39d3d2"
+    },
+    {
+      "id": "insight-eye",
+      "file": "insight-eye.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.9,
+      "fps": 13.333333333333332,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.6,
+        "height": 0.6
+      },
+      "sha256": "e0a1fd2053c005337a5e1a4a8f2e93d99f76cec44084ca1d0e24bdd6bfd7a769"
+    },
+    {
+      "id": "hound-bite",
+      "file": "hound-bite.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.3,
+      "fps": 40.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.0,
+        "height": 1.0
+      },
+      "sha256": "4eca75a6ac023196da06ee438f459d471e037ff54d0e430907dd02d8177db503"
+    },
+    {
+      "id": "prepared-aura",
+      "file": "prepared-aura.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      },
+      "worldSize": {
+        "width": 1.0,
+        "height": 1.2
+      },
+      "sha256": "dc4566da80ae930d8d20784da5ab9ee981ea3d90e71d9f4a4bd1322e62e4fee6"
+    }
+  ],
+  "preview": {
+    "engine": "celestial_hound_v1",
+    "gameplayNote": "哮天犬动态追咬；天眼两次命中触发，蓄势每2.5秒蓄存，追猎后自身回复。技能逻辑均为现有宿主配置。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "yangjian",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/yangjian/1.0.0",
+    "downloadUrl": "/api/audio/heroes/yangjian/1.0.0/download",
+    "sha256": "dde3863c491e434f9e23dfd5ee4dfc1fb5af3e33941183cfaf1dc1f245ee7100"
+  }
+}

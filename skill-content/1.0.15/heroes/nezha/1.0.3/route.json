@@ -1,0 +1,31 @@
+{
+  "heroId": "nezha",
+  "name": "哪吒",
+  "version": "1.0.3",
+  "manifestUrl": "/api/content/heroes/nezha/1.0.3",
+  "definitionSha256": "1e4e2884398a68e32da04d61e4521cb0a9d33d609a80ed598b5fb77d8a0f245b",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "pierce",
+      "name": "火尖突",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "combo",
+      "name": "连环枪",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "breakShield",
+      "name": "破甲",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

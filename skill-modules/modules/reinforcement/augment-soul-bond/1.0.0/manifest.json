@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-soul-bond",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-soul-bond/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "68884fd9555b88694258c45dba8caa15b3dfb2eaea5007c12703d77ef63f7a58",
+      "bytes": 2621
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "0d9b4ce9a9f84462336afc0cb0fa092234bdbdc08e0274ae40d45c92096d8e7a",
+      "bytes": 5614
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/reinforcement/augment-soul-bond/1.0.0/download",
+    "sha256": "6071ff971e1fbdc174b7f972271c1200b81dddae3455fe20516c546c783a44bf",
+    "bytes": 8777,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/reinforcement/augment-soul-bond/1.0.0/manifest"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-frostpendant",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-frostpendant/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "28e61c87410a32457a67d4ff4a96d6f9abbc0c78cb8b367f966c28c3097158ef",
+      "bytes": 3323
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "6e7d63087b6aa02b2f330b8bffa390cfe1afc56e44b2f5129210a9a2e1766da7",
+      "bytes": 1492
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "372787e337ceaddfe250e3c6966b7e1000b39c61161346c1bb6876d0e34e0a5f",
+      "bytes": 236
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-frostpendant/1.0.0/download",
+    "sha256": "5e9963df51ced9dec95b028a1d394e484ae376648f2c4685d69244c84b041efc",
+    "bytes": 2873,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-frostpendant/1.0.0/manifest"
+}

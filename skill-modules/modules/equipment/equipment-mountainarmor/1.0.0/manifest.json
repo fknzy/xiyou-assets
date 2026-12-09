@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-mountainarmor",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-mountainarmor/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "523a5216f929ff32182c5d40e49cd291d20a5cf4dab5207cd3f0b121be5b8ae0",
+      "bytes": 6106
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "66bed3ce2fc3e4fc6e015e3af84baa94a60f4c08af5e1b63c721a3140a8c76a4",
+      "bytes": 3311
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "d9db627611e4e51c45cb3ce7c448c9fac6d56bf23438a1c239b19fc5030ef211",
+      "bytes": 238
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-mountainarmor/1.0.0/download",
+    "sha256": "4649beb4e9bca0f872c18eeb37e089d0e1955dd85f31151f05412a9266893988",
+    "bytes": 3935,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-mountainarmor/1.0.0/manifest"
+}

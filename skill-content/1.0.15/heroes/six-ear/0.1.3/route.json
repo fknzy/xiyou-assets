@@ -1,0 +1,24 @@
+{
+  "heroId": "six-ear",
+  "name": "六耳猕猴",
+  "version": "0.1.3",
+  "manifestUrl": "/api/content/heroes/six-ear/0.1.3",
+  "definitionSha256": "6522c54336239ed4edd5ad830492542d2eaa3489366f567c624c6c959ac09279",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "mirror_echo",
+      "name": "幻影重击",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "mirror_strike",
+      "name": "同声幻击",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

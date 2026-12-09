@@ -1,0 +1,24 @@
+{
+  "heroId": "white-bone",
+  "name": "白骨精",
+  "version": "1.0.1",
+  "manifestUrl": "/api/content/heroes/white-bone/1.0.1",
+  "definitionSha256": "4e4e14e829b62e897a91ccfd9a1a352e45bdecf936ace2efcfc0e451a43d322b",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "boneStrike",
+      "name": "白骨索命",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "boneBlight",
+      "name": "蚀骨",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

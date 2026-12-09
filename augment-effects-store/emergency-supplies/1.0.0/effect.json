@@ -1,0 +1,21 @@
+{
+  "id": "emergency-supplies",
+  "key": "应急补给",
+  "name": "应急补给",
+  "description": "选中时获得 10 灵石，所有存活友军恢复各自最大生命的 12%。",
+  "version": "1.0.0",
+  "hostContractVersion": "1",
+  "type": "config",
+  "events": {
+    "selected": [
+      {
+        "op": "gainGold",
+        "amount": 10
+      },
+      {
+        "op": "healAllies",
+        "amount": 0.12
+      }
+    ]
+  }
+}

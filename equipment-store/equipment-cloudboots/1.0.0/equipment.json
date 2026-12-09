@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-cloudboots",
+  "name": "流云履",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "机动·移动充能",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "moveSpeedBonus": 0.15
+  },
+  "description": "移动速度+15%。累计实际移动3格，下一次成功普攻额外造成80%攻击力物理伤害；主动与强制位移均计入，最多储存一次，充满后不再积攒。",
+  "skill": {
+    "id": "cloudboots-surge",
+    "name": "踏云击",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-cloudboots"
+    },
+    "rules": {
+      "distanceThreshold": 3,
+      "damageMultiplier": 0.8,
+      "damageType": "physical",
+      "forcedMovementCounts": true,
+      "blockedMovementCounts": false,
+      "maxCharges": 1,
+      "discardOverflow": true,
+      "accumulateWhileCharged": false,
+      "consumeOnSuccessfulBasic": true,
+      "criticalPolicy": "never",
+      "triggerBasicAttack": false,
+      "energyCost": 0
+    }
+  },
+  "icon": {
+    "id": "equipment-cloudboots-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-cloudboots/1.0.0/icons/icon.png",
+    "bytes": 30264,
+    "sha256": "8ce87d4258b9c96f41447f15edc68262ccc645f4eb0862ef9beb8066c74130a4",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-cloudboots-trail",
+      "file": "equipment-cloudboots-trail.png",
+      "url": "/api/equipment/equipment-cloudboots/1.0.0/effects/equipment-cloudboots-trail.png",
+      "bytes": 530193,
+      "sha256": "d6c15ec35793f5672a623265f6bed65fd841099812eb0349ecfc21afefd4af74",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-cloudboots-gather",
+      "file": "equipment-cloudboots-gather.png",
+      "url": "/api/equipment/equipment-cloudboots/1.0.0/effects/equipment-cloudboots-gather.png",
+      "bytes": 480963,
+      "sha256": "f5dc7126d857c243eae1752b75a99db1fdb404d89e70c8f69f86c0e39c30423e",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2,
+        "height": 2
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-cloudboots-ready",
+      "file": "equipment-cloudboots-ready.png",
+      "url": "/api/equipment/equipment-cloudboots/1.0.0/effects/equipment-cloudboots-ready.png",
+      "bytes": 353359,
+      "sha256": "c504587658b426aba70997c25b31980fd6bd681a2696edff147c317a6e43872a",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.8,
+        "height": 1.8
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-cloudboots-surge",
+      "file": "equipment-cloudboots-surge.png",
+      "url": "/api/equipment/equipment-cloudboots/1.0.0/effects/equipment-cloudboots-surge.png",
+      "bytes": 295438,
+      "sha256": "c2d6677cf9bcaaf056a49c63da58010ffea8da33da77ff8e28d02f8b1406d7d1",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 14,
+      "fps": 30,
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.15,
+        "height": 2.15
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-cloudboots-impact",
+      "file": "equipment-cloudboots-impact.png",
+      "url": "/api/equipment/equipment-cloudboots/1.0.0/effects/equipment-cloudboots-impact.png",
+      "bytes": 271092,
+      "sha256": "93dd0a278f55393c50fa7a3e44139bcb745dc36e13b87627c00fb2f16ba1434b",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.35,
+        "height": 1.35
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-cloudboots-ready",
+      "file": "equipment-cloudboots-ready.mp3",
+      "url": "/api/equipment/equipment-cloudboots/1.0.0/sounds/equipment-cloudboots-ready.mp3",
+      "bytes": 6525,
+      "sha256": "03d4407357c197e96b45dc7db48248fc489536b3106d37f29988b721ad7cba23",
+      "contentType": "audio/mpeg",
+      "event": "ready",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.5
+    },
+    {
+      "id": "equipment-cloudboots-strike",
+      "file": "equipment-cloudboots-strike.mp3",
+      "url": "/api/equipment/equipment-cloudboots/1.0.0/sounds/equipment-cloudboots-strike.mp3",
+      "bytes": 5661,
+      "sha256": "d6ed518df0076b702f684cbe53063de3e2df6791014fba176274cffc0625cda5",
+      "contentType": "audio/mpeg",
+      "event": "strike",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.43
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-cloudboots/1.0.0/implementation",
+    "bytes": 3601,
+    "sha256": "ac7b496ef7f1f2af12d6be47b7943c40f05406f77f583705241ec29dd6f27695",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-cloudboots/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-cloudboots/1.0.0/download",
+  "previewUrl": "/equipment/cloudboots"
+}

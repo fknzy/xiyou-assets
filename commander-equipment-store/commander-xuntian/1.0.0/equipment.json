@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-xuntian",
+  "name": "巡天靴",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "巡阵强化",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "commanderMoveSpeedBonus": 0.08
+  },
+  "description": "主帅移速+8%。每完成一轮正常巡阵，获得3秒额外+25%移速（与基础相乘，合计135%）。刷新不叠层，重复循环事件不触发。",
+  "skill": {
+    "id": "xuntian-effect",
+    "name": "踏风巡天",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-xuntian",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "duration": 3,
+      "extraSpeedBonus": 0.25,
+      "trigger": "completedCircuit",
+      "stacking": "refresh"
+    }
+  },
+  "icon": {
+    "id": "xuntian-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-xuntian/1.0.0/icons/icon.png",
+    "bytes": 23502,
+    "sha256": "13306be3176385583f18496908d3912cfb6aa0839aa45ae26d8cf0d62ce5e3d8",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "xuntian-start",
+      "file": "xuntian-start.png",
+      "url": "/api/commander-equipment/commander-xuntian/1.0.0/effects/xuntian-start.png",
+      "bytes": 298338,
+      "sha256": "959921c2c62fb3ce828edb4a4a027cc9f466593074dc9e7571e7c14e75460067",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "board"
+    },
+    {
+      "id": "xuntian-end",
+      "file": "xuntian-end.png",
+      "url": "/api/commander-equipment/commander-xuntian/1.0.0/effects/xuntian-end.png",
+      "bytes": 276669,
+      "sha256": "a8cc82e4fcc3f639d6af35919fca7793f8d1802631bb667715faf6caabac3bd4",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "board"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "xuntian-start-sfx",
+      "file": "xuntian-start.mp3",
+      "url": "/api/commander-equipment/commander-xuntian/1.0.0/sounds/xuntian-start.mp3",
+      "bytes": 6525,
+      "sha256": "50b788bc5377fe41ef3407d8c0788ebd4a016b6f76cd0d4a34c3bc942124a43b",
+      "contentType": "audio/mpeg",
+      "duration": 0.48,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-xuntian/1.0.0/implementation",
+    "bytes": 1696,
+    "sha256": "4c1245328e6f96c1aa815d8853728f6788315abb531a72634980646b58a34771",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/xuntian",
+  "downloadUrl": "/api/commander-equipment/commander-xuntian/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-xuntian/1.0.0"
+}

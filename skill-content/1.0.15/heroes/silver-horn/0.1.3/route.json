@@ -1,0 +1,24 @@
+{
+  "heroId": "silver-horn",
+  "name": "银角大王",
+  "version": "0.1.3",
+  "manifestUrl": "/api/content/heroes/silver-horn/0.1.3",
+  "definitionSha256": "3b89eba0a3647ea4e1588077fa30b5416eb5c760eecf57ee9f66404b69237863",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "golden_rope",
+      "name": "幌金缚",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "star_guard",
+      "name": "七星护佑",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

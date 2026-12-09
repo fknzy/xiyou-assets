@@ -1,0 +1,24 @@
+{
+  "heroId": "spider",
+  "name": "蜘蛛精",
+  "version": "0.1.1",
+  "manifestUrl": "/api/content/heroes/spider/0.1.1",
+  "definitionSha256": "91ddd1f4e66779c92ae4087448ea6d99cd42e83293670654eaebbf31c8bfb480",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "silk_trap",
+      "name": "盘丝缠绕",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "silk_hunt",
+      "name": "蛛丝追猎",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

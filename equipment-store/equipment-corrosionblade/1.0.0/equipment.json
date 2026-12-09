@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-corrosionblade",
+  "name": "蚀甲刃",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "攻击·真实破甲",
+  "description": "每次成功普攻命中后使目标获得1层蚀甲，每层削减当前基础护甲5%，最多5层，持续4秒，命中刷新。同装备不同佩戴者效果只取最高层数，与碎铠印合计最高削甲40%；可净化。",
+  "icon": {
+    "id": "equipment-corrosionblade-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-corrosionblade/1.0.0/icons/icon.png",
+    "bytes": 13543,
+    "sha256": "8da6c7a0e3c870dcf1601309a7d5b45712d27f9ee73ca1fbb10d62d2bea9e7e0",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-corrosionblade-impact",
+      "file": "equipment-corrosionblade-impact.png",
+      "url": "/api/equipment/equipment-corrosionblade/1.0.0/effects/equipment-corrosionblade-impact.png",
+      "bytes": 227084,
+      "sha256": "2df5842cfb0f1834c2459de69ac6621b5da659b878207ac54ce5c43ce5588da1",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 26.666666666666664,
+      "duration": 0.45,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-corrosionblade-mark",
+      "file": "equipment-corrosionblade-mark.png",
+      "url": "/api/equipment/equipment-corrosionblade/1.0.0/effects/equipment-corrosionblade-mark.png",
+      "bytes": 201936,
+      "sha256": "b07181dc27cdad896e953a6fa55add74d0bcdee0cfe9c4dca76f0d6e83f14350",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 20.0,
+      "duration": 0.8,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-corrosionblade-expire",
+      "file": "equipment-corrosionblade-expire.png",
+      "url": "/api/equipment/equipment-corrosionblade/1.0.0/effects/equipment-corrosionblade-expire.png",
+      "bytes": 199750,
+      "sha256": "40972f5a4c6c1d6b7dbe602ad45b1ec71a8d1837ce553d6bddf56e4f1bf6608d",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 26.666666666666664,
+      "duration": 0.45,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-corrosionblade-impact",
+      "file": "equipment-corrosionblade-impact.mp3",
+      "url": "/api/equipment/equipment-corrosionblade/1.0.0/sounds/equipment-corrosionblade-impact.mp3",
+      "bytes": 2397,
+      "sha256": "ad37c5bd5fb3d9e8f780c8c3c421e7cd82eca18142a732b28c895c1f44949bc3",
+      "contentType": "audio/mpeg",
+      "event": "impact",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.34
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/equipment/equipment-corrosionblade/1.0.0/implementation",
+    "bytes": 3292,
+    "sha256": "35bfdd0146632ccb04fe45247c4bde811d5fa127ce24f5f142dc4fa75b93d1d8",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-corrosionblade/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-corrosionblade/1.0.0/download",
+  "previewUrl": "/equipment/corrosionblade",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {},
+  "skill": {
+    "id": "corrosionblade-passive",
+    "name": "蚀甲",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-corrosionblade"
+    },
+    "rules": {
+      "perStack": 0.05,
+      "maxStacks": 5,
+      "duration": 4,
+      "sourcePolicy": "maxSameGroup",
+      "totalCap": 0.4,
+      "dispellable": true
+    }
+  }
+}

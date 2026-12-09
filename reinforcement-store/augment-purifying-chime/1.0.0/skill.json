@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-purifying-chime",
+  "name": "净世清音",
+  "version": "1.0.0",
+  "category": "净化辅助",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "以自身4格范围内负面状态最多的友方英雄为中心（含自身），净化半径1.8格内每位友方英雄至多2个可驱散状态，优先最早到期。每解除一项恢复25%攻击力的生命，不超过最大生命。释放演出0.6秒，之后冷却14秒；无有效目标不冷却。",
+  "rules": {
+    "type": "areaDebuffCleanse",
+    "selectRadius": 4,
+    "pulseRadius": 1.8,
+    "maxPerHero": 2,
+    "healPerCleanseMultiplier": 0.25,
+    "duration": 0.6,
+    "cooldown": 14,
+    "cooldownStarts": "onPresentationEnd",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "heroOnly": true,
+    "includeSelf": true,
+    "centerPriority": "mostActiveDebuffsAmongEffectiveCenters",
+    "cleansePriority": "earliestExpiry",
+    "requiresDispellable": true
+  },
+  "presentation": {
+    "bell": "augment-purifying-chime-bell",
+    "wave": "augment-purifying-chime-wave",
+    "cleanse": "augment-purifying-chime-cleanse",
+    "heal": "augment-purifying-chime-heal",
+    "notes": "augment-purifying-chime-notes"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-purifying-chime-bell",
+      "file": "augment-purifying-chime-bell.png",
+      "bytes": 410568,
+      "sha256": "f9968d1b5d0eddf10e4596f5d13aac7d3d1d3a3f00d90c796cb30e2589338293",
+      "url": "/api/reinforcements/augment-purifying-chime/1.0.0/effects/augment-purifying-chime-bell.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 5,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-purifying-chime-wave",
+      "file": "augment-purifying-chime-wave.png",
+      "bytes": 666116,
+      "sha256": "fac2051bca78c798fa13334d44db3272b6ca2b7f01b0d4556b125a2c3e41af93",
+      "url": "/api/reinforcements/augment-purifying-chime/1.0.0/effects/augment-purifying-chime-wave.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 5,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 4.12,
+        "height": 4.12
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-purifying-chime-cleanse",
+      "file": "augment-purifying-chime-cleanse.png",
+      "bytes": 286497,
+      "sha256": "44a19cd73d7f29284d7487b815c43044cad54b9854a8708b651e928e41c0407c",
+      "url": "/api/reinforcements/augment-purifying-chime/1.0.0/effects/augment-purifying-chime-cleanse.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.45,
+        "height": 1.45
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-purifying-chime-heal",
+      "file": "augment-purifying-chime-heal.png",
+      "bytes": 489371,
+      "sha256": "1199821bc147b11272cc886a99274d0954bae56bc2bf1af81308aaa27aae1743",
+      "url": "/api/reinforcements/augment-purifying-chime/1.0.0/effects/augment-purifying-chime-heal.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 5,
+      "frames": 20,
+      "fps": 30,
+      "duration": 0.6666666666666666,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.45,
+        "height": 1.45
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-purifying-chime-notes",
+      "file": "augment-purifying-chime-notes.png",
+      "bytes": 152716,
+      "sha256": "0be673d7350b4d75e033cb10ab8e16812844d905a37ca1fcd0972f8e2190d074",
+      "url": "/api/reinforcements/augment-purifying-chime/1.0.0/effects/augment-purifying-chime-notes.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.1,
+        "height": 1.1
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-purifying-chime-cast",
+      "file": "augment-purifying-chime-cast.mp3",
+      "bytes": 8253,
+      "sha256": "510296a1fbc548e431bf1612d0e1894a3e1a53cc4975ef1e408fbfaa1d0ef311",
+      "event": "cast",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.64,
+      "url": "/api/reinforcements/augment-purifying-chime/1.0.0/sounds/augment-purifying-chime-cast.mp3"
+    },
+    {
+      "id": "augment-purifying-chime-cleanse",
+      "file": "augment-purifying-chime-cleanse.mp3",
+      "bytes": 3933,
+      "sha256": "4c5505fc0fec197eed974af933e5cda88629a2e7f9bb87ccccba528488f9b5ef",
+      "event": "cleanse",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.28,
+      "url": "/api/reinforcements/augment-purifying-chime/1.0.0/sounds/augment-purifying-chime-cleanse.mp3"
+    },
+    {
+      "id": "augment-purifying-chime-heal",
+      "file": "augment-purifying-chime-heal.mp3",
+      "bytes": 5229,
+      "sha256": "ee0bd19d52dd9c074b97c4c223f42614365d0bdfeda8eba14bdb50b660f87a4e",
+      "event": "heal",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.38,
+      "url": "/api/reinforcements/augment-purifying-chime/1.0.0/sounds/augment-purifying-chime-heal.mp3"
+    },
+    {
+      "id": "augment-purifying-chime-end",
+      "file": "augment-purifying-chime-end.mp3",
+      "bytes": 6093,
+      "sha256": "f819cec6ec1eb3d3a9bbfa5bcff336bcc17928069886e7c7056c28745721d703",
+      "event": "end",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.45,
+      "url": "/api/reinforcements/augment-purifying-chime/1.0.0/sounds/augment-purifying-chime-end.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-purifying-chime/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-purifying-chime/1.0.0/download",
+  "previewUrl": "/reinforcements/purifying-chime",
+  "implementationUrl": "/api/reinforcements/augment-purifying-chime/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "3d584245d65f7b4e8948ed2bebcffdc85ff68bf88de5a4d65b34991af95059dd",
+    "url": "/api/reinforcements/augment-purifying-chime/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-frostbell",
+  "name": "寒霜铃",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "全图战术",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "commanderMoveSpeedBonus": 0.05
+  },
+  "description": "主帅移速+5%。每24秒全图敌方当前在场战斗单位移速降低35%，持续3秒，可净化、无伤害、不影响主帅。",
+  "skill": {
+    "id": "frostbell-cast",
+    "name": "寒霜铃",
+    "type": "automatic",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-frostbell",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "cooldown": 24,
+      "duration": 3,
+      "target": "enemyBattleUnits",
+      "multiplier": 0.65,
+      "dispelable": true,
+      "damage": 0
+    }
+  },
+  "icon": {
+    "id": "frostbell-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-frostbell/1.0.0/icons/icon.png",
+    "bytes": 19571,
+    "sha256": "398639179b86de89e8f741dbe969b9bc891d898f6a3dc9204c18e95c68c38e23",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "frostbell-wave",
+      "file": "frostbell-wave.png",
+      "url": "/api/commander-equipment/commander-frostbell/1.0.0/effects/frostbell-wave.png",
+      "bytes": 472002,
+      "sha256": "3c71cfc169b29bd26cf4e65dab421995a553b98fdac59870ab72aa3f31df7ef7",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 20,
+      "fps": 30,
+      "duration": 0.6666666666666666,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 9,
+        "height": 11
+      },
+      "layer": "battlefield"
+    },
+    {
+      "id": "frostbell-mark",
+      "file": "frostbell-mark.png",
+      "url": "/api/commander-equipment/commander-frostbell/1.0.0/effects/frostbell-mark.png",
+      "bytes": 472130,
+      "sha256": "b134a14ac1845d8e7b6a0d1ad9ffdbce68f643e225e167c5c0400f67f63da5e3",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "battlefield"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "frostbell-cast-sfx",
+      "file": "frostbell-cast.mp3",
+      "url": "/api/commander-equipment/commander-frostbell/1.0.0/sounds/frostbell-cast.mp3",
+      "bytes": 4365,
+      "sha256": "80ac883df8aa7c83de6ae35bfc9e87985f15587e3afc059cae04a7cba3f6ad30",
+      "contentType": "audio/mpeg",
+      "duration": 0.65,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-frostbell/1.0.0/implementation",
+    "bytes": 2431,
+    "sha256": "1b79f267ae6e56407eaba7f81edc14aa07f114a9e4b02d6452581c9b54fbddbc",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/frostbell",
+  "downloadUrl": "/api/commander-equipment/commander-frostbell/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-frostbell/1.0.0"
+}

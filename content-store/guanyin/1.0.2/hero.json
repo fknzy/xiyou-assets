@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "id": "guanyin",
+  "name": "观世音",
+  "version": "1.0.2",
+  "status": "prototype",
+  "modelId": "guanyin",
+  "modelVersion": "1.0.0",
+  "role": "辅助",
+  "materials": [
+    "观",
+    "世",
+    "音"
+  ],
+  "summonThreshold": 4,
+  "stats": {
+    "hp": 650,
+    "armor": 12,
+    "attack": 36,
+    "interval": 1.3,
+    "range": 3,
+    "speed": 1.2,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "projectile": {
+        "effect": "nectar-projectile",
+        "speed": 8,
+        "visualOnly": true,
+        "attach": "target"
+      }
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "heal",
+      "name": "净瓶普渡",
+      "type": "active",
+      "description": "满能量时为4.5格内生命比例最低的至多3名受伤友军各恢复400%攻击力生命，不超过最大生命。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "nearbyAlly",
+        "radius": 4.5,
+        "limit": 3,
+        "includeSelf": true,
+        "requireInjured": true,
+        "sort": [
+          "hpRatioAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "heal",
+          "target": "selected",
+          "multiplier": 4,
+          "cap": "maxHp"
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "lotus-cast",
+            "attach": "caster"
+          },
+          {
+            "event": "onHeal",
+            "effect": "nectar-heal",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-heal-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-heal-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "nectar",
+      "name": "甘露",
+      "type": "passive",
+      "description": "每4次普攻为4.5格内生命比例最低的至多2名受伤友军各恢复240%攻击力生命，不超过最大生命。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 4
+      },
+      "selector": {
+        "type": "nearbyAlly",
+        "radius": 4.5,
+        "limit": 2,
+        "includeSelf": true,
+        "requireInjured": true,
+        "sort": [
+          "hpRatioAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "heal",
+          "target": "selected",
+          "multiplier": 2.4,
+          "cap": "maxHp"
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onHeal",
+            "effect": "nectar-heal",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-nectar-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "点化",
+      "type": "passive",
+      "description": "每4次普攻为4.5格内能量最高的一名可援助英雄回复22能量；排除自身、已满能量和有回能技能的英雄。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 4
+      },
+      "selector": {
+        "type": "nearbyAlly",
+        "radius": 4.5,
+        "limit": 1,
+        "includeSelf": false,
+        "heroOnly": true,
+        "excludeEnergySkill": true,
+        "requireMissingEnergy": true,
+        "sort": [
+          "energyDesc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "restore_energy",
+          "target": "selected",
+          "amount": 22,
+          "cap": "maxEnergy"
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onEnergy",
+            "effect": "enlighten-energy",
+            "attach": "eachTarget",
+            "offsetWorld": {
+              "y": -0.55
+            }
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-energy-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "lotus-cast",
+      "file": "lotus-cast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.5,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "sha256": "72daf18d3042d672793fd0e516148feb56fda3f07e01d79172776570d0876417"
+    },
+    {
+      "id": "nectar-heal",
+      "file": "nectar-heal.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "worldSize": {
+        "width": 1.1,
+        "height": 1.1
+      },
+      "sha256": "a9497d1ee026e59469a16b0441849808fd63ba062ce5d611b95defdd9ecff9be"
+    },
+    {
+      "id": "enlighten-energy",
+      "file": "enlighten-energy.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.5,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.9,
+        "height": 0.9
+      },
+      "sha256": "753752ee6d1844f570ad9eccc3b5f6c68911b597e49991a1ddd1e3c65a4d61fa"
+    },
+    {
+      "id": "nectar-projectile",
+      "file": "nectar-projectile.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.8,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.65,
+        "height": 0.32
+      },
+      "sha256": "12e0f38c1a86e9610bb301ff18178ebcba455647cdc65879a131658577c9b436"
+    }
+  ],
+  "preview": {
+    "engine": "nectar_support_v1",
+    "gameplayNote": "治疗与点化独立结算。治疗可以包括自身；点化不包括自身、非英雄和带回能技能的英雄。每一位目标独立实例化治疗或回能组件，弹道仅表现。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "guanyin",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/guanyin/1.0.0",
+    "downloadUrl": "/api/audio/heroes/guanyin/1.0.0/download",
+    "sha256": "dc230b4a7773a7437b2c372be786d345828d0486b8d0bed65dc5b78f648c6ee3"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-juxing",
+  "name": "聚星盘",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "召唤强化",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "summonAttackBonus": 0.08
+  },
+  "description": "召唤攻击+8%。每第6次合法棋盘踩格，为该格按正常激活流程增加额外1点进度；不递归。",
+  "skill": {
+    "id": "juxing-effect",
+    "name": "星轮聚势",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-juxing",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "stepCount": 6,
+      "extraProgress": 1,
+      "trigger": "legalBoardTileStep",
+      "recursive": false
+    }
+  },
+  "icon": {
+    "id": "juxing-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-juxing/1.0.0/icons/icon.png",
+    "bytes": 31772,
+    "sha256": "dc80fa8c39fc5ab1a57406ab9d6513c0547af1e8bff25059d77ca77a1d136f3f",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "juxing-star",
+      "file": "juxing-star.png",
+      "url": "/api/commander-equipment/commander-juxing/1.0.0/effects/juxing-star.png",
+      "bytes": 479342,
+      "sha256": "9254f6e3ef4c6e1dce94f297a1f4f8595e9a31ee06aa43ad2d208e7f5c4223aa",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 20,
+      "fps": 30,
+      "duration": 0.6666666666666666,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "board"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "juxing-star-sfx",
+      "file": "juxing-star.mp3",
+      "url": "/api/commander-equipment/commander-juxing/1.0.0/sounds/juxing-star.mp3",
+      "bytes": 6525,
+      "sha256": "9e247862baf5c6ec4b91ab69ab837ada5b31091d1a99a770eea8d5b4f69d174e",
+      "contentType": "audio/mpeg",
+      "duration": 0.48,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-juxing/1.0.0/implementation",
+    "bytes": 1633,
+    "sha256": "c3d2e2abb016774af1927459a7802da67ed812120c175bf8eec5d97ac1bb9478",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/juxing",
+  "downloadUrl": "/api/commander-equipment/commander-juxing/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-juxing/1.0.0"
+}

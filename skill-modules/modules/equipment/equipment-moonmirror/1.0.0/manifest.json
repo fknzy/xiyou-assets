@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-moonmirror",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-moonmirror/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "7d4f0893dca31eeaaf25bea4207678b40bd96864620f8d8c57e3e85c5cc949ae",
+      "bytes": 6448
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "5b4c585d425a5934a0d9755f4bd2158acbfd9f6fb77e6ccce124e9c751b26d91",
+      "bytes": 2731
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "cf3220038a3b99c038b70c8b1578da2586ad1fd8781733c6676084cfd89e98cc",
+      "bytes": 232
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-moonmirror/1.0.0/download",
+    "sha256": "ac3856d31f9d3a29bde3751640e01d38ce64cb54514caf2a0453b58ff66e6bac",
+    "bytes": 3832,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-moonmirror/1.0.0/manifest"
+}

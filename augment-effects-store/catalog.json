@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "hostContractVersion": "1",
+  "effects": [
+    {
+      "id": "side-by-side",
+      "key": "并肩出阵",
+      "name": "并肩出阵",
+      "description": "新召唤的小兵生命 +8%；新召唤的英雄获得最大生命 10% 的护盾。",
+      "version": "1.0.0",
+      "type": "config",
+      "hostContractVersion": "1",
+      "detailUrl": "/api/augment-effects/side-by-side/1.0.0",
+      "definitionSha256": "186da4d1203e4254c8f5171431adeae3865de73782d231dfc4259377e6316173"
+    },
+    {
+      "id": "light-cavalry",
+      "key": "轻骑先行",
+      "name": "轻骑先行",
+      "description": "新召唤的英雄移速 +12%。",
+      "version": "1.0.0",
+      "type": "config",
+      "hostContractVersion": "1",
+      "detailUrl": "/api/augment-effects/light-cavalry/1.0.0",
+      "definitionSha256": "8cf709ebc821ee58eff3e5e1fe281518fe3220960008cc403e7826c50aac2b65"
+    },
+    {
+      "id": "emergency-supplies",
+      "key": "应急补给",
+      "name": "应急补给",
+      "description": "选中时获得 10 灵石，所有存活友军恢复各自最大生命的 12%。",
+      "version": "1.0.0",
+      "type": "config",
+      "hostContractVersion": "1",
+      "detailUrl": "/api/augment-effects/emergency-supplies/1.0.0",
+      "definitionSha256": "34c54ed6c316a4d181ea24fc2a717c8cb2ac0a454b307ccebae62ae4e3effe89"
+    },
+    {
+      "id": "formation-echo",
+      "key": "连阵回响",
+      "name": "连阵回响",
+      "description": "每第 4 次激活独立基础战斗字，本次额外充能 1 点并重置计数。",
+      "version": "1.0.0",
+      "type": "script",
+      "hostContractVersion": "1",
+      "detailUrl": "/api/augment-effects/formation-echo/1.0.0",
+      "definitionSha256": "fdecc69a04d7c9bde7cb88da90d4b9272f423e7759dff8bbe19fd226df027beb"
+    },
+    {
+      "id": "prepared-supplies",
+      "key": "预备物资",
+      "name": "预备物资",
+      "description": "选中时立即获得 20 灵石和 1 张拓阵令。",
+      "version": "1.0.1",
+      "type": "config",
+      "hostContractVersion": "1",
+      "detailUrl": "/api/augment-effects/prepared-supplies/1.0.1",
+      "definitionSha256": "f08f80a3ddc57656476e6b2bbbb41b161e99b7800cf85c598cddd77d8e72680f"
+    }
+  ]
+}

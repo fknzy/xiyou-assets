@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "id": "wujing",
+  "name": "沙悟净",
+  "version": "1.0.3",
+  "status": "prototype",
+  "modelId": "wujing",
+  "modelVersion": "1.0.0",
+  "role": "肉盾",
+  "materials": [
+    "沙",
+    "悟",
+    "净"
+  ],
+  "summonThreshold": 4,
+  "stats": {
+    "hp": 980,
+    "armor": 45,
+    "attack": 36,
+    "interval": 1.5,
+    "range": 1.2,
+    "speed": 1.1,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "staff-strike",
+          "attach": "caster"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "shield",
+      "name": "流沙金身",
+      "type": "active",
+      "description": "满能量时，自身优先为4格内最多4名友方英雄补充6倍自身攻击力的常驻护盾，最多补至900且不超过目标最大生命65%，不降低已有更高盾。肉盾护盾增益由宿主结算。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "nearbyAlly",
+        "radius": 4,
+        "limit": 4,
+        "includeSelf": true,
+        "sort": [
+          "selfFirst",
+          "hpRatioAsc",
+          "id"
+        ],
+        "requireMissingShield": true,
+        "heroOnly": true
+      },
+      "effects": [
+        {
+          "op": "add_shield",
+          "target": "selected",
+          "multiplier": 6,
+          "cap": 900,
+          "maxHpRatioCap": 0.65,
+          "neverReduceExisting": true
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onShield",
+            "effect": "sand-cast",
+            "attach": "eachTarget"
+          },
+          {
+            "event": "status_active",
+            "status": "shield",
+            "effect": "sand-shell",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "shield_zero"
+          },
+          {
+            "event": "onShieldBreak",
+            "effect": "sand-break",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-shield-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-shield-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "name": "流沙护体",
+      "type": "passive",
+      "description": "每名单位入场3秒后首次获得流沙护体，接下来4秒内下一次受到的伤害降低35%，生效后消耗；每16秒再次触发（持续窗口结束后间隔12秒）。",
+      "trigger": {
+        "event": "periodic",
+        "firstAt": 3,
+        "interval": 16
+      },
+      "selector": {
+        "type": "self"
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "damageWard",
+            "duration": 4,
+            "stacking": "refresh",
+            "dispellable": true,
+            "damageReduction": 0.35
+          }
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "sand-cast",
+            "attach": "caster"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-guard-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "renew",
+      "name": "流沙甲",
+      "type": "passive",
+      "description": "每6秒补充5倍自身攻击力的护盾，最多补至600且不超过最大生命65%；若已有更高护盾不降低。",
+      "trigger": {
+        "event": "interval",
+        "seconds": 6
+      },
+      "selector": {
+        "type": "self"
+      },
+      "effects": [
+        {
+          "op": "add_shield",
+          "target": "selected",
+          "multiplier": 5,
+          "cap": 600,
+          "maxHpRatioCap": 0.65,
+          "neverReduceExisting": true
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onShield",
+            "effect": "sand-cast",
+            "attach": "eachTarget"
+          },
+          {
+            "event": "status_active",
+            "status": "shield",
+            "effect": "sand-shell",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "shield_zero"
+          },
+          {
+            "event": "onShieldBreak",
+            "effect": "sand-break",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-renew-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "sand-cast",
+      "file": "sand-cast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.45,
+      "fps": 26.666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.73
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "sha256": "607dc6faed045bd18ee9fcb2879de7bde9771692115f4c2af927d4606317a572"
+    },
+    {
+      "id": "sand-shell",
+      "file": "sand-shell.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 1,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      },
+      "worldSize": {
+        "width": 0.95,
+        "height": 1.2
+      },
+      "sha256": "784ec50ba4196316a875595262ecdd309e20cf45434527157a85b17fc9130522"
+    },
+    {
+      "id": "sand-break",
+      "file": "sand-break.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.4,
+      "fps": 30.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1,
+        "height": 1
+      },
+      "sha256": "346d6b09d1f71736c662702ce01fdb23694c217d1acd0fc948b43c385de8b8de"
+    },
+    {
+      "id": "staff-strike",
+      "file": "staff-strike.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.3,
+      "fps": 40.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.35,
+        "height": 1.35
+      },
+      "sha256": "7eb541985142d0cbc01169091f3b989f2faeba95e57d721957ee5ee4e5aee6a7"
+    }
+  ],
+  "preview": {
+    "engine": "sand_shield_v1",
+    "gameplayNote": "护盾是可消耗数值，不是定时状态；同一个护盾图集独立挂到各个单位，直到其护盾耗尽。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "wujing",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/wujing/1.0.0",
+    "downloadUrl": "/api/audio/heroes/wujing/1.0.0/download",
+    "sha256": "2eb06af3f5906f8abfe488dc260e012c811eafdd301fa9e893844ea46d40367b"
+  }
+}

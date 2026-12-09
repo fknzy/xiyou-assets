@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-spin-dash",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-spin-dash/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "a90d6005f32bc2a066b7d87a3db7faefaf4b93f67a1c496ef75b33eb86c3fe17",
+      "bytes": 4377
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "f9b0d52df0dc0c85cef1b6c784b35961725698c3016dd7b1d6de10a897ab0408",
+      "bytes": 5138
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/reinforcement/augment-spin-dash/1.0.0/download",
+    "sha256": "d5a48c23d8bfc09224e0e526a86dc88ce45f0d3adce95eeca8288766e5942a2b",
+    "bytes": 9415,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/reinforcement/augment-spin-dash/1.0.0/manifest"
+}

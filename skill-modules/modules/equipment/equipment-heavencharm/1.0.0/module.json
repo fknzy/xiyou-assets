@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-heavencharm",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-heavencharm/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "c665ce3aad72375148b1de8a45e6c5c0fb0efb31bda05ecefa232c196d7c53d4",
+      "bytes": 6060
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "c20660a94c9d5d751374ec1505bdcdc667502ad4406de33b36210bfc7352546b",
+      "bytes": 2793
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "300b7ac9acd9a36f67af4dd65a02521ca0da22de737c68afee3afafef467bf7a",
+      "bytes": 234
+    }
+  ]
+}

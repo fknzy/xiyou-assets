@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "east-sea-palace-portrait",
+  "name": "东海龙宫",
+  "category": "奇幻场景",
+  "orientation": "portrait",
+  "version": "1.0.0",
+  "status": "ready",
+  "description": "碧蓝水下宫殿、金龙玉柱、珊瑚海底庭院",
+  "width": 941,
+  "height": 1672,
+  "aspectRatio": "9:16",
+  "heroId": null,
+  "artStyle": "hd-illustration",
+  "recommendedOverlayOpacity": 0.1,
+  "manifestUrl": "/api/backgrounds/east-sea-palace-portrait/1.0.0",
+  "image": {
+    "url": "/api/backgrounds/east-sea-palace-portrait/1.0.0/image.png",
+    "bytes": 2509054,
+    "sha256": "a363de3f9b3436cd0454e083c658de32d3d5735e4ba6742005968ae17cd5ad01",
+    "contentType": "image/png"
+  },
+  "thumbnail": {
+    "url": "/api/backgrounds/east-sea-palace-portrait/1.0.0/thumb.webp",
+    "bytes": 35302,
+    "sha256": "94d8bee68b868374d206fe7b3f850aaaf98519fd82fd5040578b87be16d564ff",
+    "contentType": "image/webp"
+  },
+  "previewUrl": "/backgrounds",
+  "downloadUrl": "/api/backgrounds/east-sea-palace-portrait/1.0.0/image.png"
+}

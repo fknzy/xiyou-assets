@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "id": "bull-king",
+  "name": "牛魔王",
+  "version": "1.0.2",
+  "status": "prototype",
+  "modelId": "bull-king",
+  "modelVersion": "1.0.0",
+  "role": "肉盾",
+  "materials": [
+    "牛",
+    "魔",
+    "王"
+  ],
+  "summonThreshold": 37,
+  "stats": {
+    "hp": 935,
+    "armor": 43,
+    "attack": 42,
+    "interval": 1.25,
+    "range": 1.5,
+    "speed": 1.35,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "club-swipe",
+          "attach": "caster",
+          "orient": "target"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "summonBull",
+      "name": "铁牛护阵",
+      "type": "active",
+      "description": "在己方后排（射程大于2）身前1.15格附近召唤铁牛，继承护甲及65%施法者最大生命、攻击0，仅阻挡与承伤，10秒或死亡消失；再次召唤替换旧牛。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "backlineAlly",
+        "rangeGreaterThan": 2,
+        "order": "rearMost",
+        "fallback": "caster"
+      },
+      "effects": [
+        {
+          "op": "summon_unit",
+          "unitId": "iron-bull",
+          "hpRatioOfCaster": 0.65,
+          "inheritArmor": true,
+          "attack": 0,
+          "stationary": true,
+          "blocksPath": true,
+          "duration": 10,
+          "maxPerCaster": 1,
+          "replaceExisting": true,
+          "position": {
+            "type": "inFrontOfSelected",
+            "distance": 1.15,
+            "findFreePosition": true
+          }
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onSummon",
+            "effect": "bull-summon",
+            "attach": "destination"
+          },
+          {
+            "event": "summon_active",
+            "effect": "iron-bull",
+            "attach": "summonedUnit",
+            "loop": true,
+            "stop": "expired_or_dead"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-summon-bull-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-summon-bull-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "stomp",
+      "name": "踏阵",
+      "type": "passive",
+      "description": "每4次普攻朝当前目标方向横踏前方3.2×3.6格，最多4敌受到45%攻击伤害并减速35%持续3秒。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 4
+      },
+      "selector": {
+        "type": "frontRect",
+        "length": 3.2,
+        "width": 3.6,
+        "limit": 4,
+        "sort": [
+          "distanceToCasterAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 0.45
+        },
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "requiresAlive": true,
+          "status": {
+            "id": "slow",
+            "duration": 3,
+            "moveSpeedMultiplier": 0.65,
+            "stacking": "refresh",
+            "blockedBy": "purifyWard"
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "stomp-wave",
+            "attach": "caster",
+            "orient": "target"
+          },
+          {
+            "event": "status_active",
+            "status": "slow",
+            "effect": "slow-mark",
+            "attach": "eachTarget",
+            "offsetWorld": {
+              "y": -0.85
+            },
+            "loop": true,
+            "stop": "expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-stomp-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "iron-bull",
+      "file": "iron-bull.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 1,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "worldSize": {
+        "width": 1.15,
+        "height": 1.0
+      },
+      "sha256": "51c4e7375255d0a2e423442588f67579505827dc69e93f7b2dc7df89789a15e9"
+    },
+    {
+      "id": "bull-summon",
+      "file": "bull-summon.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.5,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.73
+      },
+      "worldSize": {
+        "width": 1.3,
+        "height": 1.3
+      },
+      "sha256": "cdcf438fcc33f143f7f85b3de0f548608d117597265bfb8bb3431f7841db9a2d"
+    },
+    {
+      "id": "stomp-wave",
+      "file": "stomp-wave.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.45,
+      "fps": 26.666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.6,
+        "height": 3
+      },
+      "sha256": "bc2d5460a1bd5ae392990f75c337eebc9a40a01275ec1497af4edbb484949a07"
+    },
+    {
+      "id": "slow-mark",
+      "file": "slow-mark.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.9,
+      "fps": 13.333333333333332,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.5,
+        "height": 0.5
+      },
+      "sha256": "3c680451ef5e20188cd706ebd672755f4fbccff9975d00ee8744df8505f90aaa"
+    },
+    {
+      "id": "club-swipe",
+      "file": "club-swipe.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.3,
+      "fps": 40.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.45,
+        "height": 1.45
+      },
+      "sha256": "298bf9ba7a740a76770327990dc19d307ee12fb3a9e94c40aa08efad378106b0"
+    }
+  ],
+  "preview": {
+    "engine": "iron_bull_v1",
+    "gameplayNote": "铁牛是独立召唤单位图集，不属于角色自身，不是伤害或护盾贴图。可测试承伤、挡路、替换、到期与减速运动。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "bull-king",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/bull-king/1.0.0",
+    "downloadUrl": "/api/audio/heroes/bull-king/1.0.0/download",
+    "sha256": "afa8589e36a4e65f9c5f494534fe78d3e14b5cd4d858d3d51c06452bc74d8142"
+  }
+}

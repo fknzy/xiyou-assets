@@ -1,0 +1,44 @@
+{
+  "heroId": "hundred-eyes",
+  "name": "百眼魔君",
+  "version": "0.1.3",
+  "manifestUrl": "/api/content/heroes/hundred-eyes/0.1.3",
+  "definitionSha256": "99e5831e00570eef2f99f86dff670d7dc25ed95828c6a5ae30352685634c796f",
+  "mode": "script",
+  "skills": [
+    {
+      "id": "golden_eyes",
+      "name": "金光百眼",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-hundred-eyes",
+        "entrypoint": "golden_eyes",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-hundred-eyes/0.1.3/manifest",
+        "moduleVersion": "0.1.3",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-hundred-eyes/0.1.3/download",
+          "sha256": "c072b0123a1b138f2c59d63bb2e3a7685024c1686e55e17917ac648175920fce",
+          "bytes": 7160,
+          "contentType": "application/zip"
+        }
+      }
+    },
+    {
+      "id": "gaze_cycle",
+      "name": "目光轮转",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-hundred-eyes",
+        "entrypoint": "gaze_cycle",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-hundred-eyes/0.1.3/manifest",
+        "moduleVersion": "0.1.3",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-hundred-eyes/0.1.3/download",
+          "sha256": "c072b0123a1b138f2c59d63bb2e3a7685024c1686e55e17917ac648175920fce",
+          "bytes": 7160,
+          "contentType": "application/zip"
+        }
+      }
+    }
+  ]
+}

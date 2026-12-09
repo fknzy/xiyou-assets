@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-harmonybell",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-harmonybell/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "a2f264396327a90248dcd78c05fa0f094afb1970326850a12d2ebe47836b7f55",
+      "bytes": 6633
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "8be235fc5417a352efee4f060d79751627f9dd8dc82e45cbe491d92a5cdceda8",
+      "bytes": 3101
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "3397ac6d478881b6b2ee3e90f03ca9b401e9f3651f92e7a641876e64a401e4f8",
+      "bytes": 234
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-harmonybell/1.0.0/download",
+    "sha256": "4d3e183ebe6ee6c487423c54661e7471d735d8a263f75b9a5e324e768c1cf0e5",
+    "bytes": 4338,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-harmonybell/1.0.0/manifest"
+}

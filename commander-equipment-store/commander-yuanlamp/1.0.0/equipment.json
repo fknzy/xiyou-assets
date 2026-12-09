@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-yuanlamp",
+  "name": "聚元灯",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "召唤强化",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "summonAttackBonus": 0.06
+  },
+  "description": "召唤攻击+6%。每第5次正常棋盘召唤，为该新单位额外增加20初始能量，受能量上限约束；无能量单位跳过并保留充能，复制体不计。",
+  "skill": {
+    "id": "yuanlamp-skill",
+    "name": "聚元",
+    "type": "automatic",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-yuanlamp",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "chargeCount": 5,
+      "energyGain": 20
+    }
+  },
+  "icon": {
+    "id": "yuanlamp-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/icons/icon.png",
+    "bytes": 24622,
+    "sha256": "b25af498c396818ec96a52e6018a38f582e98eb8f6b58a5c6cb4b6ab4c8df1bd",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "yuanlamp-ready",
+      "file": "yuanlamp-ready.png",
+      "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/effects/yuanlamp-ready.png",
+      "bytes": 307952,
+      "sha256": "deda9caf64f1a86e7e2ec8a4c616ceb22f9a9e72dfa635edc2a857e3d4823611",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.8,
+        "height": 1.8
+      },
+      "layer": "battlefield"
+    },
+    {
+      "id": "yuanlamp-grant",
+      "file": "yuanlamp-grant.png",
+      "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/effects/yuanlamp-grant.png",
+      "bytes": 395632,
+      "sha256": "5275cdcbdd352462f761731a49893239149b171a4698ada8385f893f040394ef",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 30,
+      "duration": 0.8,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2,
+        "height": 2
+      },
+      "layer": "battlefield"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "yuanlamp-sfx",
+      "file": "yuanlamp.mp3",
+      "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/sounds/yuanlamp.mp3",
+      "bytes": 4365,
+      "sha256": "d854745e2c3a9e168b04944762f6dd472b1408f28546fd16482c87adec58a2a0",
+      "contentType": "audio/mpeg",
+      "duration": 0.65,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/implementation",
+    "bytes": 1847,
+    "sha256": "9825d41c6c5fb12c15a7e49f76671b1447f7fdbcee024af3ae4e10ed1e8bdf0d",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/yuanlamp",
+  "downloadUrl": "/api/commander-equipment/commander-yuanlamp/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-yuanlamp/1.0.0"
+}

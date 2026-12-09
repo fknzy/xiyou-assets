@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "id": "iron-fan",
+  "name": "铁扇公主",
+  "version": "1.0.4",
+  "status": "prototype",
+  "modelId": "iron-fan",
+  "modelVersion": "1.0.0",
+  "role": "法师",
+  "materials": [
+    "铁",
+    "扇",
+    "公",
+    "主"
+  ],
+  "summonThreshold": 4,
+  "stats": {
+    "hp": 798,
+    "armor": 8,
+    "attack": 56,
+    "interval": 1.273,
+    "range": 3.1,
+    "speed": 1.3,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "projectile": {
+        "effect": "wind-blade",
+        "speed": 8,
+        "visualOnly": true,
+        "attach": "target"
+      }
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "wind",
+      "name": "芭蕉罡风",
+      "type": "active",
+      "description": "朝射程内目标方向，前方长3.8、宽2.8格内所有敌人承受150%攻击伤害；距施法者最近的最多4名敌人沿施法方向击退1.2格。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "frontRect",
+        "range": "stats.range",
+        "length": 3.8,
+        "width": 2.8,
+        "limit": 4,
+        "sort": [
+          "distanceToCasterAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 1.5,
+          "allAreaTargets": true
+        },
+        {
+          "op": "push",
+          "target": "selected",
+          "distance": 1.2,
+          "direction": "castDirection",
+          "clampToArena": true
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "fan-gust",
+            "attach": "caster",
+            "orient": "target"
+          },
+          {
+            "event": "onHit",
+            "effect": "wind-hit",
+            "attach": "eachTarget",
+            "orient": "castDirection"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-wind-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-wind-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "bolt",
+      "name": "追风刃",
+      "type": "passive",
+      "description": "连续命中同一敌人4次，追加65%攻击伤害。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 4,
+        "sameTarget": true
+      },
+      "selector": {
+        "type": "currentEnemy"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 0.65,
+          "requiresAlive": true
+        }
+      ],
+      "presentation": {
+        "projectile": {
+          "effect": "wind-blade",
+          "speed": 10,
+          "visualOnly": true,
+          "attach": "target"
+        },
+        "events": [
+          {
+            "event": "onVisualImpact",
+            "effect": "wind-hit",
+            "attach": "target"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-bolt-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "inspire",
+      "name": "顺风",
+      "type": "passive",
+      "description": "每4次普攻使4格内攻击最高2名其他友军攻速提高18%，持续3秒。相同加成刷新时长。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 4
+      },
+      "selector": {
+        "type": "nearbyAlly",
+        "radius": 4,
+        "limit": 2,
+        "includeSelf": false,
+        "sort": [
+          "attackDesc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "tailwind",
+            "duration": 3,
+            "attackSpeedBonus": 0.18,
+            "stacking": "refresh"
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "tailwind",
+            "effect": "tailwind-aura",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-inspire-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "wind-blade",
+      "file": "wind-blade.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.83,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.7,
+        "height": 0.34
+      },
+      "sha256": "86b48ad29dd288d5ab7d387cc19ffc3e338d25eb419f5fc16fd29526022edf79"
+    },
+    {
+      "id": "fan-gust",
+      "file": "fan-gust.png",
+      "frameWidth": 128,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.55,
+      "fps": 21.818181818181817,
+      "loop": false,
+      "anchor": {
+        "x": 0,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.8,
+        "height": 2.8
+      },
+      "sha256": "0a88115fe0c4e3cc28ee03a18bd0e40ee685efc7374d0e932c04f9fd6e7f00c0"
+    },
+    {
+      "id": "wind-hit",
+      "file": "wind-hit.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.9,
+        "height": 0.9
+      },
+      "sha256": "50e50a9556219e384f7cf2f9e8414e1a8b1cc15e348dcc089b619f448e44dcb3"
+    },
+    {
+      "id": "tailwind-aura",
+      "file": "tailwind-aura.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.93
+      },
+      "worldSize": {
+        "width": 0.8,
+        "height": 1.1
+      },
+      "sha256": "70cde44d702c7413c50b8a1f49dd740787846385970a617d5a48f32f85db3f54"
+    }
+  ],
+  "preview": {
+    "engine": "fan_wind_v1",
+    "gameplayNote": "风场方向、范围与每位敌人的位移由运行时决定；风刃独立飞行，顺风光环独立附着到每位友军。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "iron-fan",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/iron-fan/1.0.0",
+    "downloadUrl": "/api/audio/heroes/iron-fan/1.0.0/download",
+    "sha256": "ee826339e762070041500c202ef105f9f75b88095ff93fd4f25651266c3a354f"
+  }
+}

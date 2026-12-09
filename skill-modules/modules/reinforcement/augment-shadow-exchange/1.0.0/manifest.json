@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-shadow-exchange",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-shadow-exchange/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "23593680d622dd335bcad41613f4b7d009312e9b4241c60c2913404108fe2d2d",
+      "bytes": 2584
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "7d352083969d45547c6ec241887e2742321d6613da8d91d41ddfb3dbcfbf8363",
+      "bytes": 6472
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/reinforcement/augment-shadow-exchange/1.0.0/download",
+    "sha256": "2dcc204d13c755b7a056f701e8b8751d8b29fbdda9f1dd2b2052677c0e06445d",
+    "bytes": 8786,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/reinforcement/augment-shadow-exchange/1.0.0/manifest"
+}

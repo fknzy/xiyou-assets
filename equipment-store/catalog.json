@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "equipment": [
+    {
+      "id": "equipment-iceheart",
+      "name": "玄冰心",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "防御·反制攻速",
+      "description": "生命值+250，护甲+15。累计受到自身最大生命值25%的实际生命伤害时，释放1.8格半径冰霜冲击：命中的敌人攻击速度降低30%，持续3秒。触发即进入12秒冷却，期间不累计；不消耗能量。",
+      "stats": {
+        "maxHpFlat": 250,
+        "armorFlat": 15
+      },
+      "icon": {
+        "id": "equipment-iceheart-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-iceheart/1.0.0/icons/icon.png",
+        "bytes": 27429,
+        "sha256": "cfdfc6450a37dd61d34ca7fd96f2924cdcb83074406e1aeb81f12cf3c0284a38",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-iceheart/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-iceheart/1.0.0/download",
+      "previewUrl": "/equipment/iceheart",
+      "definitionSha256": "7255b7526304ee7ab900ebc96b7737a32468cb52ac67c5ea3b78e0e8193c962d",
+      "package": {
+        "url": "/api/equipment/equipment-iceheart/1.0.0/download",
+        "bytes": 1970939,
+        "sha256": "8dd1adde4739bcd1d169b5bd4bd9f8b119a474861700c2f85c5aa341780cc2a1",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-starbow",
+      "name": "碎星弓",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "攻击·持续射击",
+      "description": "攻击力+20、攻速+15%。每连续3次普攻命中同一敌人，第3次额外射出星矢，对主目标造成60%攻击力伤害，并贯穿该目标身后3格内的敌人，造成40%攻击力伤害。切换命中目标重新计数；星矢不能暴击、不触发普攻特效。",
+      "stats": {
+        "attackFlat": 20,
+        "attackSpeedBonus": 0.15
+      },
+      "icon": {
+        "id": "equipment-starbow-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-starbow/1.0.0/icons/icon.png",
+        "bytes": 24087,
+        "sha256": "ac94a8a433f43508557ff1eac887ad5c303014ad87244242281122882a45e7e4",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-starbow/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-starbow/1.0.0/download",
+      "previewUrl": "/equipment/starbow",
+      "definitionSha256": "e6141b24adf6b2ee8fc2f531e9f75eacbde33ce1c142a00901ecada8bc5deacc",
+      "package": {
+        "url": "/api/equipment/equipment-starbow/1.0.0/download",
+        "bytes": 1607453,
+        "sha256": "6e49301ccbae2849888b963a72f9498492737255400731f9d06652773091347f",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-emberring",
+      "name": "赤焰戒",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "攻击·暴击灼烧",
+      "description": "攻击力+15、暴击率+10个百分点。成功普攻或主动技能暴击时附加灼烧，3秒内每秒造成20%施加时攻击力的魔法伤害（共60%）；重复暴击刷新3秒并更新快照，不叠层、不重置原跳伤节奏。灼烧不暴击、不触发普攻特效。",
+      "stats": {
+        "attackFlat": 15,
+        "criticalChanceBonus": 0.1
+      },
+      "icon": {
+        "id": "equipment-emberring-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-emberring/1.0.0/icons/icon.png",
+        "bytes": 21634,
+        "sha256": "099b37d2976063ca828ec70e7b5491ce967a570d94266faa44c21521f92662c8",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-emberring/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-emberring/1.0.0/download",
+      "previewUrl": "/equipment/emberring",
+      "definitionSha256": "5f6ed504402522df6dd0f63da09cdd01d0da51c772061c43aaae5d967e7c9171",
+      "package": {
+        "url": "/api/equipment/equipment-emberring/1.0.0/download",
+        "bytes": 1803353,
+        "sha256": "20073fe556f3521f5c80bb65932306a3138a527ac3424ff9e5978f904149c51a",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-soulpendant",
+      "name": "还魂佩",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "防御·一次保命",
+      "description": "生命值+200。每场战斗首次受到结算后致死伤害时，保留1点生命，并获得20%最大生命值护盾，持续3秒。只触发一次，不属于复活。",
+      "stats": {
+        "maxHpFlat": 200
+      },
+      "icon": {
+        "id": "equipment-soulpendant-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-soulpendant/1.0.0/icons/icon.png",
+        "bytes": 32227,
+        "sha256": "2a9a30458b2b60703c0d4a183aa2a68a5df2218609388ef89e6799f88dda7b0d",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-soulpendant/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-soulpendant/1.0.0/download",
+      "previewUrl": "/equipment/soulpendant",
+      "definitionSha256": "79664030898f7de3d05b3c2e210715f10d11b0d97e5202e95fcbe39a96a460be",
+      "package": {
+        "url": "/api/equipment/equipment-soulpendant/1.0.0/download",
+        "bytes": 2521477,
+        "sha256": "3a1e9d2e48f43700d0d920dfce53676bd0ce9e1feb6bbfcecc4fa837f8e69c7c",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-spiritorb",
+      "name": "聚灵珠",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "技能·能量续航",
+      "description": "攻击力+10。佩戴者每次成功完成主动技能后返还该技能实际消耗能量的20%，不超过能量上限。取消、未完成、无能量消耗和被动技能不返还；同一施法ID仅结算一次，不递归触发。",
+      "stats": {
+        "attackFlat": 10
+      },
+      "icon": {
+        "id": "equipment-spiritorb-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-spiritorb/1.0.0/icons/icon.png",
+        "bytes": 42754,
+        "sha256": "1317219385944addf04f11010c0206ed6123671f7106ad0713279652872e9f0c",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-spiritorb/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-spiritorb/1.0.0/download",
+      "previewUrl": "/equipment/spiritorb",
+      "definitionSha256": "f5c8100d4628fdc4783ebff48124ac9eab76cd00ed7d93a9d11b63f5c1df2cf8",
+      "package": {
+        "url": "/api/equipment/equipment-spiritorb/1.0.0/download",
+        "bytes": 2494184,
+        "sha256": "14f950d7718a9994ada5c1b8f5f4ec9d61204beebc897c54f074c847eeb9fb35",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-mountainarmor",
+      "name": "镇岳甲",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "防御·站桩减伤",
+      "description": "生命值+150，护甲+20。原地连续停留2秒后获得20%伤害减免；任意实际移动（主动或强制）立即移除减伤并重新计时。不消耗能量。",
+      "stats": {
+        "maxHpFlat": 150,
+        "armorFlat": 20
+      },
+      "icon": {
+        "id": "equipment-mountainarmor-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-mountainarmor/1.0.0/icons/icon.png",
+        "bytes": 23918,
+        "sha256": "ee01171db05955c0d499850fc1433507065f91562517eda6c437a31e8a0ddf46",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-mountainarmor/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-mountainarmor/1.0.0/download",
+      "previewUrl": "/equipment/mountainarmor",
+      "definitionSha256": "523a5216f929ff32182c5d40e49cd291d20a5cf4dab5207cd3f0b121be5b8ae0",
+      "package": {
+        "url": "/api/equipment/equipment-mountainarmor/1.0.0/download",
+        "bytes": 2102171,
+        "sha256": "ce50b8b2e4c01bbb06fbaf6d46624aa827568d1f8d09b99ed78a7a82e0806993",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-harmonybell",
+      "name": "同心铃",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "辅助·持续治疗",
+      "description": "生命+150、攻速+10%。每累计4次成功普攻，为自身及2格内生命比例最低的受伤友方英雄各恢复50%攻击力的生命值，不重复治疗自己。没有有效友方时仅治疗自身。",
+      "stats": {
+        "maxHpFlat": 150,
+        "attackSpeedBonus": 0.1
+      },
+      "icon": {
+        "id": "equipment-harmonybell-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-harmonybell/1.0.0/icons/icon.png",
+        "bytes": 21459,
+        "sha256": "91351224c37d932fe6caebdfa68a95edbf05e159d265418dcd0ccabe9039a69e",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-harmonybell/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-harmonybell/1.0.0/download",
+      "previewUrl": "/equipment/harmonybell",
+      "definitionSha256": "a2f264396327a90248dcd78c05fa0f094afb1970326850a12d2ebe47836b7f55",
+      "package": {
+        "url": "/api/equipment/equipment-harmonybell/1.0.0/download",
+        "bytes": 1911035,
+        "sha256": "a4f19658ccf69f3531416b7d3937cfcfc5ec3dd2842485487065508475ed0cf6",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-breakhalberd",
+      "name": "破军戟",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "攻击·低血处决",
+      "description": "攻击力+25。成功普攻命中前目标生命严格低于30%最大生命，且命中后存活，额外造成35%当次攻击力的物理伤害。额外伤害不可暴击，不触发普攻特效。",
+      "stats": {
+        "attackFlat": 25
+      },
+      "icon": {
+        "id": "equipment-breakhalberd-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-breakhalberd/1.0.0/icons/icon.png",
+        "bytes": 18984,
+        "sha256": "984cc1a4ef5909537d53531ea4b226382490792bb34089cc838383c2cf8029fd",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-breakhalberd/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-breakhalberd/1.0.0/download",
+      "previewUrl": "/equipment/breakhalberd",
+      "definitionSha256": "a0ba30fb329a0f57242d18c088abf5bc61f7c2788dc8181dda10409b03dd93e7",
+      "package": {
+        "url": "/api/equipment/equipment-breakhalberd/1.0.0/download",
+        "bytes": 791524,
+        "sha256": "26bef07f10925babdc0a844e392c2afb27aad7cd376786f1b2f2e10c106500ef",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-cloudboots",
+      "name": "流云履",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "机动·移动充能",
+      "description": "移动速度+15%。累计实际移动3格，下一次成功普攻额外造成80%攻击力物理伤害；主动与强制位移均计入，最多储存一次，充满后不再积攒。",
+      "stats": {
+        "moveSpeedBonus": 0.15
+      },
+      "icon": {
+        "id": "equipment-cloudboots-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-cloudboots/1.0.0/icons/icon.png",
+        "bytes": 30264,
+        "sha256": "8ce87d4258b9c96f41447f15edc68262ccc645f4eb0862ef9beb8066c74130a4",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-cloudboots/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-cloudboots/1.0.0/download",
+      "previewUrl": "/equipment/cloudboots",
+      "definitionSha256": "fb0ba3c7b7fece91672ef8239758a2737149faa92d6e6d3f15a52198ff4304f7",
+      "package": {
+        "url": "/api/equipment/equipment-cloudboots/1.0.0/download",
+        "bytes": 1935953,
+        "sha256": "4cbb920928f226a84c8eeaca479cf5ad4d186a9761154e553ed66a9ebb2bb932",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-turtleshield",
+      "name": "玄武盾",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "防御·周期挡击",
+      "description": "生命值+200、护甲+20。每8秒首次受到的正数防御后伤害减少50%，挡击后立即进入冷却；在护盾扣减之前结算，不影响转移伤害。",
+      "stats": {
+        "maxHpFlat": 200,
+        "armorFlat": 20
+      },
+      "icon": {
+        "id": "equipment-turtleshield-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-turtleshield/1.0.0/icons/icon.png",
+        "bytes": 24327,
+        "sha256": "22d8881d93f2f516220c800a850be5d684b03b419ec3bbe3d1c98d95534e3833",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-turtleshield/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-turtleshield/1.0.0/download",
+      "previewUrl": "/equipment/turtleshield",
+      "definitionSha256": "fdea285f322dba6665368dbf419a3fcb57aa1226e8ca28ac881b0c401b705b5a",
+      "package": {
+        "url": "/api/equipment/equipment-turtleshield/1.0.0/download",
+        "bytes": 2057641,
+        "sha256": "cb1cb05532f45d0fb7210476aea1c256d8ba31607008bd6a40a30a02d379bae7",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-moonmirror",
+      "name": "月华镜",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "防御·治疗转盾",
+      "description": "生命+150。每次收到有效治疗量的25%转化为护盾，独立叠加至当前最大生命值的15%，每次有效治疗刷新整个护盾4秒。实际治疗量不变；溢出治疗不计。",
+      "stats": {
+        "maxHpFlat": 150
+      },
+      "icon": {
+        "id": "equipment-moonmirror-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-moonmirror/1.0.0/icons/icon.png",
+        "bytes": 24695,
+        "sha256": "100922dffe1a2acfaebe9cf70197d317c4bb50fa92c8ce4d162aed0f1c1dedf3",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-moonmirror/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-moonmirror/1.0.0/download",
+      "previewUrl": "/equipment/moonmirror",
+      "definitionSha256": "7d4f0893dca31eeaaf25bea4207678b40bd96864620f8d8c57e3e85c5cc949ae",
+      "package": {
+        "url": "/api/equipment/equipment-moonmirror/1.0.0/download",
+        "bytes": 2034949,
+        "sha256": "1b3b0a716be0f10c37ec2fedd9b28308935fb1f5a553c4d0df3d756cc8a401c3",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-soulblade",
+      "name": "噬魂刃",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "攻击·普攻吸血",
+      "description": "攻击+20。成功普攻恢复此次实际扣除目标HP的15%，护盾完全吸收时不恢复，过量伤害不计算。",
+      "stats": {
+        "attackFlat": 20
+      },
+      "icon": {
+        "id": "equipment-soulblade-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-soulblade/1.0.0/icons/icon.png",
+        "bytes": 19253,
+        "sha256": "56ac1b59a7ef95fb16feb786550455bcb21249254bcc25594c094111702c4e1b",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-soulblade/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-soulblade/1.0.0/download",
+      "previewUrl": "/equipment/soulblade",
+      "definitionSha256": "98293d69447ff9bdcd7aba2b5d5099b2d5e08e85570e0b3e50f528162ab0eadb",
+      "package": {
+        "url": "/api/equipment/equipment-soulblade/1.0.0/download",
+        "bytes": 833334,
+        "sha256": "ef4e23b408e7bebb23ca28e241dabacfcdeda5ea3eb58d58f269c857b25a3972",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-thunderdrum",
+      "name": "惊雷鼓",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "攻速·团队开局",
+      "description": "攻击速度+15%。战斗开始时，持有者及3格范围内所有存活友军攻击速度额外提高20个百分点，持续至战斗第5秒。范围仅开局快照、同名增益不叠加。",
+      "stats": {
+        "attackSpeedBonus": 0.15
+      },
+      "icon": {
+        "id": "equipment-thunderdrum-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-thunderdrum/1.0.0/icons/icon.png",
+        "bytes": 34045,
+        "sha256": "8f8ec8ef3f8255cff0d7197a845d3238c3974d4c8b23ca4e5ca6c332466917ff",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-thunderdrum/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-thunderdrum/1.0.0/download",
+      "previewUrl": "/equipment/thunderdrum",
+      "definitionSha256": "dea0ec0ee1d91affc579c5147bfe5914b0577235ddc874fcbe29ca222a3f0704",
+      "package": {
+        "url": "/api/equipment/equipment-thunderdrum/1.0.0/download",
+        "bytes": 2828548,
+        "sha256": "f329e38027a906fd63dec9923de2e61d98de9b5f9c800648dfbe501004b6d0c7",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-demonrope",
+      "name": "缚妖索",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "攻击·首击控速",
+      "description": "攻击+15。首次成功普攻命中每个存活敌方真实英雄时，施加40%减速2秒；同一目标每场仅触发一次，可净化，召唤物、普通单位及控制免疫目标不触发。",
+      "stats": {
+        "attackFlat": 15
+      },
+      "icon": {
+        "id": "equipment-demonrope-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-demonrope/1.0.0/icons/icon.png",
+        "bytes": 23802,
+        "sha256": "a77038754db72e835069b4e2fe627d51d53a10fdcfd5123dbb88f77a9258fa70",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-demonrope/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-demonrope/1.0.0/download",
+      "previewUrl": "/equipment/demonrope",
+      "definitionSha256": "0073bc52158882d388103bae94b9e5db0d84afb48db1b9ebb23022bab62ffb04",
+      "package": {
+        "url": "/api/equipment/equipment-demonrope/1.0.0/download",
+        "bytes": 1459280,
+        "sha256": "1cd0f8d331656c2908f77f4987bf726084a6cc5f36309d71a8e0e9bfc1333ebc",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-flamecrown",
+      "name": "焚天冠",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "攻击·焰印爆发",
+      "description": "攻击力+15、最大生命+100。每次实际非装备技能造成敌人生命伤害积攒一枚焰印，第三次触发自身1.5格半径爆炸，每名敌人受到60%当次攻击力魔法伤害。冷却6秒，冷却期间不累计；不暴击、不递归。",
+      "stats": {
+        "attackFlat": 15,
+        "maxHpFlat": 100
+      },
+      "icon": {
+        "id": "equipment-flamecrown-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-flamecrown/1.0.0/icons/icon.png",
+        "bytes": 21569,
+        "sha256": "6aa3e33bbe94ea4c1935f92898696958c76cb96e96711ecf421cbbb2b5703413",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-flamecrown/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-flamecrown/1.0.0/download",
+      "previewUrl": "/equipment/flamecrown",
+      "definitionSha256": "4b36cef274a1d7cd7715ec57d27c0e19ba2e89fa75c8996ad8d952e082d85c49",
+      "package": {
+        "url": "/api/equipment/equipment-flamecrown/1.0.0/download",
+        "bytes": 1978263,
+        "sha256": "448996eeb2220a06d8df2b9dd2fefd78b99dba101ae178487bec5431232340e0",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-springjade",
+      "name": "回春玉",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "生存·周期恢复",
+      "description": "生命+200。每5秒为自身恢复最大生命的5%，仅受伤且存活时结算，满血跳过但周期不重置。",
+      "stats": {
+        "maxHpFlat": 200
+      },
+      "icon": {
+        "id": "equipment-springjade-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-springjade/1.0.0/icons/icon.png",
+        "bytes": 19651,
+        "sha256": "c3a03a354cfd71331f9440fb262e180d2b2b658900d344c4d4c648a81dd698f9",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-springjade/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-springjade/1.0.0/download",
+      "previewUrl": "/equipment/springjade",
+      "definitionSha256": "bf58694c517c602f044e9ffc3fc5cb14b9e2dda2fc1785802dd5a92fca3bc6b7",
+      "package": {
+        "url": "/api/equipment/equipment-springjade/1.0.0/download",
+        "bytes": 857724,
+        "sha256": "101547a743366698353935ec1fa0e86b1560ea4202e343ec54575882258f2a2a",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-heavencharm",
+      "name": "天机符",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "技能·暴击联动",
+      "description": "攻击力+10。每完成一次主动技能（可零能耗）获得一层天机，下一次成功命中的普攻必定暴击，效果不可累积；未命中或取消不消耗。",
+      "stats": {
+        "attackFlat": 10
+      },
+      "icon": {
+        "id": "equipment-heavencharm-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-heavencharm/1.0.0/icons/icon.png",
+        "bytes": 20629,
+        "sha256": "596f97347bae0a602443d6b069ab54b5a8f8f259948dc1c97743ae73ff5a30c4",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-heavencharm/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-heavencharm/1.0.0/download",
+      "previewUrl": "/equipment/heavencharm",
+      "definitionSha256": "c665ce3aad72375148b1de8a45e6c5c0fb0efb31bda05ecefa232c196d7c53d4",
+      "package": {
+        "url": "/api/equipment/equipment-heavencharm/1.0.0/download",
+        "bytes": 2165518,
+        "sha256": "31cad120c8a720361185bc46923aee5560b88319e17c139f61b48654f1e29ee7",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-frostpendant",
+      "name": "霜锋佩",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "技能·攻速",
+      "description": "攻击+12。主动技能成功完成后4秒攻速+25个百分点，触发即开始8秒冷却；零消耗技能可触发，失败、取消、重复ID不计。",
+      "stats": {
+        "attackFlat": 12
+      },
+      "icon": {
+        "id": "equipment-frostpendant-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-frostpendant/1.0.0/icons/icon.png",
+        "bytes": 22553,
+        "sha256": "1b6ea2b5bec022af255bc634eab459a962179adc0dff77fb9fbbc5413513d5e1",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-frostpendant/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-frostpendant/1.0.0/download",
+      "previewUrl": "/equipment/frostpendant",
+      "definitionSha256": "28e61c87410a32457a67d4ff4a96d6f9abbc0c78cb8b367f966c28c3097158ef",
+      "package": {
+        "url": "/api/equipment/equipment-frostpendant/1.0.0/download",
+        "bytes": 941615,
+        "sha256": "2ffed2f780b3df00543c87c94f32faa3e21da7575a66ea1b345671852dee4658",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-reboundarmor",
+      "name": "反震甲",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "防御·反伤",
+      "description": "生命+180、护甲+15。实际受到敌方非装备、非转移生命伤害后，向伤害来源返还该次实际HP损失20%的魔法伤害，冷却2秒，不递归，致死不触发。",
+      "stats": {
+        "maxHpFlat": 180,
+        "armorFlat": 15
+      },
+      "icon": {
+        "id": "equipment-reboundarmor-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-reboundarmor/1.0.0/icons/icon.png",
+        "bytes": 20554,
+        "sha256": "53c3b123dbf8f910cdbfcf8524f93294c59d2a835588266e846f94b744007ab2",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-reboundarmor/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-reboundarmor/1.0.0/download",
+      "previewUrl": "/equipment/reboundarmor",
+      "definitionSha256": "92393ab6c196260cc5d3e7441826573a44718c83012977e536125c9dc0bc10f0",
+      "package": {
+        "url": "/api/equipment/equipment-reboundarmor/1.0.0/download",
+        "bytes": 754562,
+        "sha256": "5aec58e39817693a857038e191cba22b23f366093e23b71a5d4acc491035660b",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-sunblade",
+      "name": "逐日刃",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "攻击·攻速成长",
+      "description": "每次成功普攻命中增加4个百分点攻速，最多20层（+80%），佩戴者阵亡即清零。",
+      "stats": {},
+      "icon": {
+        "id": "equipment-sunblade-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-sunblade/1.0.0/icons/icon.png",
+        "bytes": 25562,
+        "sha256": "48f4ce3be9d236f9b59d2cef6da78b46ed3e9939a3714cade26788334b954664",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-sunblade/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-sunblade/1.0.0/download",
+      "previewUrl": "/equipment/sunblade",
+      "definitionSha256": "d58830de5c57f8e0844e28757b72e4d948582325f17d9f0810881402d89fcec4",
+      "package": {
+        "url": "/api/equipment/equipment-sunblade/1.0.0/download",
+        "bytes": 847237,
+        "sha256": "a9ecdea7c7c27c3996116478b46049b7b4bb0f1b666771f04108c55e1094572d",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-tidehalberd",
+      "name": "破海戟",
+      "version": "1.0.1",
+      "status": "prototype",
+      "category": "攻击·生命穿透",
+      "description": "每次成功普攻命中，额外造成当前目标最大生命3%真实伤害，不暴击、不触发普攻、无护甲减伤；仍经过正常护盾。",
+      "stats": {},
+      "icon": {
+        "id": "equipment-tidehalberd-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-tidehalberd/1.0.1/icons/icon.png",
+        "bytes": 21881,
+        "sha256": "aa510392d86ca505afe4c132beaa519d8b93f10bc611548a8a7c4ab1133903f5",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-tidehalberd/1.0.1",
+      "downloadUrl": "/api/equipment/equipment-tidehalberd/1.0.1/download",
+      "previewUrl": "/equipment/tidehalberd",
+      "definitionSha256": "62b57b5a402fad7772ac412e672c11b2e332e6b4667ade9d2f72656e239f7b0f",
+      "package": {
+        "url": "/api/equipment/equipment-tidehalberd/1.0.1/download",
+        "bytes": 696491,
+        "sha256": "1e705b9a3e0f0dd7b8eb1787ca804a956cb9c8600b382454b894b0b4d2122d13",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "equipment-corrosionblade",
+      "name": "蚀甲刃",
+      "version": "1.0.0",
+      "status": "prototype",
+      "category": "攻击·真实破甲",
+      "description": "每次成功普攻命中后使目标获得1层蚀甲，每层削减当前基础护甲5%，最多5层，持续4秒，命中刷新。同装备不同佩戴者效果只取最高层数，与碎铠印合计最高削甲40%；可净化。",
+      "stats": {},
+      "icon": {
+        "id": "equipment-corrosionblade-icon",
+        "file": "icon.png",
+        "url": "/api/equipment/equipment-corrosionblade/1.0.0/icons/icon.png",
+        "bytes": 13543,
+        "sha256": "8da6c7a0e3c870dcf1601309a7d5b45712d27f9ee73ca1fbb10d62d2bea9e7e0",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/equipment/equipment-corrosionblade/1.0.0",
+      "downloadUrl": "/api/equipment/equipment-corrosionblade/1.0.0/download",
+      "previewUrl": "/equipment/corrosionblade",
+      "definitionSha256": "3ca5e479a110d2c98a78bc4a619b09060c7a0e4a87bf6d6d09ea5da936449778",
+      "package": {
+        "url": "/api/equipment/equipment-corrosionblade/1.0.0/download",
+        "sha256": "2db40ae7bfe66c5772dd7adce83e3e1896b142c94a74415222f0d1661efc4ca9",
+        "bytes": 634108,
+        "contentType": "application/zip"
+      }
+    }
+  ]
+}

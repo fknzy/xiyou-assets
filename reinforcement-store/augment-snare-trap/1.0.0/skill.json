@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-snare-trap",
+  "name": "天罗缚网",
+  "version": "1.0.0",
+  "category": "定向陷阱",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "在当前敌方攻击目标前方0.6格（静止时当前位置）预布半径1格固定陷阱，0.6秒布设后持续5秒。第一个存活敌方进入或站在圈内即触发，所有圈内敌人受到80%攻击伤害，定身1.5秒（可攻击）。仅触发一次，未触发自然消散；结束后13秒冷却。",
+  "rules": {
+    "type": "predictedSnareTrap",
+    "radius": 1,
+    "predictionDistance": 0.6,
+    "setupDuration": 0.6,
+    "duration": 5,
+    "damageMultiplier": 0.8,
+    "rootDuration": 1.5,
+    "cooldown": 13,
+    "cooldownStarts": "onTriggerOrExpiration",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "allowsAttackWhileRooted": true,
+    "fixedPosition": true
+  },
+  "presentation": {
+    "setup": "augment-snare-trap-setup",
+    "armed": "augment-snare-trap-armed",
+    "trigger": "augment-snare-trap-trigger",
+    "rooted": "augment-snare-trap-rooted",
+    "release": "augment-snare-trap-release",
+    "expire": "augment-snare-trap-expire"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-snare-trap-setup",
+      "file": "augment-snare-trap-setup.png",
+      "bytes": 646674,
+      "sha256": "2c28b8fc78064da6bcb50b42eb74b18bed5e2bed68a1a963e65d707487765114",
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/effects/augment-snare-trap-setup.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 5,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.2,
+        "height": 2.2
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-snare-trap-armed",
+      "file": "augment-snare-trap-armed.png",
+      "bytes": 444651,
+      "sha256": "fd181c90aadbd227028543b804b3a39252e14723ca0360d6e824df4c628dc8b0",
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/effects/augment-snare-trap-armed.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.2,
+        "height": 2.2
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-snare-trap-trigger",
+      "file": "augment-snare-trap-trigger.png",
+      "bytes": 692237,
+      "sha256": "68a1ce438e416b3eff6b1730dad623028b24d2b2ec790436ab8eb73812254bb4",
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/effects/augment-snare-trap-trigger.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.3,
+        "height": 2.3
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-snare-trap-rooted",
+      "file": "augment-snare-trap-rooted.png",
+      "bytes": 273470,
+      "sha256": "2e7a1d152911561b5472e72181d3475045216d2378f8b9b1e5b6e7ea1470c7c8",
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/effects/augment-snare-trap-rooted.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-snare-trap-release",
+      "file": "augment-snare-trap-release.png",
+      "bytes": 240009,
+      "sha256": "f2c32e8b6a8d3ab5dd69c6a135b69b782f6fc6d0913d084dfabe90f93f59290a",
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/effects/augment-snare-trap-release.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.3,
+        "height": 1.3
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-snare-trap-expire",
+      "file": "augment-snare-trap-expire.png",
+      "bytes": 730186,
+      "sha256": "8c7d9407994d9875d321461a6a2c95bae3e10c06bb22ad94f2e081ed1f289288",
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/effects/augment-snare-trap-expire.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.2,
+        "height": 2.2
+      },
+      "layer": "ground"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-snare-trap-setup",
+      "file": "augment-snare-trap-setup.mp3",
+      "bytes": 7821,
+      "sha256": "4a64ab298d2b4c8c7e2770f0396a1dafdd8c553a252da79d2aba6ad7f8e12a1c",
+      "event": "setup",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.61,
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/sounds/augment-snare-trap-setup.mp3"
+    },
+    {
+      "id": "augment-snare-trap-arm",
+      "file": "augment-snare-trap-arm.mp3",
+      "bytes": 2637,
+      "sha256": "70ba3370e8cfb0412f156bfb6131464810e18125144ec6671999eac36e402173",
+      "event": "arm",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.17,
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/sounds/augment-snare-trap-arm.mp3"
+    },
+    {
+      "id": "augment-snare-trap-trigger",
+      "file": "augment-snare-trap-trigger.mp3",
+      "bytes": 5661,
+      "sha256": "5cb429e11882751685dcf4e05dad0923b10d838ca18dfd65824803f81f537992",
+      "event": "trigger",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.42,
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/sounds/augment-snare-trap-trigger.mp3"
+    },
+    {
+      "id": "augment-snare-trap-root",
+      "file": "augment-snare-trap-root.mp3",
+      "bytes": 3501,
+      "sha256": "6eacc8ab6183e9b408632ead7ce21ec27c05f7176513546633ffaa35d23137ea",
+      "event": "root",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.22,
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/sounds/augment-snare-trap-root.mp3"
+    },
+    {
+      "id": "augment-snare-trap-release",
+      "file": "augment-snare-trap-release.mp3",
+      "bytes": 4365,
+      "sha256": "c90cc2c86b2f8282538891217c2c64ec967cefc930dbdc5fe7ad689ef10a111f",
+      "event": "release",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.29,
+      "url": "/api/reinforcements/augment-snare-trap/1.0.0/sounds/augment-snare-trap-release.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-snare-trap/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-snare-trap/1.0.0/download",
+  "previewUrl": "/reinforcements/snare-trap",
+  "implementationUrl": "/api/reinforcements/augment-snare-trap/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "1c626cdb41d37a368d5164375d7e404bab1a7f963efe4913c5e1476a62338e7f",
+    "url": "/api/reinforcements/augment-snare-trap/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

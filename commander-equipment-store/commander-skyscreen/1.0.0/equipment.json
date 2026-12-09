@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-skyscreen",
+  "name": "天幕伞",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "全图防护",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "summonMaxHpBonus": 0.06
+  },
+  "description": "召唤生命+6%。每25秒为己方在场战斗单位施加最大生命10%护盾，持续4秒；后入场不补，同源护盾替换不叠加。",
+  "skill": {
+    "id": "skyscreen-canopy",
+    "name": "天幕庇护",
+    "type": "automatic",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-skyscreen",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "cooldown": 25,
+      "duration": 4,
+      "shieldMaxHpRatio": 0.1,
+      "stackMode": "replace",
+      "lateArrivalsExcluded": true
+    }
+  },
+  "icon": {
+    "id": "skyscreen-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-skyscreen/1.0.0/icons/icon.png",
+    "bytes": 25905,
+    "sha256": "32798041127e062a5a88aee150bf8d1f59a38c5766675f6c284ece197093a99c",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "skyscreen-canopy",
+      "file": "skyscreen-canopy.png",
+      "url": "/api/commander-equipment/commander-skyscreen/1.0.0/effects/skyscreen-canopy.png",
+      "bytes": 531640,
+      "sha256": "0e1471220fac21c982563ed2049710c17d0aa87f70d44d85aa841ce35d7e8a88",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 5,
+        "height": 5
+      },
+      "layer": "battlefield"
+    },
+    {
+      "id": "skyscreen-shield",
+      "file": "skyscreen-shield.png",
+      "url": "/api/commander-equipment/commander-skyscreen/1.0.0/effects/skyscreen-shield.png",
+      "bytes": 520585,
+      "sha256": "29045195f2d6d13d5bb5b4d6cdab9775a974bc82e14cde52557aefeb04d4f83b",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "battlefield"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "skyscreen-canopy-sfx",
+      "file": "skyscreen-canopy.mp3",
+      "url": "/api/commander-equipment/commander-skyscreen/1.0.0/sounds/skyscreen-canopy.mp3",
+      "bytes": 8685,
+      "sha256": "201a1b563d5e991f3fbb30f4bad419cf9e39672424f49aae2b2949616bc49868",
+      "contentType": "audio/mpeg",
+      "duration": 0.65,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-skyscreen/1.0.0/implementation",
+    "bytes": 2096,
+    "sha256": "dd40b5b173f40915af6f78e579a4159a28b8a3aa123df47c0ac5735d7528c360",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/skyscreen",
+  "downloadUrl": "/api/commander-equipment/commander-skyscreen/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-skyscreen/1.0.0"
+}

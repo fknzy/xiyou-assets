@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-reboundarmor",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-reboundarmor/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "92393ab6c196260cc5d3e7441826573a44718c83012977e536125c9dc0bc10f0",
+      "bytes": 3355
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "5b3730d26339fd831ddc5e6e91d078c579742d00a6148726ffae2786330167cc",
+      "bytes": 1553
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "25e465a7615ba1b2f56b427a55cfa43bbc1f54013c587868047c6af28d220618",
+      "bytes": 236
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-reboundarmor/1.0.0/download",
+    "sha256": "db50b7f49f8c846bae150c08fc4aa22cbc46602623f289dcaaed16acac3f7aa9",
+    "bytes": 2909,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-reboundarmor/1.0.0/manifest"
+}

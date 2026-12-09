@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-orbit-blades",
+  "name": "百刃剑阵",
+  "version": "1.0.0",
+  "category": "环绕剑阵",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "4把灵剑在半径1.35格真实绕行，4秒2圈，跟随施法者位置。每把独立以0.35格命中距离扫掠，单剑对同一敌人最多命中一次，每次30%攻击力，单目标总计最多120%。友方不受伤，结束后12秒冷却。",
+  "rules": {
+    "type": "orbitBladeSweeps",
+    "count": 4,
+    "radius": 1.35,
+    "duration": 4,
+    "revolutions": 2,
+    "hitRadius": 0.35,
+    "damageMultiplier": 0.3,
+    "cooldown": 12,
+    "cooldownStarts": "onOrbitEnd",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "maxHitsPerBladePerEnemy": 1,
+    "followCaster": true,
+    "continuousSweptCollision": true,
+    "excludeAllied": true
+  },
+  "presentation": {
+    "summon": "augment-orbit-blades-summon",
+    "blade": "augment-orbit-blades-blade",
+    "trail": "augment-orbit-blades-trail",
+    "slash": "augment-orbit-blades-slash",
+    "spark": "augment-orbit-blades-spark",
+    "recall": "augment-orbit-blades-recall"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-orbit-blades-summon",
+      "file": "augment-orbit-blades-summon.png",
+      "bytes": 506566,
+      "sha256": "88a9fd2466ce7d1455001a6a81e12c283a9f36a456e190e8dbbcba81dac0fcc4",
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/effects/augment-orbit-blades-summon.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.4,
+        "height": 3.4
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-orbit-blades-blade",
+      "file": "augment-orbit-blades-blade.png",
+      "bytes": 91007,
+      "sha256": "36f0c9a329da020af522ee2813e44097f822d8fa085a75990415f70785f14a4f",
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/effects/augment-orbit-blades-blade.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.84,
+        "height": 0.84
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-orbit-blades-trail",
+      "file": "augment-orbit-blades-trail.png",
+      "bytes": 77928,
+      "sha256": "854d5ab773f6c95696ff68f3ee771e8e02405484fe1986144161a3d546dbf206",
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/effects/augment-orbit-blades-trail.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.0,
+        "height": 0.32
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-orbit-blades-slash",
+      "file": "augment-orbit-blades-slash.png",
+      "bytes": 200536,
+      "sha256": "1f422fe02739496cdd401618460e52596c4946ee774f98c6259c6b38ed57d4b5",
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/effects/augment-orbit-blades-slash.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 14,
+      "fps": 30,
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.1,
+        "height": 1.1
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-orbit-blades-spark",
+      "file": "augment-orbit-blades-spark.png",
+      "bytes": 237827,
+      "sha256": "8d161c5c6d01aea7f34a2413680cc31125e830be4eac5bc83b81676e9ad52f2c",
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/effects/augment-orbit-blades-spark.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 10,
+      "fps": 30,
+      "duration": 0.3333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.7,
+        "height": 0.7
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-orbit-blades-recall",
+      "file": "augment-orbit-blades-recall.png",
+      "bytes": 505804,
+      "sha256": "23cadfdb24c019d4d0416ad39e3338cba56e4dace6437108711cb089e6caf34f",
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/effects/augment-orbit-blades-recall.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.3,
+        "height": 3.3
+      },
+      "layer": "ground"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-orbit-blades-summon",
+      "file": "augment-orbit-blades-summon.mp3",
+      "bytes": 6957,
+      "sha256": "ddb5b177576a62702a0996b29a64214d0447466f91ca3d630fe7159d4831477b",
+      "event": "summon",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.53,
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/sounds/augment-orbit-blades-summon.mp3"
+    },
+    {
+      "id": "augment-orbit-blades-sweep",
+      "file": "augment-orbit-blades-sweep.mp3",
+      "bytes": 3933,
+      "sha256": "9de67461b5205ba511205116e56cc58e34e0bdc03f9d411c9af785fe132414e2",
+      "event": "sweep",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.28,
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/sounds/augment-orbit-blades-sweep.mp3"
+    },
+    {
+      "id": "augment-orbit-blades-hit",
+      "file": "augment-orbit-blades-hit.mp3",
+      "bytes": 3501,
+      "sha256": "4ea1c50d4e3d4867b0b903a9c63ba6923a42105f02631b876a7b1327ab845574",
+      "event": "hit",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.23,
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/sounds/augment-orbit-blades-hit.mp3"
+    },
+    {
+      "id": "augment-orbit-blades-spark",
+      "file": "augment-orbit-blades-spark.mp3",
+      "bytes": 2205,
+      "sha256": "69da8e3f5382a71307f462e592def53af092912d2f4e89e19fd47f9a08a83be0",
+      "event": "spark",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.14,
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/sounds/augment-orbit-blades-spark.mp3"
+    },
+    {
+      "id": "augment-orbit-blades-recall",
+      "file": "augment-orbit-blades-recall.mp3",
+      "bytes": 5661,
+      "sha256": "d14b2922f84870794119d77a7d1c2c2d062cc8651822ca3443fe82b805aad7ab",
+      "event": "recall",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.42,
+      "url": "/api/reinforcements/augment-orbit-blades/1.0.0/sounds/augment-orbit-blades-recall.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-orbit-blades/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-orbit-blades/1.0.0/download",
+  "previewUrl": "/reinforcements/orbit-blades",
+  "implementationUrl": "/api/reinforcements/augment-orbit-blades/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "18447f0e51ec7c8edd67a9a32795fd67e53a488026fee4637143a80f77238459",
+    "url": "/api/reinforcements/augment-orbit-blades/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

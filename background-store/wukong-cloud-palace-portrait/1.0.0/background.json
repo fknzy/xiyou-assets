@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "wukong-cloud-palace-portrait",
+  "name": "齐天云宫",
+  "category": "高清英雄立绘",
+  "orientation": "portrait",
+  "version": "1.0.0",
+  "status": "ready",
+  "description": "孙悟空金甲红披风、天宫云雾，原生竖屏构图",
+  "width": 941,
+  "height": 1672,
+  "aspectRatio": "9:16",
+  "heroId": "wukong",
+  "artStyle": "hd-illustration",
+  "recommendedOverlayOpacity": 0.15,
+  "manifestUrl": "/api/backgrounds/wukong-cloud-palace-portrait/1.0.0",
+  "image": {
+    "url": "/api/backgrounds/wukong-cloud-palace-portrait/1.0.0/image.png",
+    "bytes": 2118578,
+    "sha256": "fa8118cb1ec8e8295ec33fb24c1221db45221a50a675a06f09831ea1478ae4ba",
+    "contentType": "image/png"
+  },
+  "thumbnail": {
+    "url": "/api/backgrounds/wukong-cloud-palace-portrait/1.0.0/thumb.webp",
+    "bytes": 23654,
+    "sha256": "7f257de7e3735896be78f36d8cdcaeff7d811ee68680da470eededf4287d6623",
+    "contentType": "image/webp"
+  },
+  "previewUrl": "/backgrounds",
+  "downloadUrl": "/api/backgrounds/wukong-cloud-palace-portrait/1.0.0/image.png"
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-returning-blade",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-returning-blade/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "455c10b5712bfd5517f3512933088808330387f143d531ea3e184e9435c9bf74",
+      "bytes": 4290
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "b503e54116f22daf471ab6e3855cfcf6b726ad4484735dfae6ebfa2f97d1c870",
+      "bytes": 6700
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/reinforcement/augment-returning-blade/1.0.0/download",
+    "sha256": "180a23e4e08fdfcbe4520e81ba62a6d9548fb491524787b0009e080e511e7cf1",
+    "bytes": 9556,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/reinforcement/augment-returning-blade/1.0.0/manifest"
+}

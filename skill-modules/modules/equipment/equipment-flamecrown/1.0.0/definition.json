@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-flamecrown",
+  "name": "焚天冠",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "攻击·焰印爆发",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "attackFlat": 15,
+    "maxHpFlat": 100
+  },
+  "description": "攻击力+15、最大生命+100。每次实际非装备技能造成敌人生命伤害积攒一枚焰印，第三次触发自身1.5格半径爆炸，每名敌人受到60%当次攻击力魔法伤害。冷却6秒，冷却期间不累计；不暴击、不递归。",
+  "skill": {
+    "id": "flamecrown-detonation",
+    "name": "焚天焰印",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-flamecrown"
+    },
+    "rules": {
+      "hitCount": 3,
+      "radius": 1.5,
+      "damageMultiplier": 0.6,
+      "damageType": "magic",
+      "criticalPolicy": "never",
+      "triggerBasicAttack": false,
+      "kind": "skill",
+      "requiresActualHealthDamage": true,
+      "uniqueHitId": true,
+      "excludeEquipmentDamage": true,
+      "cooldown": 6,
+      "cooldownStarts": "onDetonation",
+      "countDuringCooldown": false,
+      "energyCost": 0
+    }
+  },
+  "icon": {
+    "id": "equipment-flamecrown-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-flamecrown/1.0.0/icons/icon.png",
+    "bytes": 21569,
+    "sha256": "6aa3e33bbe94ea4c1935f92898696958c76cb96e96711ecf421cbbb2b5703413",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-flamecrown-mark-1",
+      "file": "equipment-flamecrown-mark-1.png",
+      "url": "/api/equipment/equipment-flamecrown/1.0.0/effects/equipment-flamecrown-mark-1.png",
+      "bytes": 102444,
+      "sha256": "8385f2e0ffa892a3ad7a9ac41d45f40aed8a8b4c929aa4db8398deeafc04fb04",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.4,
+        "height": 1.4
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-flamecrown-mark-2",
+      "file": "equipment-flamecrown-mark-2.png",
+      "url": "/api/equipment/equipment-flamecrown/1.0.0/effects/equipment-flamecrown-mark-2.png",
+      "bytes": 129525,
+      "sha256": "be59fe1c1c28cceef6e0356522f527de62791a6be51e4b252d8f4534b7cde222",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-flamecrown-glow-1",
+      "file": "equipment-flamecrown-glow-1.png",
+      "url": "/api/equipment/equipment-flamecrown/1.0.0/effects/equipment-flamecrown-glow-1.png",
+      "bytes": 156272,
+      "sha256": "4adeeaa15160ac72e518a79b4e53304f2cf2a917dd3f3662e61d15f40bc0dc07",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 16,
+      "fps": 16,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.4,
+        "height": 1.4
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-flamecrown-glow-2",
+      "file": "equipment-flamecrown-glow-2.png",
+      "url": "/api/equipment/equipment-flamecrown/1.0.0/effects/equipment-flamecrown-glow-2.png",
+      "bytes": 202587,
+      "sha256": "605ed7e7994fb0a65385c8c22cec4809cb74a6e226f778452843d240457d0384",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 16,
+      "fps": 16,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-flamecrown-eruption",
+      "file": "equipment-flamecrown-eruption.png",
+      "url": "/api/equipment/equipment-flamecrown/1.0.0/effects/equipment-flamecrown-eruption.png",
+      "bytes": 560870,
+      "sha256": "e78d377d2a457fc1db92737be09e522dab74b017e3dd62fa67e994e56804a943",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 19,
+      "fps": 30,
+      "duration": 0.6333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.0,
+        "height": 3.0
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-flamecrown-shock",
+      "file": "equipment-flamecrown-shock.png",
+      "url": "/api/equipment/equipment-flamecrown/1.0.0/effects/equipment-flamecrown-shock.png",
+      "bytes": 570263,
+      "sha256": "6927a5f6f5fecd308af0d624977bade6f4a22e8c1c77b0cc18564a732a095373",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 21,
+      "fps": 30,
+      "duration": 0.7,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.0,
+        "height": 3.0
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-flamecrown-impact",
+      "file": "equipment-flamecrown-impact.png",
+      "url": "/api/equipment/equipment-flamecrown/1.0.0/effects/equipment-flamecrown-impact.png",
+      "bytes": 251901,
+      "sha256": "b5c1c61f26ffbb17e365b00a45443ee8561fda4402cf15a4e12a4ca33415f0f1",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-flamecrown-mark",
+      "file": "equipment-flamecrown-mark.mp3",
+      "url": "/api/equipment/equipment-flamecrown/1.0.0/sounds/equipment-flamecrown-mark.mp3",
+      "bytes": 3501,
+      "sha256": "00b4eff88eeb980f20dc08670a3205de27cf8326ed4e6443bbe025870f62f318",
+      "contentType": "audio/mpeg",
+      "event": "mark",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.23
+    },
+    {
+      "id": "equipment-flamecrown-detonate",
+      "file": "equipment-flamecrown-detonate.mp3",
+      "url": "/api/equipment/equipment-flamecrown/1.0.0/sounds/equipment-flamecrown-detonate.mp3",
+      "bytes": 8253,
+      "sha256": "469c8d0f7bb3d9f7c05c5566efe9fdd5947eb0dc0591559be36e19d1c8d28585",
+      "contentType": "audio/mpeg",
+      "event": "detonate",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.64
+    },
+    {
+      "id": "equipment-flamecrown-impact",
+      "file": "equipment-flamecrown-impact.mp3",
+      "url": "/api/equipment/equipment-flamecrown/1.0.0/sounds/equipment-flamecrown-impact.mp3",
+      "bytes": 3501,
+      "sha256": "cdb1e71ebdc2ca01ba50329b8faba122d9441c530e871cbd383729a2a308f289",
+      "contentType": "audio/mpeg",
+      "event": "impact",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.25
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-flamecrown/1.0.0/implementation",
+    "bytes": 2601,
+    "sha256": "e4e88064fcbff8d9cf15963efcdd530524f1ff1018af7e18debaaeb07f35d857",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-flamecrown/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-flamecrown/1.0.0/download",
+  "previewUrl": "/equipment/flamecrown"
+}

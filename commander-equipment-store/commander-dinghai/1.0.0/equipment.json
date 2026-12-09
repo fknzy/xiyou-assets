@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-dinghai",
+  "name": "定海棍",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "全图战术",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "commanderMoveSpeedBonus": 0.1
+  },
+  "description": "主帅移速+10%。每20秒自动蓄势，0.45秒后将敌方全图战斗单位向其棋盘方向推移2格，击退0.45秒，不造成伤害，不改变棋子进度。免位移、主帅、棋子、建筑排除。",
+  "skill": {
+    "id": "dinghai-sweep",
+    "name": "定海横扫",
+    "type": "automatic",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-dinghai",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "cooldown": 20,
+      "warning": 0.45,
+      "pushDistance": 2,
+      "knockbackDuration": 0.45,
+      "damage": 0,
+      "target": "enemyBattleUnits",
+      "direction": "towardEnemyBoard",
+      "boundaries": "hostLegalMovement",
+      "skipIfNoEnemies": true
+    }
+  },
+  "icon": {
+    "id": "dinghai-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-dinghai/1.0.0/icons/icon.png",
+    "bytes": 24423,
+    "sha256": "7174e1800e1987f54eeb9eb5733cbee580cf2f8bed4da8c3a9eeada3eae4e7c9",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "dinghai-warning",
+      "file": "dinghai-warning.png",
+      "url": "/api/commander-equipment/commander-dinghai/1.0.0/effects/dinghai-warning.png",
+      "bytes": 107785,
+      "sha256": "9cbb7902d3177bcb0431ff9377a56bc763ffe08d4fc368373c715d410a10f50d",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 7,
+      "rows": 2,
+      "frames": 14,
+      "fps": 30,
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 9,
+        "height": 11
+      },
+      "layer": "battlefield"
+    },
+    {
+      "id": "dinghai-sweep",
+      "file": "dinghai-sweep.png",
+      "url": "/api/commander-equipment/commander-dinghai/1.0.0/effects/dinghai-sweep.png",
+      "bytes": 245481,
+      "sha256": "5ba97536cd5683ddf20f0850a89f5444c721307c7ad2f3c2997b3ede6bf093e0",
+      "contentType": "image/png",
+      "frameWidth": 512,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 6,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 9,
+        "height": 1.9
+      },
+      "layer": "battlefield"
+    },
+    {
+      "id": "dinghai-impact",
+      "file": "dinghai-impact.png",
+      "url": "/api/commander-equipment/commander-dinghai/1.0.0/effects/dinghai-impact.png",
+      "bytes": 156248,
+      "sha256": "07f8aecd26105ee98d130e1587c726ebd78368dd2724ca84b5def98d651e4342",
+      "contentType": "image/png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 7,
+      "rows": 2,
+      "frames": 14,
+      "fps": 30,
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "battlefield"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "dinghai-warning-sfx",
+      "file": "dinghai-warning.mp3",
+      "url": "/api/commander-equipment/commander-dinghai/1.0.0/sounds/dinghai-warning.mp3",
+      "bytes": 6314,
+      "sha256": "498561de4f960418fd5e7027b044c2eae1af6c83c2e14af0e880d15b1c65555f",
+      "contentType": "audio/mpeg",
+      "duration": 0.45,
+      "loop": false
+    },
+    {
+      "id": "dinghai-sweep-sfx",
+      "file": "dinghai-sweep.mp3",
+      "url": "/api/commander-equipment/commander-dinghai/1.0.0/sounds/dinghai-sweep.mp3",
+      "bytes": 8508,
+      "sha256": "88e62cf4f8f4035e3ef62eeb91ff1f30ba3d7947ad07bf08ecddc4cffa3d80f7",
+      "contentType": "audio/mpeg",
+      "duration": 0.65,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-dinghai/1.0.0/implementation",
+    "bytes": 2795,
+    "sha256": "463283a448c4e2cbf311f02086e4828ca06167866137b6b385e1e3076c511e6b",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/dinghai",
+  "downloadUrl": "/api/commander-equipment/commander-dinghai/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-dinghai/1.0.0"
+}

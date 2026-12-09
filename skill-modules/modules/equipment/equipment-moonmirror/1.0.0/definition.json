@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-moonmirror",
+  "name": "月华镜",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "防御·治疗转盾",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "maxHpFlat": 150
+  },
+  "description": "生命+150。每次收到有效治疗量的25%转化为护盾，独立叠加至当前最大生命值的15%，每次有效治疗刷新整个护盾4秒。实际治疗量不变；溢出治疗不计。",
+  "skill": {
+    "id": "moonmirror-heal-ward",
+    "name": "月华护镜",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-moonmirror"
+    },
+    "rules": {
+      "healConversionRatio": 0.25,
+      "maxHpCapRatio": 0.15,
+      "duration": 4,
+      "effectiveHealingOnly": true,
+      "refreshEntireShield": true,
+      "additive": true,
+      "doesNotReduceHealing": true,
+      "deduplicateHealId": true,
+      "energyCost": 0
+    }
+  },
+  "icon": {
+    "id": "equipment-moonmirror-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-moonmirror/1.0.0/icons/icon.png",
+    "bytes": 24695,
+    "sha256": "100922dffe1a2acfaebe9cf70197d317c4bb50fa92c8ce4d162aed0f1c1dedf3",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-moonmirror-moonrise",
+      "file": "equipment-moonmirror-moonrise.png",
+      "url": "/api/equipment/equipment-moonmirror/1.0.0/effects/equipment-moonmirror-moonrise.png",
+      "bytes": 508122,
+      "sha256": "0af3fddbde16240784f23cd73ec6f8cd7c9a376afe4670ce694e91770268b393",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.1,
+        "height": 2.1
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-moonmirror-prism",
+      "file": "equipment-moonmirror-prism.png",
+      "url": "/api/equipment/equipment-moonmirror/1.0.0/effects/equipment-moonmirror-prism.png",
+      "bytes": 256070,
+      "sha256": "d1408bc2935565cc6b8e6ac29a3ec949f63140e3e0d5c3529edc20afd43743f0",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.7,
+        "height": 1.7
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-moonmirror-mirror-shield",
+      "file": "equipment-moonmirror-mirror-shield.png",
+      "url": "/api/equipment/equipment-moonmirror/1.0.0/effects/equipment-moonmirror-mirror-shield.png",
+      "bytes": 631232,
+      "sha256": "53008ab95c433787f12702ac29c67fa08dc452d126b53a42926e1779d1d104f4",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.45,
+        "height": 1.45
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-moonmirror-ripple",
+      "file": "equipment-moonmirror-ripple.png",
+      "url": "/api/equipment/equipment-moonmirror/1.0.0/effects/equipment-moonmirror-ripple.png",
+      "bytes": 307862,
+      "sha256": "bf4650a85b0e4bd28e85d402606415829ac69c1aa2cfbbe4f5aadc86b4975c6d",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 10,
+      "fps": 30,
+      "duration": 0.3333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-moonmirror-dissolve",
+      "file": "equipment-moonmirror-dissolve.png",
+      "url": "/api/equipment/equipment-moonmirror/1.0.0/effects/equipment-moonmirror-dissolve.png",
+      "bytes": 318226,
+      "sha256": "8f72567a32686cfc79a26f6563f3e1fd9250dd5a9ece3b8ed460612f40d44bee",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.7,
+        "height": 1.7
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-moonmirror-gain",
+      "file": "equipment-moonmirror-gain.mp3",
+      "url": "/api/equipment/equipment-moonmirror/1.0.0/sounds/equipment-moonmirror-gain.mp3",
+      "bytes": 8253,
+      "sha256": "da1cf5de4cabd3dbbdc6991ca94030215098582fa21ff33df93f76655d789bce",
+      "contentType": "audio/mpeg",
+      "event": "gain",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.62
+    },
+    {
+      "id": "equipment-moonmirror-absorb",
+      "file": "equipment-moonmirror-absorb.mp3",
+      "url": "/api/equipment/equipment-moonmirror/1.0.0/sounds/equipment-moonmirror-absorb.mp3",
+      "bytes": 3501,
+      "sha256": "e40004ff318505c45dd51d4f578527f4217de3c39968a8db74936d96e9402222",
+      "contentType": "audio/mpeg",
+      "event": "absorb",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.24
+    },
+    {
+      "id": "equipment-moonmirror-release",
+      "file": "equipment-moonmirror-release.mp3",
+      "url": "/api/equipment/equipment-moonmirror/1.0.0/sounds/equipment-moonmirror-release.mp3",
+      "bytes": 5661,
+      "sha256": "b823a16d5f86d4427cbd55e91a703407c7466bcc5ecd2d3ca4e7fd593428b957",
+      "contentType": "audio/mpeg",
+      "event": "release",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.43
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-moonmirror/1.0.0/implementation",
+    "bytes": 2731,
+    "sha256": "5b4c585d425a5934a0d9755f4bd2158acbfd9f6fb77e6ccce124e9c751b26d91",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-moonmirror/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-moonmirror/1.0.0/download",
+  "previewUrl": "/equipment/moonmirror"
+}

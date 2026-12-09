@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-tidehalberd",
+  "version": "1.0.1",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-tidehalberd/1.0.1",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "62b57b5a402fad7772ac412e672c11b2e332e6b4667ade9d2f72656e239f7b0f",
+      "bytes": 4112
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "90a23dd5f9c19ef336a800b92b802adcde3dd8ad8ea9267b2c4197b6eafeae35",
+      "bytes": 1690
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "8f2726eabe200fc3d9d896e48695a792a6b747aa12a55ce371669f91e3ee17eb",
+      "bytes": 234
+    }
+  ]
+}

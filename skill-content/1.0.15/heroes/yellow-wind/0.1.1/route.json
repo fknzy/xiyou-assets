@@ -1,0 +1,24 @@
+{
+  "heroId": "yellow-wind",
+  "name": "黄风怪",
+  "version": "0.1.1",
+  "manifestUrl": "/api/content/heroes/yellow-wind/0.1.1",
+  "definitionSha256": "48a4e99abba35c7b75f82292521d2fe9cd69d169bdd937d71e5be2e2cfb33903",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "samadhi_wind",
+      "name": "三昧神风",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "sand_grain",
+      "name": "风沙侵袭",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

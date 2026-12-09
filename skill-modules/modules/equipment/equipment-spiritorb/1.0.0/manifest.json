@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-spiritorb",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-spiritorb/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "f5c8100d4628fdc4783ebff48124ac9eab76cd00ed7d93a9d11b63f5c1df2cf8",
+      "bytes": 6081
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "ec2327266807345347536566cc0d85a199ded9c3b2f91b5ba7fe90356596bcab",
+      "bytes": 2255
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "6a5ecf11ba58f2210ab80dd1bb7f78bd484b5915d1fd39f24a67e1057aa703a4",
+      "bytes": 270
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-spiritorb/1.0.0/download",
+    "sha256": "b982e85997bc54ae42045157d7ab3f21466590d2184ce3bc8fb5bde1ae5efc69",
+    "bytes": 3720,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-spiritorb/1.0.0/manifest"
+}

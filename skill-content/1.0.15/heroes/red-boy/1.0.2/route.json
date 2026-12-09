@@ -1,0 +1,24 @@
+{
+  "heroId": "red-boy",
+  "name": "红孩儿",
+  "version": "1.0.2",
+  "manifestUrl": "/api/content/heroes/red-boy/1.0.2",
+  "definitionSha256": "acc13441a5bd3e727ffbc8e5151eb7d5eea868bd85f84a1c0cd39e683a75310d",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "blast",
+      "name": "三昧真火",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "splash",
+      "name": "火星",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+雷鸣战鼓 · 独立强化技能（原游戏未修改）
+施法瞬间在自身半径2.5世界格选最多3位存活友方英雄（含自身，攻速降序，距离、稳定ID并列排序），赋予5秒印记。每名印记者独立累计成功普通攻击，稳定attackId在该名单位内去重；第3次攻击对其主目标追加施法时攻击力×0.8伤害（目标已死亡时不再伤害），每人最多触发一次，不响应其他技能/未成功攻击/本技能递归事件。印记者死亡标记失效；所有标记消耗或死亡时提前结束，否则5秒到期，开始14秒冷却（按host.cooldownMultiplier），不耗能量；已赋予的印记不因施法者死亡或离开初始范围而取消。
+宿主调用 createWarDrum(config)，cast(now,caster,units,host)，step(now,units,host)，onBasicAttack(now,attacker,target,{kind:'basic',successful:true,attackId},units,host)。units须包含存活印记者，稳定id；attackSpeed须为实际当前有效每秒攻击次数（越高越快）。host.isHero可接原游戏英雄判断；默认必须isHero===true。host.damage同步结算额外伤害，事件kind:'reinforcement'、type:'war-drum-bonus'用于排除重复普通攻击触发。host.onStart/onBeat/onProc/onMarkEnd/onEnd用于实时演播和音效，onBeat含当前计数，onProc含额外伤害值。

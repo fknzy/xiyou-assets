@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-armor-break",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-armor-break/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "7e2338dc20bc1a8f935392ffcf8d3e022e497ed78d01b644287702bcbbea3ad8",
+      "bytes": 2509
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "84eedd7b05610a63de4062c23f153e7e92aeb17f922eb0f4b38a723ff4b6ac07",
+      "bytes": 5263
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/reinforcement/augment-armor-break/1.0.0/download",
+    "sha256": "e07de9f89042155e6b43c1edc1929c7dea56053c73080562a2d4691b410daaff",
+    "bytes": 8585,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/reinforcement/augment-armor-break/1.0.0/manifest"
+}

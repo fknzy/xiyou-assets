@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "iron-fan-portrait",
+  "name": "铁扇公主·风火芭蕉",
+  "category": "高清女性英雄立绘",
+  "collection": "female-heroes",
+  "orientation": "portrait",
+  "version": "1.0.0",
+  "status": "ready",
+  "description": "芭蕉扇、翠绿旋风与赤色山谷",
+  "width": 981,
+  "height": 1602,
+  "aspectRatio": "109:178",
+  "recommendedViewportAspectRatio": "9:16",
+  "fitPolicy": "contain-with-blurred-edges",
+  "heroId": "iron-fan",
+  "artStyle": "hd-illustration",
+  "recommendedOverlayOpacity": 0.1,
+  "manifestUrl": "/api/backgrounds/iron-fan-portrait/1.0.0",
+  "image": {
+    "url": "/api/backgrounds/iron-fan-portrait/1.0.0/image.png",
+    "bytes": 2514699,
+    "sha256": "a548b525bb9e74960b52c81685d063dd6d00cfbc1f9ad3388c3c4b66906a6cb5",
+    "contentType": "image/png"
+  },
+  "thumbnail": {
+    "url": "/api/backgrounds/iron-fan-portrait/1.0.0/thumb.webp",
+    "bytes": 32532,
+    "sha256": "28f959c07180836ae4fdd2b7e49cb3f5c6c8e493fa381caa22b7e296e771e1e4",
+    "contentType": "image/webp"
+  },
+  "previewUrl": "/backgrounds",
+  "downloadUrl": "/api/backgrounds/iron-fan-portrait/1.0.0/image.png"
+}

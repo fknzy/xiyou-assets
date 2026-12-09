@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-shatterseal",
+  "name": "碎铠印",
+  "version": "1.0.0",
+  "type": "reinforcement",
+  "category": "攻击·真实破甲",
+  "description": "自动锁定4.5格内当前/最近敌人，使其护甲降低15%持续5秒；释放即12秒冷却，受技能冷却影响，无目标不进入冷却。同技能不同来源不叠加，与蚀甲刃合计最高削甲40%；可净化。",
+  "icon": {
+    "id": "augment-shatterseal-icon",
+    "file": "icon.png",
+    "url": "/api/reinforcements/augment-shatterseal/1.0.0/icons/icon.png",
+    "bytes": 17407,
+    "sha256": "4053d90e4f701c00cae9cbef689822680032f360be880e03e15697929aa7d83f",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "augment-shatterseal-impact",
+      "file": "augment-shatterseal-impact.png",
+      "url": "/api/reinforcements/augment-shatterseal/1.0.0/effects/augment-shatterseal-impact.png",
+      "bytes": 196319,
+      "sha256": "338a474548ae6739ce136521a2d6d1be9cb359ed1057cf8483a45ea7b17e059b",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 26.666666666666664,
+      "duration": 0.45,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-shatterseal-mark",
+      "file": "augment-shatterseal-mark.png",
+      "url": "/api/reinforcements/augment-shatterseal/1.0.0/effects/augment-shatterseal-mark.png",
+      "bytes": 284747,
+      "sha256": "85c5f07bf5578b0430eb3fb0a444bc5386462035589b85045454a8eb909e3815",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 20.0,
+      "duration": 0.8,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-shatterseal-expire",
+      "file": "augment-shatterseal-expire.png",
+      "url": "/api/reinforcements/augment-shatterseal/1.0.0/effects/augment-shatterseal-expire.png",
+      "bytes": 173184,
+      "sha256": "5b9c33008828ad61f69f6e0e1d6fe32efabae022de68ec402fd23f9d645d8a33",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 26.666666666666664,
+      "duration": 0.45,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-shatterseal-cast",
+      "file": "augment-shatterseal-cast.png",
+      "url": "/api/reinforcements/augment-shatterseal/1.0.0/effects/augment-shatterseal-cast.png",
+      "bytes": 197648,
+      "sha256": "5114abbf517326a71d76b562f10dcf02fcca5e2a8a084d332f993fa77d1ad17d",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 26.666666666666664,
+      "duration": 0.45,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-shatterseal-impact",
+      "file": "augment-shatterseal-impact.mp3",
+      "url": "/api/reinforcements/augment-shatterseal/1.0.0/sounds/augment-shatterseal-impact.mp3",
+      "bytes": 2565,
+      "sha256": "e5478de13a7a471359110acd269950b6d4df6895899649db76d7ec084b3a96e1",
+      "contentType": "audio/mpeg",
+      "event": "impact",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.34
+    },
+    {
+      "id": "augment-shatterseal-cast",
+      "file": "augment-shatterseal-cast.mp3",
+      "url": "/api/reinforcements/augment-shatterseal/1.0.0/sounds/augment-shatterseal-cast.mp3",
+      "bytes": 2949,
+      "sha256": "aee37a7bd3115270f9c77832b12ced29f00dd1a3c2879bd5be56689c0aa754f9",
+      "contentType": "audio/mpeg",
+      "event": "cast",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.48
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/reinforcements/augment-shatterseal/1.0.0/implementation",
+    "bytes": 3292,
+    "sha256": "35bfdd0146632ccb04fe45247c4bde811d5fa127ce24f5f142dc4fa75b93d1d8",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/reinforcements/augment-shatterseal/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-shatterseal/1.0.0/download",
+  "previewUrl": "/reinforcements/shatterseal",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "rules": {
+    "type": "singleTargetArmorShred",
+    "reduction": 0.15,
+    "duration": 5,
+    "range": 4.5,
+    "cooldown": 12,
+    "cooldownAffectedBySkillCooldown": true,
+    "sourcePolicy": "maxSameGroup",
+    "totalCap": 0.4,
+    "dispellable": true
+  },
+  "presentation": {
+    "impact": "augment-shatterseal-impact",
+    "mark": "augment-shatterseal-mark",
+    "expire": "augment-shatterseal-expire",
+    "cast": "augment-shatterseal-cast"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-spiritorb",
+  "name": "聚灵珠",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "技能·能量续航",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "attackFlat": 10
+  },
+  "description": "攻击力+10。佩戴者每次成功完成主动技能后返还该技能实际消耗能量的20%，不超过能量上限。取消、未完成、无能量消耗和被动技能不返还；同一施法ID仅结算一次，不递归触发。",
+  "skill": {
+    "id": "spiritorb-refund",
+    "name": "聚灵回响",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-spiritorb"
+    },
+    "rules": {
+      "refundRatio": 0.2,
+      "trigger": "activeSkillCompleted",
+      "refundFrom": "actualEnergySpent",
+      "requiresSuccessfulCompletion": true,
+      "ignoreCanceled": true,
+      "ignorePassive": true,
+      "respectEnergyCap": true,
+      "ignoreZeroCost": true,
+      "deduplicateBy": "castId",
+      "triggerRecursive": false,
+      "cooldown": 0
+    }
+  },
+  "icon": {
+    "id": "equipment-spiritorb-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-spiritorb/1.0.0/icons/icon.png",
+    "bytes": 42754,
+    "sha256": "1317219385944addf04f11010c0206ed6123671f7106ad0713279652872e9f0c",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-spiritorb-sigil",
+      "file": "equipment-spiritorb-sigil.png",
+      "url": "/api/equipment/equipment-spiritorb/1.0.0/effects/equipment-spiritorb-sigil.png",
+      "bytes": 1038131,
+      "sha256": "5437ef1b6574a1a83be4293e28235455359c704d552251fb9c0a6c8b33c3fbc8",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 30,
+      "duration": 0.8,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.2,
+        "height": 2.2
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-spiritorb-converge",
+      "file": "equipment-spiritorb-converge.png",
+      "url": "/api/equipment/equipment-spiritorb/1.0.0/effects/equipment-spiritorb-converge.png",
+      "bytes": 436136,
+      "sha256": "c0d32e5adec03c69e3f44f197d2ec4f0da887be13fef53192dd21e27127a09bd",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 5,
+      "frames": 25,
+      "fps": 30,
+      "duration": 0.8333333333333334,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.0,
+        "height": 2.0
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-spiritorb-orb",
+      "file": "equipment-spiritorb-orb.png",
+      "url": "/api/equipment/equipment-spiritorb/1.0.0/effects/equipment-spiritorb-orb.png",
+      "bytes": 236421,
+      "sha256": "7bce62c94353fd287de3e434aeb9a21b793cf2aa2cca11d0f610be48c1dff12d",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 5,
+      "frames": 25,
+      "fps": 30,
+      "duration": 0.8333333333333334,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.9,
+        "height": 0.9
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-spiritorb-spark",
+      "file": "equipment-spiritorb-spark.png",
+      "url": "/api/equipment/equipment-spiritorb/1.0.0/effects/equipment-spiritorb-spark.png",
+      "bytes": 310404,
+      "sha256": "e9ee2bb2c3c0a4a820a3833dd9f2d48487fdd65ed44977d4178ad641b531bc33",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 21,
+      "fps": 30,
+      "duration": 0.7,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.8,
+        "height": 1.8
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-spiritorb-ripple",
+      "file": "equipment-spiritorb-ripple.png",
+      "url": "/api/equipment/equipment-spiritorb/1.0.0/effects/equipment-spiritorb-ripple.png",
+      "bytes": 448674,
+      "sha256": "319fceba501618fe89ab97c4fd8e5d2d0fb067b13f41f7e4d0b8be8fc9c0c7ba",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.7,
+        "height": 2.7
+      },
+      "layer": "ground"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-spiritorb-gather",
+      "file": "equipment-spiritorb-gather.mp3",
+      "url": "/api/equipment/equipment-spiritorb/1.0.0/sounds/equipment-spiritorb-gather.mp3",
+      "bytes": 6525,
+      "sha256": "669ebf3e048e699b17a8eae701b119df76bacf9965772ba14c5c2f354686a03b",
+      "contentType": "audio/mpeg",
+      "event": "gather",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.48
+    },
+    {
+      "id": "equipment-spiritorb-refund",
+      "file": "equipment-spiritorb-refund.mp3",
+      "url": "/api/equipment/equipment-spiritorb/1.0.0/sounds/equipment-spiritorb-refund.mp3",
+      "bytes": 9549,
+      "sha256": "4ce963708cdc09eb825afdeb201fdcdade6b2d5ecee217d2adcd58e121fcde0a",
+      "contentType": "audio/mpeg",
+      "event": "refund",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.73
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-spiritorb/1.0.0/implementation",
+    "bytes": 2255,
+    "sha256": "ec2327266807345347536566cc0d85a199ded9c3b2f91b5ba7fe90356596bcab",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-spiritorb/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-spiritorb/1.0.0/download",
+  "previewUrl": "/equipment/spiritorb"
+}

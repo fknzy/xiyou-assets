@@ -1,0 +1,24 @@
+{
+  "heroId": "wukong",
+  "name": "孙悟空",
+  "version": "1.0.4",
+  "manifestUrl": "/api/content/heroes/wukong/1.0.4",
+  "definitionSha256": "ca6243d565b20026cb4fe68cf47017b8e848e32183d825c4d1877d8da32c225a",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "sweep",
+      "name": "横扫千军",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "momentum",
+      "name": "斗意",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

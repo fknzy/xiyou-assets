@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "moon-palace-portrait",
+  "name": "嫦娥月宫",
+  "category": "高清英雄立绘",
+  "orientation": "portrait",
+  "version": "1.0.0",
+  "status": "ready",
+  "description": "银月、桂花、玉兔、嫦娥，梦幻紫色月宫",
+  "width": 941,
+  "height": 1672,
+  "aspectRatio": "9:16",
+  "heroId": "change",
+  "artStyle": "hd-illustration",
+  "recommendedOverlayOpacity": 0.1,
+  "manifestUrl": "/api/backgrounds/moon-palace-portrait/1.0.0",
+  "image": {
+    "url": "/api/backgrounds/moon-palace-portrait/1.0.0/image.png",
+    "bytes": 2084624,
+    "sha256": "435560394b8f58287403eeb61916c4dbe5bbdec732bf34c6c12dc8c03749b940",
+    "contentType": "image/png"
+  },
+  "thumbnail": {
+    "url": "/api/backgrounds/moon-palace-portrait/1.0.0/thumb.webp",
+    "bytes": 21982,
+    "sha256": "31f02a3c0f5074ad54d80f9c68793081fef8d92ea577607e561a8e6033b08b97",
+    "contentType": "image/webp"
+  },
+  "previewUrl": "/backgrounds",
+  "downloadUrl": "/api/backgrounds/moon-palace-portrait/1.0.0/image.png"
+}

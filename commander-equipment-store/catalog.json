@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "1.0.0",
+  "equipment": [
+    {
+      "id": "commander-dinghai",
+      "name": "定海棍",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "全图战术",
+      "status": "ready",
+      "stats": {
+        "commanderMoveSpeedBonus": 0.1
+      },
+      "description": "主帅移速+10%。每20秒自动蓄势，0.45秒后将敌方全图战斗单位向其棋盘方向推移2格，击退0.45秒，不造成伤害，不改变棋子进度。免位移、主帅、棋子、建筑排除。",
+      "icon": {
+        "id": "dinghai-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-dinghai/1.0.0/icons/icon.png",
+        "bytes": 24423,
+        "sha256": "7174e1800e1987f54eeb9eb5733cbee580cf2f8bed4da8c3a9eeada3eae4e7c9",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-dinghai/1.0.0",
+      "previewUrl": "/commander-equipment/dinghai",
+      "downloadUrl": "/api/commander-equipment/commander-dinghai/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-dinghai/1.0.0/download",
+        "bytes": 532904,
+        "sha256": "140b7161ec46a7072df774b61c8a6c8948ea1962e1b73ddaa56e818d516b7da1",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-soulflag",
+      "name": "招魂幡",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "召唤强化",
+      "status": "ready",
+      "stats": {
+        "summonMaxHpBonus": 0.1
+      },
+      "description": "召唤单位生命值+10%。累计8个正常棋盘召唤后，第9次额外生成同一单位，复制体拥有原单位70%最大生命与攻击，复制体不计算进度；若复制落位失败保留充能。",
+      "icon": {
+        "id": "soulflag-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-soulflag/1.0.0/icons/icon.png",
+        "bytes": 10226,
+        "sha256": "5de684c0650f4b8f09256f91736941d9c0b7a8fb75a99ecd4742509f36fc7e25",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-soulflag/1.0.0",
+      "previewUrl": "/commander-equipment/soulflag",
+      "downloadUrl": "/api/commander-equipment/commander-soulflag/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-soulflag/1.0.0/download",
+        "bytes": 1280045,
+        "sha256": "858a2d7ef07b28b30ad613f22b7bb0dc459b13e2c9309d26356cf65f4ae8b3b2",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-xuntian",
+      "name": "巡天靴",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "巡阵强化",
+      "status": "ready",
+      "stats": {
+        "commanderMoveSpeedBonus": 0.08
+      },
+      "description": "主帅移速+8%。每完成一轮正常巡阵，获得3秒额外+25%移速（与基础相乘，合计135%）。刷新不叠层，重复循环事件不触发。",
+      "icon": {
+        "id": "xuntian-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-xuntian/1.0.0/icons/icon.png",
+        "bytes": 23502,
+        "sha256": "13306be3176385583f18496908d3912cfb6aa0839aa45ae26d8cf0d62ce5e3d8",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-xuntian/1.0.0",
+      "previewUrl": "/commander-equipment/xuntian",
+      "downloadUrl": "/api/commander-equipment/commander-xuntian/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-xuntian/1.0.0/download",
+        "bytes": 597681,
+        "sha256": "6cf2e91fb290b1adbfca74ce84391b17fba4bde1212bda203cd7242a00f1a5b2",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-juxing",
+      "name": "聚星盘",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "召唤强化",
+      "status": "ready",
+      "stats": {
+        "summonAttackBonus": 0.08
+      },
+      "description": "召唤攻击+8%。每第6次合法棋盘踩格，为该格按正常激活流程增加额外1点进度；不递归。",
+      "icon": {
+        "id": "juxing-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-juxing/1.0.0/icons/icon.png",
+        "bytes": 31772,
+        "sha256": "dc80fa8c39fc5ab1a57406ab9d6513c0547af1e8bff25059d77ca77a1d136f3f",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-juxing/1.0.0",
+      "previewUrl": "/commander-equipment/juxing",
+      "downloadUrl": "/api/commander-equipment/commander-juxing/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-juxing/1.0.0/download",
+        "bytes": 511539,
+        "sha256": "028c34056a1249c2d75bdc8596f5a4e1331f32ab4fbf7477b1c42f52be085b96",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-springorder",
+      "name": "春风令",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "召唤强化",
+      "status": "ready",
+      "stats": {
+        "summonMaxHpBonus": 0.08
+      },
+      "description": "召唤生命+8%。每18秒治疗全场己方在场受伤战斗单位8%其最大HP，不复活，满血跳过。",
+      "icon": {
+        "id": "springorder-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-springorder/1.0.0/icons/icon.png",
+        "bytes": 4187,
+        "sha256": "50ac73930249446b9df5853cd1fd4398408ecc203e2bf21c128d3b800a1644eb",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-springorder/1.0.0",
+      "previewUrl": "/commander-equipment/springorder",
+      "downloadUrl": "/api/commander-equipment/commander-springorder/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-springorder/1.0.0/download",
+        "bytes": 968221,
+        "sha256": "4fd9774c08749d0ea1e73e4965d889d5cb883bfbf1ab5b168015f48f0fbfec66",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-guardseal",
+      "name": "护军印",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "召唤强化",
+      "status": "ready",
+      "stats": {
+        "summonArmorFlat": 8
+      },
+      "description": "召唤护甲+8。正常棋盘召唤成功赋予12%最大HP护盾，持续4秒。复制体不计。",
+      "icon": {
+        "id": "guardseal-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-guardseal/1.0.0/icons/icon.png",
+        "bytes": 4115,
+        "sha256": "fbc20539cd27194231c08f7a39aeea8ded694c8b21d420a8239b8287414ff24e",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-guardseal/1.0.0",
+      "previewUrl": "/commander-equipment/guardseal",
+      "downloadUrl": "/api/commander-equipment/commander-guardseal/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-guardseal/1.0.0/download",
+        "bytes": 306719,
+        "sha256": "a2f2f2e12c6362acfb51ca5e9c756b021bca157823cd22a23c4d56760ad6bf05",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-thunderorder",
+      "name": "惊雷令",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "全图战术",
+      "status": "ready",
+      "stats": {
+        "summonAttackBonus": 0.08
+      },
+      "description": "召唤攻击+8%。每22秒为己方当时所有在场战斗单位提供30%攻速，持续4秒；后入场不补。",
+      "icon": {
+        "id": "thunderorder-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-thunderorder/1.0.0/icons/icon.png",
+        "bytes": 18182,
+        "sha256": "f3d74a07508b2acb7dbea997c5cd69edfcfcf24febf526567a3b248bbd30da50",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-thunderorder/1.0.0",
+      "previewUrl": "/commander-equipment/thunderorder",
+      "downloadUrl": "/api/commander-equipment/commander-thunderorder/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-thunderorder/1.0.0/download",
+        "bytes": 931314,
+        "sha256": "d7dfbf862787a1e2b3ce0c58591d53d70b8aabc1aaa7c2e239197221d0f69c4a",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-frostbell",
+      "name": "寒霜铃",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "全图战术",
+      "status": "ready",
+      "stats": {
+        "commanderMoveSpeedBonus": 0.05
+      },
+      "description": "主帅移速+5%。每24秒全图敌方当前在场战斗单位移速降低35%，持续3秒，可净化、无伤害、不影响主帅。",
+      "icon": {
+        "id": "frostbell-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-frostbell/1.0.0/icons/icon.png",
+        "bytes": 19571,
+        "sha256": "398639179b86de89e8f741dbe969b9bc891d898f6a3dc9204c18e95c68c38e23",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-frostbell/1.0.0",
+      "previewUrl": "/commander-equipment/frostbell",
+      "downloadUrl": "/api/commander-equipment/commander-frostbell/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-frostbell/1.0.0/download",
+        "bytes": 956883,
+        "sha256": "25c8e89afd7d0d01405be85dc7024a0c4880f26d7f83b2c855bf44216d358a10",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-skyscreen",
+      "name": "天幕伞",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "全图防护",
+      "status": "ready",
+      "stats": {
+        "summonMaxHpBonus": 0.06
+      },
+      "description": "召唤生命+6%。每25秒为己方在场战斗单位施加最大生命10%护盾，持续4秒；后入场不补，同源护盾替换不叠加。",
+      "icon": {
+        "id": "skyscreen-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-skyscreen/1.0.0/icons/icon.png",
+        "bytes": 25905,
+        "sha256": "32798041127e062a5a88aee150bf8d1f59a38c5766675f6c284ece197093a99c",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-skyscreen/1.0.0",
+      "previewUrl": "/commander-equipment/skyscreen",
+      "downloadUrl": "/api/commander-equipment/commander-skyscreen/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-skyscreen/1.0.0/download",
+        "bytes": 1073588,
+        "sha256": "362c7b19f7a992c2fc471e7f6ebecbdd702d9d806fac4bd2ef387d274480f84d",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-lightwheel",
+      "name": "流光轮",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "路线加速",
+      "status": "ready",
+      "stats": {
+        "commanderMoveSpeedBonus": 0.06
+      },
+      "description": "主帅移速+6%。每15秒自动获得额外40个百分点移速，持续2.5秒；逐格移动，不跳过格子，不额外激活。",
+      "icon": {
+        "id": "lightwheel-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-lightwheel/1.0.0/icons/icon.png",
+        "bytes": 27084,
+        "sha256": "4193488d4c5278d630a9c3cb4c9555b0faf00703cf1f0461d265c52af7545353",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-lightwheel/1.0.0",
+      "previewUrl": "/commander-equipment/lightwheel",
+      "downloadUrl": "/api/commander-equipment/commander-lightwheel/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-lightwheel/1.0.0/download",
+        "bytes": 1234267,
+        "sha256": "7a5f3b5d1d39c4bb9700ce0b9ee3e69785b3131dc6751fc879acbce65412ff20",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-breakwardrum",
+      "name": "破阵鼓",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "全图战术",
+      "status": "ready",
+      "stats": {
+        "summonAttackBonus": 0.06
+      },
+      "description": "召唤攻击+6%。每26秒，己方全图在场战斗单位获得15%移速与20%伤害减免，持续3秒，无附加伤害。",
+      "icon": {
+        "id": "breakwardrum-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/icons/icon.png",
+        "bytes": 26114,
+        "sha256": "362fc8f45acbff979aba390adb6018bb3464ca4f38cda6fef236554b58df9f86",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-breakwardrum/1.0.0",
+      "previewUrl": "/commander-equipment/breakwardrum",
+      "downloadUrl": "/api/commander-equipment/commander-breakwardrum/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-breakwardrum/1.0.0/download",
+        "bytes": 1304048,
+        "sha256": "f02034ab945d2bc0ff314afd0842eda8027d03c52143b01ec9ac241e75841e18",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "id": "commander-yuanlamp",
+      "name": "聚元灯",
+      "version": "1.0.0",
+      "type": "commander-equipment",
+      "category": "召唤强化",
+      "status": "ready",
+      "stats": {
+        "summonAttackBonus": 0.06
+      },
+      "description": "召唤攻击+6%。每第5次正常棋盘召唤，为该新单位额外增加20初始能量，受能量上限约束；无能量单位跳过并保留充能，复制体不计。",
+      "icon": {
+        "id": "yuanlamp-icon",
+        "file": "icon.png",
+        "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/icons/icon.png",
+        "bytes": 24622,
+        "sha256": "b25af498c396818ec96a52e6018a38f582e98eb8f6b58a5c6cb4b6ab4c8df1bd",
+        "contentType": "image/png",
+        "width": 256,
+        "height": 256
+      },
+      "manifestUrl": "/api/commander-equipment/commander-yuanlamp/1.0.0",
+      "previewUrl": "/commander-equipment/yuanlamp",
+      "downloadUrl": "/api/commander-equipment/commander-yuanlamp/1.0.0/download",
+      "package": {
+        "file": "equipment.zip",
+        "url": "/api/commander-equipment/commander-yuanlamp/1.0.0/download",
+        "bytes": 720862,
+        "sha256": "5dad461131adf25bd21ce82c26a6d47a8357b7f38b6127127261b93376bf0c01",
+        "contentType": "application/zip"
+      }
+    }
+  ]
+}

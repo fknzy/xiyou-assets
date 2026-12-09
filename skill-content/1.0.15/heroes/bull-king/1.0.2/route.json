@@ -1,0 +1,24 @@
+{
+  "heroId": "bull-king",
+  "name": "牛魔王",
+  "version": "1.0.2",
+  "manifestUrl": "/api/content/heroes/bull-king/1.0.2",
+  "definitionSha256": "e9d8a2e02928060e52d61c3cc950f8bc69138b580fa0c28b87b7180a7a8223f6",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "summonBull",
+      "name": "铁牛护阵",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "stomp",
+      "name": "踏阵",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

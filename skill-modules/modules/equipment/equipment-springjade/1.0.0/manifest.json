@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-springjade",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-springjade/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "bf58694c517c602f044e9ffc3fc5cb14b9e2dda2fc1785802dd5a92fca3bc6b7",
+      "bytes": 3340
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "2b19332fff24b2ecba4f6786bdf08be51b4cd5dce8d5a37163ef12978004165c",
+      "bytes": 1773
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "165eac7d6e153c350974594b1bb77a8704e6de94d5fc438440c7d39376adbb41",
+      "bytes": 232
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-springjade/1.0.0/download",
+    "sha256": "ff627a6b2912e172104ea5641394918c761bac71ee7bb768006ffb803d3b1775",
+    "bytes": 3040,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-springjade/1.0.0/manifest"
+}

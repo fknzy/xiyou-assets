@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "id": "red-boy",
+  "name": "红孩儿",
+  "version": "1.0.2",
+  "status": "prototype",
+  "modelId": "red-boy",
+  "modelVersion": "1.0.0",
+  "role": "法师",
+  "materials": [
+    "红",
+    "孩",
+    "儿"
+  ],
+  "summonThreshold": 4,
+  "stats": {
+    "hp": 680,
+    "armor": 8,
+    "attack": 52,
+    "interval": 1.2,
+    "range": 2.8,
+    "speed": 1.35,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "projectile": {
+        "effect": "fire-bolt",
+        "speed": 8,
+        "visualOnly": true,
+        "attach": "target"
+      }
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "blast",
+      "name": "三昧真火",
+      "type": "active",
+      "description": "目标位于射程内时，对主目标周围2格内所有敌人造成160%攻击伤害。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "currentEnemyArea",
+        "range": "stats.range",
+        "radius": 2,
+        "sort": [
+          "distanceToPrimaryAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 1.6
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "projectile": {
+          "effect": "fire-bolt",
+          "speed": 8,
+          "visualOnly": true,
+          "attach": "target"
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "samadhi-cast",
+            "attach": "caster"
+          },
+          {
+            "event": "onVisualImpact",
+            "effect": "samadhi-blast",
+            "attach": "primary"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-blast-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-blast-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "splash",
+      "name": "火星",
+      "type": "passive",
+      "description": "每3次普攻，对主目标周围1.5格内所有敌人造成60%攻击伤害，主目标仍存活时可包含主目标。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 3
+      },
+      "selector": {
+        "type": "areaAroundPrimary",
+        "radius": 1.5,
+        "sort": [
+          "distanceToPrimaryAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 0.6
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "onVisualImpact",
+            "effect": "ember-splash",
+            "attach": "primary"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-splash-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "fire-bolt",
+      "file": "fire-bolt.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.8,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.75,
+        "height": 0.36
+      },
+      "sha256": "f453189388741c0b8482e415f1621921af5e02c63047cd5104f3a1a8529057cc"
+    },
+    {
+      "id": "samadhi-cast",
+      "file": "samadhi-cast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.73
+      },
+      "worldSize": {
+        "width": 1.4,
+        "height": 1.4
+      },
+      "sha256": "1a3373f21fbab46968151631d56d05d4e8d6ff4789aa7b099ec73f675f9e77b1"
+    },
+    {
+      "id": "samadhi-blast",
+      "file": "samadhi-blast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.5,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 4,
+        "height": 4
+      },
+      "sha256": "06c9439916609cc5d959f31b3896f25c5847f955898430703c51d8ef305225fa"
+    },
+    {
+      "id": "ember-splash",
+      "file": "ember-splash.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3,
+        "height": 3
+      },
+      "sha256": "0e31ff2493efc3e900deb10ec908399c3aaa05338d47506b649a03bce0dec916"
+    }
+  ],
+  "preview": {
+    "engine": "samadhi_area_v1",
+    "gameplayNote": "伤害按原核心即时结算；飞行火弹是独立表现，目标位置与爆发位置由运行时控制，普通火星与大招爆发分开。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "red-boy",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/red-boy/1.0.0",
+    "downloadUrl": "/api/audio/heroes/red-boy/1.0.0/download",
+    "sha256": "532f9d5664b1d930ab10fc93d3a874de66cca418f4a402873eed11245a64095a"
+  }
+}

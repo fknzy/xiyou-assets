@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-cloudboots",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-cloudboots/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "fb0ba3c7b7fece91672ef8239758a2737149faa92d6e6d3f15a52198ff4304f7",
+      "bytes": 6076
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "ac7b496ef7f1f2af12d6be47b7943c40f05406f77f583705241ec29dd6f27695",
+      "bytes": 3601
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "eb54f46b09a96a5989b6a8c8a7e865c8c433c0afb657b374d43761dcc0bee59f",
+      "bytes": 232
+    }
+  ]
+}

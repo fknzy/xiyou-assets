@@ -1,0 +1,24 @@
+{
+  "heroId": "houyi",
+  "name": "后羿",
+  "version": "1.0.2",
+  "manifestUrl": "/api/content/heroes/houyi/1.0.2",
+  "definitionSha256": "03f00bcfcc73096145e5eb873538e9c1f7dc9976334c7bc463834d8db1bd1fb8",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "sunshot",
+      "name": "射日",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "piercingArrow",
+      "name": "逐日",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

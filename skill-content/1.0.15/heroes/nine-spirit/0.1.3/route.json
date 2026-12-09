@@ -1,0 +1,51 @@
+{
+  "heroId": "nine-spirit",
+  "name": "九灵元圣",
+  "version": "0.1.3",
+  "manifestUrl": "/api/content/heroes/nine-spirit/0.1.3",
+  "definitionSha256": "833eae663ea039c1372f9774bb80c887f0197d64b75e02b3e8749d3ea1dfe542",
+  "mode": "script",
+  "skills": [
+    {
+      "id": "nine_guard",
+      "name": "九灵护阵",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-nine-spirit",
+        "entrypoint": "nine_guard",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-nine-spirit/0.1.3/manifest",
+        "moduleVersion": "0.1.3",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-nine-spirit/0.1.3/download",
+          "sha256": "6cce993a43abed346d40b3236a6fc709422173653e07895d4471e68bfcd75667",
+          "bytes": 7091,
+          "contentType": "application/zip"
+        }
+      }
+    },
+    {
+      "id": "spirit_cycle",
+      "name": "灵息轮转",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-nine-spirit",
+        "entrypoint": "spirit_cycle",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-nine-spirit/0.1.3/manifest",
+        "moduleVersion": "0.1.3",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-nine-spirit/0.1.3/download",
+          "sha256": "6cce993a43abed346d40b3236a6fc709422173653e07895d4471e68bfcd75667",
+          "bytes": 7091,
+          "contentType": "application/zip"
+        }
+      }
+    }
+  ],
+  "hostRequirements": [
+    {
+      "code": "material-namespace-conflict",
+      "glyph": "灵",
+      "description": "原配置配方九灵元圣的「灵」与原游戏基础棋子同名。保留原配方，须宿主按独立材料ID与显示字解耦，避免改变英雄名称或配方。"
+    }
+  ]
+}

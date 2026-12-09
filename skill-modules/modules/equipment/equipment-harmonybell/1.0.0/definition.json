@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-harmonybell",
+  "name": "同心铃",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "辅助·持续治疗",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "maxHpFlat": 150,
+    "attackSpeedBonus": 0.1
+  },
+  "description": "生命+150、攻速+10%。每累计4次成功普攻，为自身及2格内生命比例最低的受伤友方英雄各恢复50%攻击力的生命值，不重复治疗自己。没有有效友方时仅治疗自身。",
+  "skill": {
+    "id": "harmonybell-heal",
+    "name": "同心和鸣",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-harmonybell"
+    },
+    "rules": {
+      "hitCount": 4,
+      "healMultiplier": 0.5,
+      "radius": 2,
+      "requiresSuccessfulBasic": true,
+      "resetOnTargetChange": false,
+      "deduplicateAttackId": true,
+      "targetType": "injuredAllyHero",
+      "targetMetric": "lowestHpRatio",
+      "deterministicTieBreak": "id",
+      "excludeSelfFromAlly": true,
+      "includeSelf": true,
+      "triggerBasicAttack": false,
+      "cooldown": 0,
+      "energyCost": 0
+    }
+  },
+  "icon": {
+    "id": "equipment-harmonybell-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-harmonybell/1.0.0/icons/icon.png",
+    "bytes": 21459,
+    "sha256": "91351224c37d932fe6caebdfa68a95edbf05e159d265418dcd0ccabe9039a69e",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-harmonybell-charge",
+      "file": "equipment-harmonybell-charge.png",
+      "url": "/api/equipment/equipment-harmonybell/1.0.0/effects/equipment-harmonybell-charge.png",
+      "bytes": 173641,
+      "sha256": "8c2c97867c391b4b9cd3add095e23a8cd92c55e6d7721ffbf4fc7886896e9304",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-harmonybell-chime",
+      "file": "equipment-harmonybell-chime.png",
+      "url": "/api/equipment/equipment-harmonybell/1.0.0/effects/equipment-harmonybell-chime.png",
+      "bytes": 173170,
+      "sha256": "fec60665104583260ddb5ef5f9315189f7f21d15e1cc15c366fa09d7603de55a",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.9,
+        "height": 0.9
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-harmonybell-pulse",
+      "file": "equipment-harmonybell-pulse.png",
+      "url": "/api/equipment/equipment-harmonybell/1.0.0/effects/equipment-harmonybell-pulse.png",
+      "bytes": 883062,
+      "sha256": "f6ddac97cef3b7b251df1695ff436d195085e57990096cda4d6ce9f2c98442de",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 30,
+      "duration": 0.8,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 4.0,
+        "height": 4.0
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-harmonybell-tether",
+      "file": "equipment-harmonybell-tether.png",
+      "url": "/api/equipment/equipment-harmonybell/1.0.0/effects/equipment-harmonybell-tether.png",
+      "bytes": 287701,
+      "sha256": "09c0ddff920122807653c2baf924c5cd375fab97273bb7495cf18decd5397b8b",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2,
+        "height": 0.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-harmonybell-heal",
+      "file": "equipment-harmonybell-heal.png",
+      "url": "/api/equipment/equipment-harmonybell/1.0.0/effects/equipment-harmonybell-heal.png",
+      "bytes": 388653,
+      "sha256": "3685657193aa2a76d28d39976431e380eeaba5ca6a43d73d5530520af7868737",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 20,
+      "fps": 30,
+      "duration": 0.6666666666666666,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.4,
+        "height": 1.4
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-harmonybell-charge",
+      "file": "equipment-harmonybell-charge.mp3",
+      "url": "/api/equipment/equipment-harmonybell/1.0.0/sounds/equipment-harmonybell-charge.mp3",
+      "bytes": 3501,
+      "sha256": "c1405f2c7ba4367a2ead56e8450fd78dd2e68693faead7996a238ed042d1b7d3",
+      "contentType": "audio/mpeg",
+      "event": "charge",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.24
+    },
+    {
+      "id": "equipment-harmonybell-ring",
+      "file": "equipment-harmonybell-ring.mp3",
+      "url": "/api/equipment/equipment-harmonybell/1.0.0/sounds/equipment-harmonybell-ring.mp3",
+      "bytes": 10413,
+      "sha256": "cf1fa7bb8c664f2e61b35bda21bfd3b7135dac18e78173e115470b3c2424a82b",
+      "contentType": "audio/mpeg",
+      "event": "ring",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.8
+    },
+    {
+      "id": "equipment-harmonybell-heal",
+      "file": "equipment-harmonybell-heal.mp3",
+      "url": "/api/equipment/equipment-harmonybell/1.0.0/sounds/equipment-harmonybell-heal.mp3",
+      "bytes": 5661,
+      "sha256": "ec2e5124985e269790dc8ecc304fcf352c092a7066795e82965a87303efab2cc",
+      "contentType": "audio/mpeg",
+      "event": "heal",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.42
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-harmonybell/1.0.0/implementation",
+    "bytes": 3101,
+    "sha256": "8be235fc5417a352efee4f060d79751627f9dd8dc82e45cbe491d92a5cdceda8",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-harmonybell/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-harmonybell/1.0.0/download",
+  "previewUrl": "/equipment/harmonybell"
+}

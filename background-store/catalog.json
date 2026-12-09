@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "defaultOrientation": "portrait",
+  "backgrounds": [
+    {
+      "id": "sky-water-stairs-portrait",
+      "name": "垂天水阶",
+      "category": "高清场景",
+      "collection": "scenes",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 941,
+      "height": 1672,
+      "heroId": null,
+      "manifestUrl": "/api/backgrounds/sky-water-stairs-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/sky-water-stairs-portrait/1.0.0/thumb.webp",
+        "bytes": 30316,
+        "sha256": "58e0f7e55988675a27a3555a7f0b014b0b412ba9ff271490461e85fb82ac2688",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/sky-water-stairs-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    },
+    {
+      "id": "beast-lantern-cavern-portrait",
+      "name": "兽灯古窟",
+      "category": "高清场景",
+      "collection": "scenes",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 941,
+      "height": 1672,
+      "heroId": null,
+      "manifestUrl": "/api/backgrounds/beast-lantern-cavern-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/beast-lantern-cavern-portrait/1.0.0/thumb.webp",
+        "bytes": 25310,
+        "sha256": "0b7874583668d8d06103ade050d1831f198ddd65d8c16fdf2cd17bfc97804832",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/beast-lantern-cavern-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    },
+    {
+      "id": "mist-temple-portrait",
+      "name": "云雾古寺",
+      "category": "奇幻场景",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 941,
+      "height": 1672,
+      "heroId": null,
+      "manifestUrl": "/api/backgrounds/mist-temple-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/mist-temple-portrait/1.0.0/thumb.webp",
+        "bytes": 26088,
+        "sha256": "74dab8ab8b70c41e5a99a04708a85ef4887e4939f0f85e01e05e0a02dbd1f39c",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/mist-temple-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    },
+    {
+      "id": "wukong-cloud-palace-portrait",
+      "name": "齐天云宫",
+      "category": "高清英雄立绘",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 941,
+      "height": 1672,
+      "heroId": "wukong",
+      "manifestUrl": "/api/backgrounds/wukong-cloud-palace-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/wukong-cloud-palace-portrait/1.0.0/thumb.webp",
+        "bytes": 23654,
+        "sha256": "7f257de7e3735896be78f36d8cdcaeff7d811ee68680da470eededf4287d6623",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/wukong-cloud-palace-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    },
+    {
+      "id": "moon-palace-portrait",
+      "name": "嫦娥月宫",
+      "category": "高清英雄立绘",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 941,
+      "height": 1672,
+      "heroId": "change",
+      "manifestUrl": "/api/backgrounds/moon-palace-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/moon-palace-portrait/1.0.0/thumb.webp",
+        "bytes": 21982,
+        "sha256": "31f02a3c0f5074ad54d80f9c68793081fef8d92ea577607e561a8e6033b08b97",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/moon-palace-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    },
+    {
+      "id": "flaming-mountain-portrait",
+      "name": "火焰山",
+      "category": "奇幻场景",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 941,
+      "height": 1672,
+      "heroId": null,
+      "manifestUrl": "/api/backgrounds/flaming-mountain-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/flaming-mountain-portrait/1.0.0/thumb.webp",
+        "bytes": 19580,
+        "sha256": "bb5ab22143a8cff840565dc70ab5f9b590577ff44798bf3c4b380b6c195ab209",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/flaming-mountain-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    },
+    {
+      "id": "east-sea-palace-portrait",
+      "name": "东海龙宫",
+      "category": "奇幻场景",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 941,
+      "height": 1672,
+      "heroId": null,
+      "manifestUrl": "/api/backgrounds/east-sea-palace-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/east-sea-palace-portrait/1.0.0/thumb.webp",
+        "bytes": 35302,
+        "sha256": "94d8bee68b868374d206fe7b3f850aaaf98519fd82fd5040578b87be16d564ff",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/east-sea-palace-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    },
+    {
+      "id": "nezha-lotus-flame-portrait",
+      "name": "哪吒莲火",
+      "category": "高清英雄立绘",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 941,
+      "height": 1672,
+      "heroId": "nezha",
+      "manifestUrl": "/api/backgrounds/nezha-lotus-flame-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/nezha-lotus-flame-portrait/1.0.0/thumb.webp",
+        "bytes": 26620,
+        "sha256": "8b8e79b873d2b316a3148eea75f24843d01a784cfa05363dd258df0b98add349",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/nezha-lotus-flame-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    },
+    {
+      "id": "iron-fan-portrait",
+      "name": "铁扇公主·风火芭蕉",
+      "category": "高清女性英雄立绘",
+      "collection": "female-heroes",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 981,
+      "height": 1602,
+      "heroId": "iron-fan",
+      "manifestUrl": "/api/backgrounds/iron-fan-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/iron-fan-portrait/1.0.0/thumb.webp",
+        "bytes": 32532,
+        "sha256": "28f959c07180836ae4fdd2b7e49cb3f5c6c8e493fa381caa22b7e296e771e1e4",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/iron-fan-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    },
+    {
+      "id": "guanyin-portrait",
+      "name": "观世音·莲台净海",
+      "category": "高清女性英雄立绘",
+      "collection": "female-heroes",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 981,
+      "height": 1602,
+      "heroId": "guanyin",
+      "manifestUrl": "/api/backgrounds/guanyin-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/guanyin-portrait/1.0.0/thumb.webp",
+        "bytes": 23228,
+        "sha256": "c701ab7aa882423bcdc7c85671458b21b28d75ad286d2adce12c826e9501fbc8",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/guanyin-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    },
+    {
+      "id": "white-bone-portrait",
+      "name": "白骨精·幽骨花庭",
+      "category": "高清女性英雄立绘",
+      "collection": "female-heroes",
+      "orientation": "portrait",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 941,
+      "height": 1672,
+      "heroId": "white-bone",
+      "manifestUrl": "/api/backgrounds/white-bone-portrait/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/white-bone-portrait/1.0.0/thumb.webp",
+        "bytes": 29148,
+        "sha256": "cfc6607f70457451ba7a0d83db808c575afeb8b824da4d272c64d6dc4f2228c4",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/white-bone-portrait/1.0.0/image.png",
+      "previewUrl": "/backgrounds"
+    }
+  ],
+  "landscapeBackgrounds": [
+    {
+      "id": "mist-temple",
+      "name": "云雾古寺",
+      "category": "奇幻场景",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 1672,
+      "height": 941,
+      "heroId": null,
+      "manifestUrl": "/api/backgrounds/mist-temple/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/mist-temple/1.0.0/thumb.webp",
+        "bytes": 14612,
+        "sha256": "a2badd94158b843e7eaf579a559527a61e31ed2acc03869bdeaac6d1ea2c467c",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/mist-temple/1.0.0/image.png",
+      "previewUrl": "/backgrounds",
+      "orientation": "landscape"
+    },
+    {
+      "id": "wukong-cloud-palace",
+      "name": "齐天云宫",
+      "category": "高清英雄立绘",
+      "version": "1.0.0",
+      "status": "ready",
+      "width": 1672,
+      "height": 941,
+      "heroId": "wukong",
+      "manifestUrl": "/api/backgrounds/wukong-cloud-palace/1.0.0",
+      "thumbnail": {
+        "url": "/api/backgrounds/wukong-cloud-palace/1.0.0/thumb.webp",
+        "bytes": 36544,
+        "sha256": "4676efc98898f48b9241e1f6e248f7c97ffeab02029574cbb1502e01548a043a",
+        "contentType": "image/webp"
+      },
+      "downloadUrl": "/api/backgrounds/wukong-cloud-palace/1.0.0/image.png",
+      "previewUrl": "/backgrounds",
+      "orientation": "landscape"
+    }
+  ]
+}

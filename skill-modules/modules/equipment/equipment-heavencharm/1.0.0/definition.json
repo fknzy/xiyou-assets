@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-heavencharm",
+  "name": "天机符",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "技能·暴击联动",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "attackFlat": 10
+  },
+  "description": "攻击力+10。每完成一次主动技能（可零能耗）获得一层天机，下一次成功命中的普攻必定暴击，效果不可累积；未命中或取消不消耗。",
+  "skill": {
+    "id": "heavencharm-critical",
+    "name": "天机命星",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-heavencharm"
+    },
+    "rules": {
+      "trigger": "activeSkillCompleted",
+      "chargeMax": 1,
+      "allowZeroEnergy": true,
+      "deduplicateCastId": true,
+      "guaranteeCritical": true,
+      "requiresSuccessfulBasic": true,
+      "reserveAttackIdBeforeRoll": true,
+      "releaseOnMissOrCancel": true,
+      "clearOnDeath": true,
+      "noExtraDamagePacket": true
+    }
+  },
+  "icon": {
+    "id": "equipment-heavencharm-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-heavencharm/1.0.0/icons/icon.png",
+    "bytes": 20629,
+    "sha256": "596f97347bae0a602443d6b069ab54b5a8f8f259948dc1c97743ae73ff5a30c4",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-heavencharm-seal",
+      "file": "equipment-heavencharm-seal.png",
+      "url": "/api/equipment/equipment-heavencharm/1.0.0/effects/equipment-heavencharm-seal.png",
+      "bytes": 676806,
+      "sha256": "e9a36ad6a44b21b65fe1209884d10153e9a1b2afa6e5ab7e2025b04d7c36522c",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 21,
+      "fps": 30,
+      "duration": 0.7,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.4,
+        "height": 2.4
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-heavencharm-rise",
+      "file": "equipment-heavencharm-rise.png",
+      "url": "/api/equipment/equipment-heavencharm/1.0.0/effects/equipment-heavencharm-rise.png",
+      "bytes": 402287,
+      "sha256": "36d1dc8a2fc7dd02c2c752ab33be2d2c75ca4b92be5baf9f0ad63d223a0f428b",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 20,
+      "fps": 30,
+      "duration": 0.6666666666666666,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.8,
+        "height": 1.8
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-heavencharm-halo",
+      "file": "equipment-heavencharm-halo.png",
+      "url": "/api/equipment/equipment-heavencharm/1.0.0/effects/equipment-heavencharm-halo.png",
+      "bytes": 432416,
+      "sha256": "ac1d0f5a2a1ce94a8564b22dd0cb4990eeeef4fa1a6756f70624b78b5f557771",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.35,
+        "height": 1.35
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-heavencharm-burst",
+      "file": "equipment-heavencharm-burst.png",
+      "url": "/api/equipment/equipment-heavencharm/1.0.0/effects/equipment-heavencharm-burst.png",
+      "bytes": 304382,
+      "sha256": "c80e75d77186fd81c79f827932504da572be0870fa725f241ecd14a8362b8b0d",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-heavencharm-impact",
+      "file": "equipment-heavencharm-impact.png",
+      "url": "/api/equipment/equipment-heavencharm/1.0.0/effects/equipment-heavencharm-impact.png",
+      "bytes": 346166,
+      "sha256": "97c217cb8d9ec2eba28e80e04c856727424ac967d0a401420c38dd7650477269",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.45,
+        "height": 1.45
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-heavencharm-charge",
+      "file": "equipment-heavencharm-charge.mp3",
+      "url": "/api/equipment/equipment-heavencharm/1.0.0/sounds/equipment-heavencharm-charge.mp3",
+      "bytes": 8253,
+      "sha256": "f205af557b4ab26711e35ed4cbed12ca69709db86a4becf96dfcf22988e3f70d",
+      "contentType": "audio/mpeg",
+      "event": "charge",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.62
+    },
+    {
+      "id": "equipment-heavencharm-critical",
+      "file": "equipment-heavencharm-critical.mp3",
+      "url": "/api/equipment/equipment-heavencharm/1.0.0/sounds/equipment-heavencharm-critical.mp3",
+      "bytes": 5661,
+      "sha256": "d2998328093f85d9f75dea20ba9a2d4122c81771fe1fd34f4019d73e39128d76",
+      "contentType": "audio/mpeg",
+      "event": "critical",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.43
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-heavencharm/1.0.0/implementation",
+    "bytes": 2793,
+    "sha256": "c20660a94c9d5d751374ec1505bdcdc667502ad4406de33b36210bfc7352546b",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-heavencharm/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-heavencharm/1.0.0/download",
+  "previewUrl": "/equipment/heavencharm"
+}

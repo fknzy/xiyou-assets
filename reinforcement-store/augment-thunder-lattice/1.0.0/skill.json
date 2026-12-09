@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-thunder-lattice",
+  "name": "雷狱连锁",
+  "version": "1.0.0",
+  "category": "雷元素·弹跳输出",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "锁定当前攻击目标，首击100%攻击力；每0.23秒向上一个命中目标附近2格内最近未命中敌人弹跳，最多4次，每跳伤害乘以0.8。5次合计336.16%攻击力，每个敌人至多命中一次；连锁完毕后冷却12秒。",
+  "rules": {
+    "type": "chainLightning",
+    "firstMultiplier": 1,
+    "falloff": 0.8,
+    "maxJumps": 4,
+    "jumpRadius": 2,
+    "jumpInterval": 0.23,
+    "cooldown": 12,
+    "cooldownStarts": "onChainEnd",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "targeting": "currentAttackTarget",
+    "jumpTargeting": "nearestUnhitEnemy",
+    "uniqueTargetPerCast": true,
+    "attackSnapshot": true
+  },
+  "presentation": {
+    "charge": "augment-thunder-lattice-charge",
+    "bolt": "augment-thunder-lattice-bolt",
+    "impact": "augment-thunder-lattice-impact",
+    "relay": "augment-thunder-lattice-relay",
+    "scorch": "augment-thunder-lattice-scorch",
+    "end": "augment-thunder-lattice-end"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-thunder-lattice-charge",
+      "file": "augment-thunder-lattice-charge.png",
+      "bytes": 743124,
+      "sha256": "cb2d0186fcda6eea9303e6c4c79b57902d8968d14cb02e970303deaae47bf46e",
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/effects/augment-thunder-lattice-charge.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 40,
+      "duration": 0.3,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.2,
+        "height": 1.2
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-thunder-lattice-bolt",
+      "file": "augment-thunder-lattice-bolt.png",
+      "bytes": 546980,
+      "sha256": "fa1a1316d85df869b553d0004c248fb1da11167378eff7f75554cdea4d827201",
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/effects/augment-thunder-lattice-bolt.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 14,
+      "fps": 60,
+      "duration": 0.23333333333333334,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2,
+        "height": 1
+      },
+      "layer": "actor",
+      "endpointAnchors": {
+        "start": {
+          "x": 0.0625,
+          "y": 0.5
+        },
+        "end": {
+          "x": 0.9375,
+          "y": 0.5
+        }
+      }
+    },
+    {
+      "id": "augment-thunder-lattice-impact",
+      "file": "augment-thunder-lattice-impact.png",
+      "bytes": 467757,
+      "sha256": "a3ca3a7380878c28d5575d3c0713a8a2358b559e4d8acc9e6c37aeb92e03dc2a",
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/effects/augment-thunder-lattice-impact.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 14,
+      "fps": 36,
+      "duration": 0.3888888888888889,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-thunder-lattice-relay",
+      "file": "augment-thunder-lattice-relay.png",
+      "bytes": 214855,
+      "sha256": "1e3e3f8c7a131a18d284751cf8458f6f2e2206d6c1441208ef2f0170dc86e7a9",
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/effects/augment-thunder-lattice-relay.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 35,
+      "duration": 0.34285714285714286,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.2,
+        "height": 1.2
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-thunder-lattice-scorch",
+      "file": "augment-thunder-lattice-scorch.png",
+      "bytes": 698635,
+      "sha256": "c42b0403e3b34128f5925d255250786460c87c20d421dd4328c1502549a912e0",
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/effects/augment-thunder-lattice-scorch.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.1,
+        "height": 1.1
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-thunder-lattice-end",
+      "file": "augment-thunder-lattice-end.png",
+      "bytes": 160642,
+      "sha256": "1157f18488d156e930f625cf67e32cd5765d9e972a4d99ad2dd4a22de6cbe81d",
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/effects/augment-thunder-lattice-end.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 14,
+      "fps": 30,
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.2,
+        "height": 1.2
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-thunder-lattice-cast",
+      "file": "augment-thunder-lattice-cast.mp3",
+      "bytes": 4365,
+      "sha256": "b047c4f24d0c3c347e1ef40496207c6870d70c85f6d23b24962c0d0edffed848",
+      "event": "cast",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.31,
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/sounds/augment-thunder-lattice-cast.mp3"
+    },
+    {
+      "id": "augment-thunder-lattice-jump",
+      "file": "augment-thunder-lattice-jump.mp3",
+      "bytes": 3069,
+      "sha256": "3855102a8aa2047f5c5e56dfa35cd8c4b750d4e1d649af73c5edf386664dfec8",
+      "event": "jump",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.2,
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/sounds/augment-thunder-lattice-jump.mp3"
+    },
+    {
+      "id": "augment-thunder-lattice-hit",
+      "file": "augment-thunder-lattice-hit.mp3",
+      "bytes": 2637,
+      "sha256": "a3687ab14766f76ef15780f8ab490f3f0cfb822587454c8a2b0dbe25937bdfc6",
+      "event": "hit",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.16,
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/sounds/augment-thunder-lattice-hit.mp3"
+    },
+    {
+      "id": "augment-thunder-lattice-relay",
+      "file": "augment-thunder-lattice-relay.mp3",
+      "bytes": 2637,
+      "sha256": "ff62a71027c437a28c599496396b272fb45bfe23f9dcb051ef1b2677f98ec7c9",
+      "event": "relay",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.18,
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/sounds/augment-thunder-lattice-relay.mp3"
+    },
+    {
+      "id": "augment-thunder-lattice-end",
+      "file": "augment-thunder-lattice-end.mp3",
+      "bytes": 5661,
+      "sha256": "c4185223a2dec0f8698bccc5c41a84742060c4c4243f0563dd391d4af89a1e5a",
+      "event": "end",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.43,
+      "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/sounds/augment-thunder-lattice-end.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-thunder-lattice/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-thunder-lattice/1.0.0/download",
+  "previewUrl": "/reinforcements/thunder-lattice",
+  "implementationUrl": "/api/reinforcements/augment-thunder-lattice/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "d6041418ec997f26045f89f02a92dbe86bf60852522356cb0b23dc626f6e9e67",
+    "url": "/api/reinforcements/augment-thunder-lattice/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

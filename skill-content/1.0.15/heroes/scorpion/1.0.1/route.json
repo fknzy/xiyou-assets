@@ -1,0 +1,24 @@
+{
+  "heroId": "scorpion",
+  "name": "蝎子精",
+  "version": "1.0.1",
+  "manifestUrl": "/api/content/heroes/scorpion/1.0.1",
+  "definitionSha256": "1680ea2ece220b5efa1d24e40b4ad8eb832724d29594efea46a428f672344cff",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "venomSting",
+      "name": "倒马毒桩",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "venom",
+      "name": "淬毒",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

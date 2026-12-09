@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-frost-path",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-frost-path/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "552624da7cc9aae6c9b00fed5662b0095b99a3539668cf19221d29298da0993e",
+      "bytes": 2356
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "58889b2ed9d1e1ff9fc79a500985fa367c3f6c53868a00e5eccfde83d04faf39",
+      "bytes": 5581
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/reinforcement/augment-frost-path/1.0.0/download",
+    "sha256": "6c5e154d8e4fb29d4f3c02542cff425db33229aa78e79ae3e764ea65bc3734cd",
+    "bytes": 8605,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/reinforcement/augment-frost-path/1.0.0/manifest"
+}

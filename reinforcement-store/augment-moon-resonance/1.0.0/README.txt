@@ -1,0 +1,3 @@
+月轮回响 · 独立强化技能（原游戏未修改）
+施法在当前敌方攻击目标当时位置固定生成半径1.6世界格灵阵，持续4秒。阵内存活友方真实英雄（含自身，排除普通棋子及召唤物）受到有效治疗后，将实际恢复的HP×30%转化为护盾；每英雄当前护盾上限为施法时攻击力×80%，消耗后可补充。离开范围不再转化新护盾，已获护盾仍可吸收伤害，直至阵结束；死亡清除该英雄护盾，阵结束清除所有护盾，冷却16秒受CDR、不耗能量。灵阵不直接治疗，不转化过量治疗。
+宿主接口 createMoonResonance(config)，cast(now,caster,currentEnemyTarget,host)，step(now,units,host)，onHeal(now,target,{kind:'heal',healId,effectiveHealing},host) 必须治疗已结算后调用，effectiveHealing为实际HP恢复，不是名义治疗请求；healId稳定、同目标事件去重；只响应kind=heal，从而护盾生成和吸收事件不会递归。absorb(now,target,damage,host) 应在宿主伤害减免后、HP扣除前调用，返回 {absorbed,remaining}，请宿主只减剩余HP。shieldOf(unit)、inField(unit,host)实时查询，onStart/onShieldGain/onAbsorb/onShieldLost/onEnd用于表现与记录，host.isHero可接原游戏英雄身份判定（默认isHero===true），host.cooldownMultiplier返回冷却乘数。

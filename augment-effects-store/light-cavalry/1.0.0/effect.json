@@ -1,0 +1,18 @@
+{
+  "id": "light-cavalry",
+  "key": "轻骑先行",
+  "name": "轻骑先行",
+  "description": "新召唤的英雄移速 +12%。",
+  "version": "1.0.0",
+  "hostContractVersion": "1",
+  "type": "config",
+  "modifiers": [
+    {
+      "field": "summonMoveBonus",
+      "amount": 0.12,
+      "when": {
+        "kind": "hero"
+      }
+    }
+  ]
+}

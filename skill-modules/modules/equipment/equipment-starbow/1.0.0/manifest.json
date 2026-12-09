@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-starbow",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-starbow/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "e6141b24adf6b2ee8fc2f531e9f75eacbde33ce1c142a00901ecada8bc5deacc",
+      "bytes": 9104
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "00d33475a9ae25671451beb018d72636dcdc7522f2da007f372138816749a7f9",
+      "bytes": 3374
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "bd6964a70f6f84a42ec2f2a5187d3af8380c560630e87ba6c2a62c28a55967ea",
+      "bytes": 226
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-starbow/1.0.0/download",
+    "sha256": "a9b70e7fbe4ba3cd076ce8f645978ec200e2a4a959b4593d62f0d580e5092b14",
+    "bytes": 4658,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-starbow/1.0.0/manifest"
+}

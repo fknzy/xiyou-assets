@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "flaming-mountain-portrait",
+  "name": "火焰山",
+  "category": "奇幻场景",
+  "orientation": "portrait",
+  "version": "1.0.0",
+  "status": "ready",
+  "description": "高耸火山、熔岩峡谷与古石桥，暗红灰烬战场",
+  "width": 941,
+  "height": 1672,
+  "aspectRatio": "9:16",
+  "heroId": null,
+  "artStyle": "hd-illustration",
+  "recommendedOverlayOpacity": 0.05,
+  "manifestUrl": "/api/backgrounds/flaming-mountain-portrait/1.0.0",
+  "image": {
+    "url": "/api/backgrounds/flaming-mountain-portrait/1.0.0/image.png",
+    "bytes": 2052736,
+    "sha256": "0828463580aeed43e508c332e21fea296d90e60a61c73338ad954dfe2e8d7d22",
+    "contentType": "image/png"
+  },
+  "thumbnail": {
+    "url": "/api/backgrounds/flaming-mountain-portrait/1.0.0/thumb.webp",
+    "bytes": 19580,
+    "sha256": "bb5ab22143a8cff840565dc70ab5f9b590577ff44798bf3c4b380b6c195ab209",
+    "contentType": "image/webp"
+  },
+  "previewUrl": "/backgrounds",
+  "downloadUrl": "/api/backgrounds/flaming-mountain-portrait/1.0.0/image.png"
+}

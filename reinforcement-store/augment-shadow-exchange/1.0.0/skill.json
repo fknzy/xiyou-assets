@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-shadow-exchange",
+  "name": "幽影换位",
+  "version": "1.0.0",
+  "category": "救援位移",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "自身生命至少50%时，锁定4格内生命低于50%的最低血比友方真英雄，0.4秒位移演出后经宿主合法性验证原子交换双方位置。被救英雄和施法者分别获得2秒35%和20%减伤；交换完成后18秒冷却。没有合法目标、交换失败不进入冷却。",
+  "rules": {
+    "type": "atomicHeroSwap",
+    "selectRadius": 4,
+    "targetHpBelow": 0.5,
+    "casterHpAtLeast": 0.5,
+    "shiftDuration": 0.4,
+    "guardDuration": 2,
+    "rescuedReduction": 0.35,
+    "casterReduction": 0.2,
+    "cooldown": 18,
+    "cooldownStarts": "onSwapCompleted",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "heroTargetOnly": true,
+    "excludeSelf": true,
+    "targetPriority": "lowestHpRatioAmongLegalTargets",
+    "requiresAtomicSwap": true,
+    "revalidateAtCompletion": true
+  },
+  "presentation": {
+    "depart": "augment-shadow-exchange-depart",
+    "arrive": "augment-shadow-exchange-arrive",
+    "trail": "augment-shadow-exchange-trail",
+    "shadow": "augment-shadow-exchange-shadow",
+    "rescued": "augment-shadow-exchange-rescued",
+    "guardcaster": "augment-shadow-exchange-guardcaster",
+    "guardtarget": "augment-shadow-exchange-guardtarget",
+    "impact": "augment-shadow-exchange-impact"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-shadow-exchange-depart",
+      "file": "augment-shadow-exchange-depart.png",
+      "bytes": 427625,
+      "sha256": "998b69f634406f3e51a94c003499629da04e1eb55044fe9bf63ca1e0fde41f68",
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/effects/augment-shadow-exchange-depart.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.85,
+        "height": 1.85
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-shadow-exchange-arrive",
+      "file": "augment-shadow-exchange-arrive.png",
+      "bytes": 436333,
+      "sha256": "a6f0fb4ecfc9bc413492ef01851b2e9257c9baffef124aa597ad11cf189b9d6b",
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/effects/augment-shadow-exchange-arrive.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.85,
+        "height": 1.85
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-shadow-exchange-trail",
+      "file": "augment-shadow-exchange-trail.png",
+      "bytes": 599403,
+      "sha256": "47e96f15d1239657915c8b75aaa0388dcf8f68d13d4a7fca4436453733a88ece",
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/effects/augment-shadow-exchange-trail.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1,
+        "height": 0.46
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-shadow-exchange-shadow",
+      "file": "augment-shadow-exchange-shadow.png",
+      "bytes": 387798,
+      "sha256": "8fccff020298052763e25f2c1f01a2ee50552c69566634f7efe171f10f77f093",
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/effects/augment-shadow-exchange-shadow.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.05,
+        "height": 1.05
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-shadow-exchange-rescued",
+      "file": "augment-shadow-exchange-rescued.png",
+      "bytes": 392697,
+      "sha256": "d6d8f6521226a783a8bc7b51703c679ba4b71d1911a449ac362f8e544fe3d486",
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/effects/augment-shadow-exchange-rescued.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.05,
+        "height": 1.05
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-shadow-exchange-guardcaster",
+      "file": "augment-shadow-exchange-guardcaster.png",
+      "bytes": 505586,
+      "sha256": "29914988476bd7e55bab072b8459ac4a0110fbbb7b8cc65c63a72541bae2b7e8",
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/effects/augment-shadow-exchange-guardcaster.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.32,
+        "height": 1.32
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-shadow-exchange-guardtarget",
+      "file": "augment-shadow-exchange-guardtarget.png",
+      "bytes": 519679,
+      "sha256": "bc97059be500a56554c30bf54d2ee8e1b87b57f410fd2330c36d1f8e2da91761",
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/effects/augment-shadow-exchange-guardtarget.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.32,
+        "height": 1.32
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-shadow-exchange-impact",
+      "file": "augment-shadow-exchange-impact.png",
+      "bytes": 177478,
+      "sha256": "8ab1aa5a3d7bf166d466d43cb3a12a407c068cd1a8fa7afed3657634dc05e321",
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/effects/augment-shadow-exchange-impact.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.12,
+        "height": 1.12
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-shadow-exchange-depart",
+      "file": "augment-shadow-exchange-depart.mp3",
+      "bytes": 5661,
+      "sha256": "a5a949ca6367958eab9b8c5074512faf820aeef6ad524d3161150015c0ffb962",
+      "event": "depart",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.4,
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/sounds/augment-shadow-exchange-depart.mp3"
+    },
+    {
+      "id": "augment-shadow-exchange-arrive",
+      "file": "augment-shadow-exchange-arrive.mp3",
+      "bytes": 4797,
+      "sha256": "099ad53d9062ae10d614d95a8296ca7cca787c59e445141c3f54954d5b318b80",
+      "event": "arrive",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.36,
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/sounds/augment-shadow-exchange-arrive.mp3"
+    },
+    {
+      "id": "augment-shadow-exchange-guard",
+      "file": "augment-shadow-exchange-guard.mp3",
+      "bytes": 6957,
+      "sha256": "09511ff9dd6eeedbaaf90c8a0ed7cfd88ea58f3880d20c470cd33622d517ed64",
+      "event": "guard",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.52,
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/sounds/augment-shadow-exchange-guard.mp3"
+    },
+    {
+      "id": "augment-shadow-exchange-impact",
+      "file": "augment-shadow-exchange-impact.mp3",
+      "bytes": 3069,
+      "sha256": "2a2f83ae0d9165b760fd1756a0b3d2d57ade8f88a06085f5fea297ccd2753b9f",
+      "event": "impact",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.21,
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/sounds/augment-shadow-exchange-impact.mp3"
+    },
+    {
+      "id": "augment-shadow-exchange-end",
+      "file": "augment-shadow-exchange-end.mp3",
+      "bytes": 4365,
+      "sha256": "5da788572c1a383c84b062c23452b6bf0d7cf98ec86557f130ac232599e42e6e",
+      "event": "end",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.32,
+      "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/sounds/augment-shadow-exchange-end.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-shadow-exchange/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-shadow-exchange/1.0.0/download",
+  "previewUrl": "/reinforcements/shadow-exchange",
+  "implementationUrl": "/api/reinforcements/augment-shadow-exchange/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "23593680d622dd335bcad41613f4b7d009312e9b4241c60c2913404108fe2d2d",
+    "url": "/api/reinforcements/augment-shadow-exchange/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

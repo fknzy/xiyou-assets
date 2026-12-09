@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-singularity",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-singularity/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "c10f95cf7a1f0c8d75d594302d7e022e2d88de39464a85e47c025020a98a148b",
+      "bytes": 4546
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "4f1f65464dc842dfc1765799b4d00650b45f75c95bc220dbf2e1721608250bea",
+      "bytes": 4778
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ]
+}

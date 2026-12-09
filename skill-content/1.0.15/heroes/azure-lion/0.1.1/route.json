@@ -1,0 +1,44 @@
+{
+  "heroId": "azure-lion",
+  "name": "青狮精",
+  "version": "0.1.1",
+  "manifestUrl": "/api/content/heroes/azure-lion/0.1.1",
+  "definitionSha256": "8d465c81f57cd352cf0698a4386055c6bb7ef591561442f6fb8adb9ce982cdee",
+  "mode": "script",
+  "skills": [
+    {
+      "id": "lion_roar",
+      "name": "狮吼",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-azure-lion",
+        "entrypoint": "lion_roar",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/manifest",
+        "moduleVersion": "0.1.1",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/download",
+          "sha256": "8195114547a51214b26787764e251fa8ac0b11e619a02980a913914972976d67",
+          "bytes": 7030,
+          "contentType": "application/zip"
+        }
+      }
+    },
+    {
+      "id": "mountain_king",
+      "name": "山君",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-azure-lion",
+        "entrypoint": "mountain_king",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/manifest",
+        "moduleVersion": "0.1.1",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-azure-lion/0.1.1/download",
+          "sha256": "8195114547a51214b26787764e251fa8ac0b11e619a02980a913914972976d67",
+          "bytes": 7030,
+          "contentType": "application/zip"
+        }
+      }
+    }
+  ]
+}

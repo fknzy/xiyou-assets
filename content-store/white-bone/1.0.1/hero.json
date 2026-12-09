@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "id": "white-bone",
+  "name": "白骨精",
+  "version": "1.0.1",
+  "status": "prototype",
+  "modelId": "white-bone",
+  "modelVersion": "1.0.0",
+  "role": "刺客",
+  "materials": [
+    "白",
+    "骨",
+    "精"
+  ],
+  "summonThreshold": 37,
+  "stats": {
+    "hp": 640,
+    "armor": 12,
+    "attack": 51,
+    "interval": 0.98,
+    "range": 1.55,
+    "speed": 2.1,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "bone-slash",
+          "attach": "caster",
+          "orient": "target"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "boneStrike",
+      "name": "白骨索命",
+      "type": "active",
+      "description": "对当前目标造成170%攻击伤害；若仍存活且有蚀骨，追加50%攻击伤害，剩余状态延长2秒且最多5秒。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "currentEnemy",
+        "range": "stats.range"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 1.7
+        },
+        {
+          "op": "conditional_damage",
+          "target": "selected",
+          "status": "boneBlight",
+          "multiplier": 0.5,
+          "requiresAlive": true
+        },
+        {
+          "op": "extend_status",
+          "target": "selected",
+          "status": "boneBlight",
+          "seconds": 2,
+          "maxRemaining": 5
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "bone-strike",
+            "attach": "caster",
+            "orient": "target"
+          },
+          {
+            "event": "onBonusHit",
+            "effect": "blight-burst",
+            "attach": "target"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-bone-strike-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-bone-strike-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "boneBlight",
+      "name": "蚀骨",
+      "type": "passive",
+      "description": "连续同目标3次普攻追加45%攻击伤害，若存活，受到治疗和吸血降低35%，持续5秒；再次触发刷新时长。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 3,
+        "sameTarget": true
+      },
+      "selector": {
+        "type": "currentEnemy"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 0.45
+        },
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "requiresAlive": true,
+          "status": {
+            "id": "boneBlight",
+            "duration": 5,
+            "healReceivedReduction": 0.35,
+            "lifestealReceivedReduction": 0.35,
+            "stacking": "refresh"
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "onHit",
+            "effect": "blight-burst",
+            "attach": "target"
+          },
+          {
+            "event": "status_active",
+            "status": "boneBlight",
+            "effect": "blight-mark",
+            "attach": "eachTarget",
+            "offsetWorld": {
+              "y": -0.85
+            },
+            "loop": true,
+            "stop": "expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-bone-blight-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "bone-slash",
+      "file": "bone-slash.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.3,
+      "fps": 40.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.4,
+        "height": 1.4
+      },
+      "sha256": "d049fce0faae7b45b5d6ce57cb4205f1e82e2990ef8ea61939599f791dd3920e"
+    },
+    {
+      "id": "bone-strike",
+      "file": "bone-strike.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.32,
+      "fps": 37.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.12,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.75,
+        "height": 0.65
+      },
+      "sha256": "54d98d8930b774cef4d1887a736708e4788745f6f91db21c46b818ede5e1dc62"
+    },
+    {
+      "id": "blight-mark",
+      "file": "blight-mark.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.9,
+      "fps": 13.333333333333332,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.62,
+        "height": 0.62
+      },
+      "sha256": "41904c03f1326f69be146655cccf77d41456aa65bdc51c2b750355c009a890ea"
+    },
+    {
+      "id": "blight-burst",
+      "file": "blight-burst.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.4,
+      "fps": 30.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.9,
+        "height": 0.9
+      },
+      "sha256": "7caf6ee8958618b3cc1c3d9dedadb28dd23aef1ed6c7693381bf2fc44fcb9ff0"
+    }
+  ],
+  "preview": {
+    "engine": "bone_blight_v1",
+    "gameplayNote": "蚀骨是持续减疗状态而不是每秒伤害，标记独立附着，各目标分别计时。训练场可模拟治疗与吸血结算。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "white-bone",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/white-bone/1.0.0",
+    "downloadUrl": "/api/audio/heroes/white-bone/1.0.0/download",
+    "sha256": "ded37a0c07f9aeef9a20e8130cd84f828e2cac3168fdfceac123228120b95ee1"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-shatterseal",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-shatterseal/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "73409d30d24b38bb3fead5a74629045205a6052e6be3ce898c995be349006433",
+      "bytes": 5376
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "35bfdd0146632ccb04fe45247c4bde811d5fa127ce24f5f142dc4fa75b93d1d8",
+      "bytes": 3292
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "907f1c4996bcfe7b31a4ac19376e8a181488d4bd6b61d14dcf21dac7e653235e",
+      "bytes": 197
+    }
+  ]
+}

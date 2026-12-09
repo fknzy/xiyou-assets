@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "mist-temple",
+  "name": "云雾古寺",
+  "category": "奇幻场景",
+  "version": "1.0.0",
+  "status": "ready",
+  "description": "东方古寺、云瀑与苍松，深青低对比中央区",
+  "width": 1672,
+  "height": 941,
+  "aspectRatio": "16:9",
+  "heroId": null,
+  "artStyle": "hd-illustration",
+  "recommendedOverlayOpacity": 0.0,
+  "manifestUrl": "/api/backgrounds/mist-temple/1.0.0",
+  "image": {
+    "url": "/api/backgrounds/mist-temple/1.0.0/image.png",
+    "bytes": 1880745,
+    "sha256": "af321e82c1a7696620aa63886d5533a2cde6f1bb20499a3a94551c4d30328f91",
+    "contentType": "image/png"
+  },
+  "thumbnail": {
+    "url": "/api/backgrounds/mist-temple/1.0.0/thumb.webp",
+    "bytes": 14612,
+    "sha256": "a2badd94158b843e7eaf579a559527a61e31ed2acc03869bdeaac6d1ea2c467c",
+    "contentType": "image/webp"
+  },
+  "previewUrl": "/backgrounds",
+  "downloadUrl": "/api/backgrounds/mist-temple/1.0.0/image.png"
+}

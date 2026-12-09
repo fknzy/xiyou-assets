@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "id": "golden-wing",
+  "name": "金翅大鹏",
+  "version": "0.1.3",
+  "status": "prototype",
+  "modelId": "golden-wing",
+  "modelVersion": "1.0.0",
+  "role": "刺客",
+  "materials": [
+    "金",
+    "翅",
+    "大",
+    "鹏"
+  ],
+  "summonThreshold": 18,
+  "stats": {
+    "hp": 672,
+    "armor": 11,
+    "attack": 64,
+    "interval": 0.927,
+    "range": 1.55,
+    "speed": 2.15,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "wing-impact",
+          "attach": "eachTarget"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "dive",
+      "name": "扶摇直下",
+      "type": "active",
+      "description": "100能量时，3.8格内最远存活敌人，在相邻合法空位落地并造成150%攻击伤害；无空位时原地向当前合法普攻目标施放。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "nearbyEnemy",
+        "radius": 3.8,
+        "limit": 1,
+        "sort": [
+          "distanceDesc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "relocate_adjacent",
+          "target": "self",
+          "anchor": "selected",
+          "requireFreePosition": true,
+          "offset": 1,
+          "occupiedRadius": 0.75,
+          "fallback": "stay_and_currentTarget"
+        },
+        {
+          "op": "damage",
+          "target": "resolvedTarget",
+          "multiplier": 1.5,
+          "triggersHit": false
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onDeparture",
+            "effect": "wing-takeoff",
+            "attach": "origin"
+          },
+          {
+            "event": "onRelocate",
+            "effect": "wing-trail",
+            "attach": "travelPath"
+          },
+          {
+            "event": "onHit",
+            "effect": "wing-impact",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-dive-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-dive-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "afterimage",
+      "name": "掠影",
+      "type": "passive",
+      "description": "成功位移后获得一层掠影，4秒内下一次普攻附加40%攻击伤害并消耗；刷新不叠加。",
+      "trigger": {
+        "event": "successful_relocation"
+      },
+      "selector": {
+        "type": "self"
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "self",
+          "status": {
+            "id": "afterimage",
+            "duration": 4,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "dispellable": true
+          }
+        },
+        {
+          "op": "on_next_basic_attack",
+          "statusId": "afterimage",
+          "damageMultiplier": 0.4,
+          "consume": true,
+          "triggersHit": false
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "afterimage",
+            "effect": "wing-mark",
+            "attach": "caster",
+            "loop": true,
+            "stop": "expired_or_consumed_or_cleansed"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-afterimage-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "soaring_start",
+      "name": "振翅聚气",
+      "type": "passive",
+      "description": "入场5秒后首次回15能量，此后每5秒继续回15能量，最多至100；即使绕位受阻仍可积累切入能量。",
+      "trigger": {
+        "event": "periodic",
+        "firstAt": 5,
+        "interval": 5
+      },
+      "selector": {
+        "type": "self"
+      },
+      "effects": [
+        {
+          "op": "restore_energy",
+          "target": "caster",
+          "amount": 15,
+          "cap": "maxEnergy"
+        }
+      ],
+      "presentation": {
+        "events": []
+      }
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "wing-takeoff",
+      "file": "wing-takeoff.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.45,
+      "fps": 26.666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.3,
+        "height": 1.3
+      },
+      "sha256": "c36352f4d7ab03b50181f8c3afce7e9155e2080eed919bc730bc1c767d6822cd"
+    },
+    {
+      "id": "wing-trail",
+      "file": "wing-trail.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.8,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.8,
+        "height": 0.35
+      },
+      "sha256": "d91599ee337cda963e3a03eca8a81c35707a7216435c1e31323ef6ce6945f0b5"
+    },
+    {
+      "id": "wing-impact",
+      "file": "wing-impact.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.5,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.4,
+        "height": 1.4
+      },
+      "sha256": "b299d8fd78f9e631844d9b83eb59bcec83b6d50e12b4fb461af22ed837ea867c"
+    },
+    {
+      "id": "wing-mark",
+      "file": "wing-mark.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "worldSize": {
+        "width": 0.7,
+        "height": 0.7
+      },
+      "sha256": "1813e645c9cb66626f01e0eb2f967013380559e087decec4018888ed91cfd177"
+    }
+  ],
+  "preview": {
+    "engine": "golden_wing_v1",
+    "gameplayNote": "新英雄原型。落点从目标四周合法空位中确定，可用假人堵住落点；原地施法不触发掠影。"
+  },
+  "sourceStatus": "draft",
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "golden-wing",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/golden-wing/1.0.0",
+    "downloadUrl": "/api/audio/heroes/golden-wing/1.0.0/download",
+    "sha256": "24ff088e6f29a4dfa5b90ff9956f033ed8c8a3982d400afbb53aaba7d5e5ab98"
+  }
+}

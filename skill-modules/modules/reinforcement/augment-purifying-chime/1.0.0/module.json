@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-purifying-chime",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-purifying-chime/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "3d584245d65f7b4e8948ed2bebcffdc85ff68bf88de5a4d65b34991af95059dd",
+      "bytes": 2561
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "69220ee00a98b46f0fe170d4721aeff9ac99b7f39cef9d22d4f1cd6258e64fe1",
+      "bytes": 4656
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ]
+}

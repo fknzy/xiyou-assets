@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-time-rewind",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-time-rewind/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "ba6fdf235dedd35e98b2af37f54bd37705d7983a07e0b7515d3451da95b2f076",
+      "bytes": 4367
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "02257a9b4659a950af8234da7488fc676d5113b6d397a9db1d6d1450ed7f33ac",
+      "bytes": 5711
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/reinforcement/augment-time-rewind/1.0.0/download",
+    "sha256": "1ef64ed119cba6d1e5daf099d3f2ffd0dcf94f4f394293cd04fa740bc72b8345",
+    "bytes": 9625,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/reinforcement/augment-time-rewind/1.0.0/manifest"
+}

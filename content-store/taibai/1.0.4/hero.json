@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "id": "taibai",
+  "name": "太白金星",
+  "version": "1.0.4",
+  "status": "prototype",
+  "modelId": "taibai",
+  "modelVersion": "1.0.0",
+  "role": "辅助",
+  "materials": [
+    "太",
+    "白",
+    "金",
+    "星"
+  ],
+  "summonThreshold": 37,
+  "stats": {
+    "hp": 698,
+    "armor": 11,
+    "attack": 45,
+    "interval": 1.045,
+    "range": 3.6,
+    "speed": 1.4,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "projectile": {
+        "effect": "star-bolt",
+        "speed": 8,
+        "visualOnly": true,
+        "attach": "target"
+      }
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "starlightWard",
+      "name": "金星照护",
+      "type": "active",
+      "description": "满能量为5格内至多3名友方英雄（含自身）赋予20%目标最大生命临时护盾，优先被集火者，持续5.25秒，刷新不叠加。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "nearbyAlly",
+        "radius": 5,
+        "limit": 3,
+        "includeSelf": true,
+        "sort": [
+          "enemyTargetCountDesc",
+          "hpRatioAsc",
+          "id"
+        ],
+        "heroOnly": true
+      },
+      "effects": [
+        {
+          "op": "apply_temporary_shield",
+          "target": "selected",
+          "duration": 5.25,
+          "maxHpRatioCap": 0.65,
+          "stacking": "maxRefresh",
+          "consumeBeforePermanent": true,
+          "maxHpRatio": 0.2
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "star-cast",
+            "attach": "caster"
+          },
+          {
+            "event": "status_active",
+            "status": "temporaryShield",
+            "effect": "star-shell",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "absorbed_or_expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-starlight-ward-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-starlight-ward-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "rescueCharm",
+      "name": "护身符",
+      "type": "passive",
+      "description": "每3次普攻，为5格内生命比例最低的其他友方英雄挂符7.5秒，最多保留1张。该英雄受击从不低于46%跌破46%且存活时，传送至己方前排身后1.7格的合法空位并消耗符；无空位不消耗。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 3
+      },
+      "selector": {
+        "type": "nearbyAlly",
+        "radius": 5,
+        "limit": 1,
+        "includeSelf": false,
+        "sort": [
+          "hpRatioAsc",
+          "id"
+        ],
+        "heroOnly": true
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "rescueCharm",
+            "duration": 7.5,
+            "stacking": "replacePerCaster",
+            "maxPerCaster": 1
+          }
+        },
+        {
+          "op": "rescue_on_threshold_crossing",
+          "target": "markedAlly",
+          "threshold": 0.46,
+          "requireAlive": true,
+          "behindFrontlineDistance": 1.7,
+          "requireFreePosition": true,
+          "consumeOnSuccess": true
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "rescueCharm",
+            "effect": "rescue-talisman",
+            "attach": "eachTarget",
+            "offsetWorld": {
+              "y": -0.85
+            },
+            "loop": true,
+            "stop": "expired_or_consumed"
+          },
+          {
+            "event": "onRescueDeparture",
+            "effect": "rescue-gate",
+            "attach": "origin"
+          },
+          {
+            "event": "onRescueArrival",
+            "effect": "rescue-gate",
+            "attach": "destination"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-rescue-charm-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "star-cast",
+      "file": "star-cast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.4,
+      "fps": 30.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.73
+      },
+      "worldSize": {
+        "width": 1.4,
+        "height": 1.4
+      },
+      "sha256": "595f0f12ac27505e8c2101ba696d19a0ca4f0e7a70ecdb35abda930cfe5b5ad4"
+    },
+    {
+      "id": "star-shell",
+      "file": "star-shell.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92
+      },
+      "worldSize": {
+        "width": 0.95,
+        "height": 1.2
+      },
+      "sha256": "d19f7f140813582976fe2907aff9bb840438663203707d3562b53529c9775ae1"
+    },
+    {
+      "id": "rescue-talisman",
+      "file": "rescue-talisman.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 1,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.6,
+        "height": 0.6
+      },
+      "sha256": "714f589f21b381c392fe1a635e26d3c24825426809ee5199cc8b062a834895bf"
+    },
+    {
+      "id": "rescue-gate",
+      "file": "rescue-gate.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.5,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.73
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "sha256": "08aea05e5aadaf142b81a23dc4072b2439434f2d54c32866a87faa8857549bbf"
+    },
+    {
+      "id": "star-bolt",
+      "file": "star-bolt.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.8,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.65,
+        "height": 0.32
+      },
+      "sha256": "04b6e5dd9f32b565983c1a19f4a736f67fa1dbe2919c2288ffeb555564a6b57b"
+    }
+  ],
+  "preview": {
+    "engine": "starlight_rescue_v1",
+    "gameplayNote": "一个临时盾图集可独立附着到每名目标。护身符标记与传送光阵分离，出发和落点运行时计算，需寻找合法空位。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "taibai",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/taibai/1.0.0",
+    "downloadUrl": "/api/audio/heroes/taibai/1.0.0/download",
+    "sha256": "9cda87f29f81d92fc824bba120eb01682e55f39ba7914e86d19dd91bb7fded75"
+  }
+}

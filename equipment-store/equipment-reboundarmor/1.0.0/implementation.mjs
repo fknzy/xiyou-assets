@@ -1,0 +1,7 @@
+const alive=u=>u?.hp>0&&!u.banished&&!u.waitingForSpace&&!u.captured;
+export function createReboundarmorDescriptor(def){const id=def.id,version=def.version,r=def.skill.rules;
+ const fx=(name,u,more={})=>({kind:'fx',assetNamespace:'equipment',equipmentId:id,version,assetId:id+'-'+name,position:{x:u.x,y:u.y},...more}),snd=()=>({kind:'sound',assetNamespace:'equipment',equipmentId:id,version,assetId:id+'-gain',gain:.5});
+ function create(){let readyAt=0,procs=0,total=0;const seen=new Set();
+ function onHealthChanged(e,u,event){const p=event?.packet;if(!alive(e.owner)||u?.id!==e.owner.id||!(event.actual>0)||!Number.isFinite(event.actual)||!p||p.sourceNamespace==='equipment'||p.transferred||p.kind==='soul-bond-transfer'||p.sourceId==null||p.id==null||seen.has(p.id))return;seen.add(p.id);if(e.now<readyAt)return;const source=e.units.find(v=>v.id===p.sourceId);if(!alive(source)||source.team===u.team)return;readyAt=e.now+r.cooldown;procs++;const amount=event.actual*r.reflectRatio;const actual=e.host.damage(source,amount,{damageType:'magic',critical:false,triggerBasicAttack:false,kind:'equipment-reboundarmor'});total+=Number.isFinite(actual)?Math.max(0,actual):0;e.host.onEquipmentCue([fx('pulse',u,{duration:.6}),fx('impact',source,{duration:.6}),snd()],'reboundarmor_reflect',{targetId:source.id,amount,actual,readyAt})}
+ return{state:()=>({active:false,readyAt,details:{procs,total}}),cast:()=>false,tick:()=>{},onHealthChanged,cues:(name,args)=>name==='onEquipmentCue'?args[0]:[]}}
+ return{id,version,manifest:def,damageType:'magic',create}}

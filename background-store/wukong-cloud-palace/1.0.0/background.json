@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "wukong-cloud-palace",
+  "name": "齐天云宫",
+  "category": "高清英雄立绘",
+  "version": "1.0.0",
+  "status": "ready",
+  "description": "孙悟空金甲红披风、云海天宫，冷紫色远景",
+  "width": 1672,
+  "height": 941,
+  "aspectRatio": "16:9",
+  "heroId": "wukong",
+  "artStyle": "hd-illustration",
+  "recommendedOverlayOpacity": 0.15,
+  "manifestUrl": "/api/backgrounds/wukong-cloud-palace/1.0.0",
+  "image": {
+    "url": "/api/backgrounds/wukong-cloud-palace/1.0.0/image.png",
+    "bytes": 2410401,
+    "sha256": "3bbf6bd3fe439dcabf47ed86edc08452a85271a0059d05e15eee7be4fe06de1e",
+    "contentType": "image/png"
+  },
+  "thumbnail": {
+    "url": "/api/backgrounds/wukong-cloud-palace/1.0.0/thumb.webp",
+    "bytes": 36544,
+    "sha256": "4676efc98898f48b9241e1f6e248f7c97ffeab02029574cbb1502e01548a043a",
+    "contentType": "image/webp"
+  },
+  "previewUrl": "/backgrounds",
+  "downloadUrl": "/api/backgrounds/wukong-cloud-palace/1.0.0/image.png"
+}

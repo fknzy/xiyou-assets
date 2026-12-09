@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-breakhalberd",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-breakhalberd/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "a0ba30fb329a0f57242d18c088abf5bc61f7c2788dc8181dda10409b03dd93e7",
+      "bytes": 4351
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "f41babccf4cd72bfe7b5a434605a7c0eba5cd8ca6256325615dd5b06a9638fb0",
+      "bytes": 2031
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "4c5e4bb4a7a5c62f86070bf1d81223dda471b2485cf330a110c59d2ce902fcb5",
+      "bytes": 236
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-breakhalberd/1.0.0/download",
+    "sha256": "5b58af5490f1a1a4a3397974a359b336fe77898baecce6d8882113d5b5281746",
+    "bytes": 3402,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-breakhalberd/1.0.0/manifest"
+}

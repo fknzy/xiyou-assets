@@ -1,0 +1,24 @@
+{
+  "heroId": "change",
+  "name": "嫦娥",
+  "version": "1.0.3",
+  "manifestUrl": "/api/content/heroes/change/1.0.3",
+  "definitionSha256": "d21c272c66c6df66393235d79f21f7ff3e4fb9e4fbe02223d0a11718fd166634",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "moonburst",
+      "name": "广寒清辉",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "moonMark",
+      "name": "月印",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

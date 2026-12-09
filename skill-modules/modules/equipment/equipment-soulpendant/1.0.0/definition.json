@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-soulpendant",
+  "name": "还魂佩",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "防御·一次保命",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "maxHpFlat": 200
+  },
+  "description": "生命值+200。每场战斗首次受到结算后致死伤害时，保留1点生命，并获得20%最大生命值护盾，持续3秒。只触发一次，不属于复活。",
+  "skill": {
+    "id": "soulpendant-last-stand",
+    "name": "还魂护命",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-soulpendant"
+    },
+    "rules": {
+      "trigger": "firstResolvedLethalDamage",
+      "retainedHp": 1,
+      "shieldMaxHpRatio": 0.2,
+      "duration": 3,
+      "maxProcsPerBattle": 1,
+      "damagePhase": "beforeActualHpCommit",
+      "energyCost": 0,
+      "resurrection": false,
+      "shieldAppliesToNextDamageOnly": true
+    }
+  },
+  "icon": {
+    "id": "equipment-soulpendant-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-soulpendant/1.0.0/icons/icon.png",
+    "bytes": 32227,
+    "sha256": "2a9a30458b2b60703c0d4a183aa2a68a5df2218609388ef89e6799f88dda7b0d",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-soulpendant-lotus",
+      "file": "equipment-soulpendant-lotus.png",
+      "url": "/api/equipment/equipment-soulpendant/1.0.0/effects/equipment-soulpendant-lotus.png",
+      "bytes": 839552,
+      "sha256": "1a482dca3d0de925e3378e5abfa00f0806766d157c10d86f3f16f9bbb8a7f6e4",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 21,
+      "fps": 30,
+      "duration": 0.7,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.25,
+        "height": 2.25
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-soulpendant-ward",
+      "file": "equipment-soulpendant-ward.png",
+      "url": "/api/equipment/equipment-soulpendant/1.0.0/effects/equipment-soulpendant-ward.png",
+      "bytes": 515051,
+      "sha256": "c0967c3f09a719829fa581da944da7b7804e816a3392693498b9c0fb3ba31e75",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.7,
+        "height": 1.7
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-soulpendant-shield",
+      "file": "equipment-soulpendant-shield.png",
+      "url": "/api/equipment/equipment-soulpendant/1.0.0/effects/equipment-soulpendant-shield.png",
+      "bytes": 588384,
+      "sha256": "654e0d69501b99a954ade872c0bef01e1778df6417b43c1792cf800c6d70c48c",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.45,
+        "height": 1.45
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-soulpendant-ripple",
+      "file": "equipment-soulpendant-ripple.png",
+      "url": "/api/equipment/equipment-soulpendant/1.0.0/effects/equipment-soulpendant-ripple.png",
+      "bytes": 303342,
+      "sha256": "61c05fdc3bd775a2e99b8d53792a6278fbee5e084fddd181c15e6e7195b1a7c0",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 10,
+      "fps": 30,
+      "duration": 0.3333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-soulpendant-release",
+      "file": "equipment-soulpendant-release.png",
+      "url": "/api/equipment/equipment-soulpendant/1.0.0/effects/equipment-soulpendant-release.png",
+      "bytes": 250790,
+      "sha256": "5f5f40d6625c91619ffb3cd05d0d6401c4b9b396e6d16cbea651d7d4ae394050",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 14,
+      "fps": 30,
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.7,
+        "height": 1.7
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-soulpendant-renew",
+      "file": "equipment-soulpendant-renew.mp3",
+      "url": "/api/equipment/equipment-soulpendant/1.0.0/sounds/equipment-soulpendant-renew.mp3",
+      "bytes": 9549,
+      "sha256": "e051c6dfa9a896da0858497da59582a8908255ea8680adb74ad30c2e273fbb2c",
+      "contentType": "audio/mpeg",
+      "event": "renew",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.75
+    },
+    {
+      "id": "equipment-soulpendant-absorb",
+      "file": "equipment-soulpendant-absorb.mp3",
+      "url": "/api/equipment/equipment-soulpendant/1.0.0/sounds/equipment-soulpendant-absorb.mp3",
+      "bytes": 3501,
+      "sha256": "8c2b59103afff2019389fc43652ac888ed3240995ea512e02ca43ee14856aeb3",
+      "contentType": "audio/mpeg",
+      "event": "absorb",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.24
+    },
+    {
+      "id": "equipment-soulpendant-release",
+      "file": "equipment-soulpendant-release.mp3",
+      "url": "/api/equipment/equipment-soulpendant/1.0.0/sounds/equipment-soulpendant-release.mp3",
+      "bytes": 5661,
+      "sha256": "db6aece23efa75b206c5e61d4cf750135c95099fc67681b4021d6395f242e914",
+      "contentType": "audio/mpeg",
+      "event": "release",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.43
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-soulpendant/1.0.0/implementation",
+    "bytes": 2647,
+    "sha256": "3c826fe6b4f7f1323619a82cfed450b4bf0ecc0c6d51aab27ae3e0edefa0b622",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-soulpendant/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-soulpendant/1.0.0/download",
+  "previewUrl": "/equipment/soulpendant"
+}

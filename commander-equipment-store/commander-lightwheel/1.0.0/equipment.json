@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-lightwheel",
+  "name": "流光轮",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "路线加速",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "commanderMoveSpeedBonus": 0.06
+  },
+  "description": "主帅移速+6%。每15秒自动获得额外40个百分点移速，持续2.5秒；逐格移动，不跳过格子，不额外激活。",
+  "skill": {
+    "id": "lightwheel-boost",
+    "name": "流光疾行",
+    "type": "automatic",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-lightwheel",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "cooldown": 15,
+      "duration": 2.5,
+      "burstMoveSpeedBonus": 0.4,
+      "noExtraActivation": true,
+      "allCellsTraversed": true
+    }
+  },
+  "icon": {
+    "id": "lightwheel-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-lightwheel/1.0.0/icons/icon.png",
+    "bytes": 27084,
+    "sha256": "4193488d4c5278d630a9c3cb4c9555b0faf00703cf1f0461d265c52af7545353",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "lightwheel-boost",
+      "file": "lightwheel-boost.png",
+      "url": "/api/commander-equipment/commander-lightwheel/1.0.0/effects/lightwheel-boost.png",
+      "bytes": 697526,
+      "sha256": "e552ca7c753a4292e1b9c305cebcf7f41c6b4708e591d4cce0039c83c52e3da8",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 20,
+      "fps": 30,
+      "duration": 0.6666666666666666,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.3,
+        "height": 2.3
+      },
+      "layer": "commander"
+    },
+    {
+      "id": "lightwheel-fade",
+      "file": "lightwheel-fade.png",
+      "url": "/api/commander-equipment/commander-lightwheel/1.0.0/effects/lightwheel-fade.png",
+      "bytes": 515605,
+      "sha256": "efd993113655948bd067a8a9cf757841272d9371ded621ddb7259afa60272746",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.7,
+        "height": 1.7
+      },
+      "layer": "commander"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "lightwheel-boost-sfx",
+      "file": "lightwheel-boost.mp3",
+      "url": "/api/commander-equipment/commander-lightwheel/1.0.0/sounds/lightwheel-boost.mp3",
+      "bytes": 6525,
+      "sha256": "2cf07e80a148be139fc3ee1050f8db33ce96e3c4c6a50b6f862de2c84c530b88",
+      "contentType": "audio/mpeg",
+      "duration": 0.5,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-lightwheel/1.0.0/implementation",
+    "bytes": 2253,
+    "sha256": "a9166318229bf4a061b13f20f3ce2281978e09c28e85827c03dee37f990a5a0e",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/lightwheel",
+  "downloadUrl": "/api/commander-equipment/commander-lightwheel/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-lightwheel/1.0.0"
+}

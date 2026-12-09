@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "mist-temple-portrait",
+  "name": "云雾古寺",
+  "category": "奇幻场景",
+  "orientation": "portrait",
+  "version": "1.0.0",
+  "status": "ready",
+  "description": "原生竖屏古寺、松瀑、深青石阶云雾",
+  "width": 941,
+  "height": 1672,
+  "aspectRatio": "9:16",
+  "heroId": null,
+  "artStyle": "hd-illustration",
+  "recommendedOverlayOpacity": 0.05,
+  "manifestUrl": "/api/backgrounds/mist-temple-portrait/1.0.0",
+  "image": {
+    "url": "/api/backgrounds/mist-temple-portrait/1.0.0/image.png",
+    "bytes": 2433458,
+    "sha256": "ba064d3fd5149a7cf0639e5c4e57e235a7f7dc4c206e117c0074bcad338728a8",
+    "contentType": "image/png"
+  },
+  "thumbnail": {
+    "url": "/api/backgrounds/mist-temple-portrait/1.0.0/thumb.webp",
+    "bytes": 26088,
+    "sha256": "74dab8ab8b70c41e5a99a04708a85ef4887e4939f0f85e01e05e0a02dbd1f39c",
+    "contentType": "image/webp"
+  },
+  "previewUrl": "/backgrounds",
+  "downloadUrl": "/api/backgrounds/mist-temple-portrait/1.0.0/image.png"
+}

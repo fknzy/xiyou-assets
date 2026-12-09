@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-starfall-omen",
+  "name": "星陨预兆",
+  "version": "1.0.0",
+  "category": "星辰·延迟范围输出",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "自动选取5格内覆盖敌人最多的圆心，固定预警1.2秒，陨星坠落时对半径1.5格内的敌人造成180%攻击力伤害，中心半径0.6格内额外70%（共250%）。以实际落点结算，敌人可移动闪避，友方不受影响。落地后冷却14秒。",
+  "rules": {
+    "type": "delayedStarfall",
+    "castRange": 5,
+    "radius": 1.5,
+    "innerRadius": 0.6,
+    "telegraph": 1.2,
+    "damageMultiplier": 1.8,
+    "innerBonus": 0.7,
+    "cooldown": 14,
+    "cooldownStarts": "onImpact",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "targeting": "maximumEnemyCoverage",
+    "fixedImpactCenter": true,
+    "allowDodge": true,
+    "excludeAllies": true
+  },
+  "presentation": {
+    "cast": "augment-starfall-omen-cast",
+    "warning": "augment-starfall-omen-warning",
+    "meteor": "augment-starfall-omen-meteor",
+    "impact": "augment-starfall-omen-impact",
+    "core": "augment-starfall-omen-core",
+    "crater": "augment-starfall-omen-crater"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-starfall-omen-cast",
+      "file": "augment-starfall-omen-cast.png",
+      "bytes": 413776,
+      "sha256": "a99cb3eb353992796919de3c4fd486b5c5decf72f5a254d2feeacef0d4680bea",
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/effects/augment-starfall-omen-cast.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 14,
+      "fps": 30,
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-starfall-omen-warning",
+      "file": "augment-starfall-omen-warning.png",
+      "bytes": 1473646,
+      "sha256": "bd5342384b8f7bbd82bb3f40833a1be54d9a2ccd38ca26449f0f9d68496d2b0a",
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/effects/augment-starfall-omen-warning.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 5,
+      "frames": 36,
+      "fps": 30,
+      "duration": 1.2,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.31,
+        "height": 3.31
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-starfall-omen-meteor",
+      "file": "augment-starfall-omen-meteor.png",
+      "bytes": 269737,
+      "sha256": "ccac32f993b9ff93715d1b5d534a87658d464eaac0e305c0d6ded38d57acf7b6",
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/effects/augment-starfall-omen-meteor.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 32,
+      "duration": 0.5,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.65,
+        "height": 1.65
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-starfall-omen-impact",
+      "file": "augment-starfall-omen-impact.png",
+      "bytes": 749567,
+      "sha256": "24a137c167c553d7d7a819b3d47b4377ae7e8a19ae0ca18498fbb1bc8844df07",
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/effects/augment-starfall-omen-impact.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 5,
+      "frames": 18,
+      "fps": 36,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.35,
+        "height": 3.35
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-starfall-omen-core",
+      "file": "augment-starfall-omen-core.png",
+      "bytes": 327311,
+      "sha256": "bf59fc2afe40ea0c256782c0ccef5333b90bb2ca952008feae80362105f40b53",
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/effects/augment-starfall-omen-core.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 36,
+      "duration": 0.3333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-starfall-omen-crater",
+      "file": "augment-starfall-omen-crater.png",
+      "bytes": 861945,
+      "sha256": "78f9be31ba55ceeb710cd2eba7d3b16012979377fbd028d4b6d032a48a165b52",
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/effects/augment-starfall-omen-crater.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 20,
+      "duration": 1.2,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.2,
+        "height": 3.2
+      },
+      "layer": "ground"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-starfall-omen-cast",
+      "file": "augment-starfall-omen-cast.mp3",
+      "bytes": 4797,
+      "sha256": "176652cd92268bedf87b60c484de1cbf922e03c32c91790444c8b49131c044d2",
+      "event": "cast",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.34,
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/sounds/augment-starfall-omen-cast.mp3"
+    },
+    {
+      "id": "augment-starfall-omen-warning",
+      "file": "augment-starfall-omen-warning.mp3",
+      "bytes": 15165,
+      "sha256": "539f3813421551fe813f915895e234ae0310c4179cec4bda99151a329c4d7e3b",
+      "event": "warning",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 1.2,
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/sounds/augment-starfall-omen-warning.mp3"
+    },
+    {
+      "id": "augment-starfall-omen-meteor",
+      "file": "augment-starfall-omen-meteor.mp3",
+      "bytes": 4797,
+      "sha256": "b70fdeadb4c9c20922496cfe839936d9d734b4d1384bc7a3eabd47946fe51732",
+      "event": "meteor",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.36,
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/sounds/augment-starfall-omen-meteor.mp3"
+    },
+    {
+      "id": "augment-starfall-omen-impact",
+      "file": "augment-starfall-omen-impact.mp3",
+      "bytes": 8685,
+      "sha256": "aab450cb43b7eb280c9df3c89d5896a0449e5fab6ad2612fc9f2a6a4781160c4",
+      "event": "impact",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.65,
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/sounds/augment-starfall-omen-impact.mp3"
+    },
+    {
+      "id": "augment-starfall-omen-core",
+      "file": "augment-starfall-omen-core.mp3",
+      "bytes": 4365,
+      "sha256": "e7ffa8b682768284b019feb1840e16c483775d05f3b8928fb322e735c1d7a511",
+      "event": "core",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.3,
+      "url": "/api/reinforcements/augment-starfall-omen/1.0.0/sounds/augment-starfall-omen-core.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-starfall-omen/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-starfall-omen/1.0.0/download",
+  "previewUrl": "/reinforcements/starfall-omen",
+  "implementationUrl": "/api/reinforcements/augment-starfall-omen/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "ff5ee06ebf26b7955e3b146d0c745ea3f6c84f6b40c7cf65b8e6a0b314bb325e",
+    "url": "/api/reinforcements/augment-starfall-omen/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

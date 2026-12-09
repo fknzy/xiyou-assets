@@ -1,0 +1,1 @@
+巡天靴 1.0.0：主帅基础移速×1.08；完整巡阵成功后3秒额外移速×1.25（合计×1.35），重叠刷新不叠层。宿主真实完成循环才发送 onCycleCompleted({ownerId,team,source:'board',copy:false,successful:true,cycleId,time})；唯一cycleId。同一ID不再触发；tick使用单调模拟秒；modifiers提供最终移动速度乘数；drainEvents供客户端播放, dispose清除。

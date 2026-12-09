@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "id": "silver-horn",
+  "name": "银角大王",
+  "version": "0.1.3",
+  "status": "prototype",
+  "modelId": "silver-horn",
+  "modelVersion": "1.0.0",
+  "role": "辅助",
+  "materials": [
+    "银",
+    "角",
+    "大",
+    "王"
+  ],
+  "summonThreshold": 18,
+  "stats": {
+    "hp": 735,
+    "armor": 13,
+    "attack": 43,
+    "interval": 1.045,
+    "range": 3.4,
+    "speed": 1.4,
+    "maxEnergy": 100,
+    "energyPerAttack": 25
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "projectile": {
+        "effect": "silver-bolt",
+        "speed": 8,
+        "visualOnly": true,
+        "attach": "target"
+      }
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "golden_rope",
+      "name": "幌金缚",
+      "type": "active",
+      "description": "3.5格内最近3名敌人，各自减移速50%、攻速25%，持续2.6秒，可净化，刷新不叠加。每次普攻回复25能量。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "nearbyEnemy",
+        "radius": 3.5,
+        "limit": 3,
+        "sort": [
+          "distanceAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "golden_rope",
+            "duration": 2.6,
+            "moveSpeedPct": -0.5,
+            "attackSpeedPct": -0.25,
+            "stacking": "refresh",
+            "dispellable": true
+          }
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "rope-cast",
+            "attach": "caster"
+          },
+          {
+            "event": "status_active",
+            "status": "golden_rope",
+            "effect": "rope-bind",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "expired_or_cleansed"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-golden-rope-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-golden-rope-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "star_guard",
+      "name": "七星护佑",
+      "type": "passive",
+      "description": "每3次普攻，为4格内生命比例最低的至多2名友军（含自身）各施加其最大生命6.5%的临时护盾，持续4秒，刷新不叠加。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 3
+      },
+      "selector": {
+        "type": "nearbyAlly",
+        "radius": 4,
+        "limit": 2,
+        "includeSelf": true,
+        "sort": [
+          "hpRatioAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "apply_temporary_shield",
+          "target": "selected",
+          "duration": 4,
+          "maxHpRatioCap": 0.75,
+          "stacking": "maxRefresh",
+          "consumeBeforePermanent": true,
+          "maxHpRatio": 0.065
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "temporaryShield",
+            "effect": "star-ward",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "absorbed_or_expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-star-guard-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "rope-bind",
+      "file": "rope-bind.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.86
+      },
+      "worldSize": {
+        "width": 0.85,
+        "height": 1
+      },
+      "sha256": "3dd59c504c9a601b3abc7d72171b0b627e850b2cff2fb169124496fccaf17515"
+    },
+    {
+      "id": "star-ward",
+      "file": "star-ward.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92
+      },
+      "worldSize": {
+        "width": 0.95,
+        "height": 1.2
+      },
+      "sha256": "d19f7f140813582976fe2907aff9bb840438663203707d3562b53529c9775ae1"
+    },
+    {
+      "id": "rope-cast",
+      "file": "rope-cast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.4,
+      "fps": 30.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.73
+      },
+      "worldSize": {
+        "width": 1.4,
+        "height": 1.4
+      },
+      "sha256": "595f0f12ac27505e8c2101ba696d19a0ca4f0e7a70ecdb35abda930cfe5b5ad4"
+    },
+    {
+      "id": "silver-bolt",
+      "file": "silver-bolt.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.8,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.65,
+        "height": 0.32
+      },
+      "sha256": "04b6e5dd9f32b565983c1a19f4a736f67fa1dbe2919c2288ffeb555564a6b57b"
+    }
+  ],
+  "preview": {
+    "engine": "silver_rope_v1",
+    "gameplayNote": "新增玩法原型，非游戏原技能。最近敌人排序、护盾包含自身为原型补充规则。独立绳缚与护盾可复用；敌方假人基础移速1.4，普攻间隔1秒。"
+  },
+  "sourceStatus": "draft",
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "silver-horn",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/silver-horn/1.0.0",
+    "downloadUrl": "/api/audio/heroes/silver-horn/1.0.0/download",
+    "sha256": "49567f2d3a70578fe47bf2fc54f1b811a264f84a6593d41a91476bbd5932a443"
+  }
+}

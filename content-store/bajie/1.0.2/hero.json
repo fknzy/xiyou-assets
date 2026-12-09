@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "id": "bajie",
+  "name": "猪八戒",
+  "version": "1.0.2",
+  "status": "prototype",
+  "modelId": "bajie",
+  "modelVersion": "1.0.0",
+  "role": "肉盾",
+  "materials": [
+    "猪",
+    "八",
+    "戒"
+  ],
+  "summonThreshold": 36,
+  "stats": {
+    "hp": 930,
+    "armor": 44,
+    "attack": 42,
+    "interval": 1.25,
+    "range": 1.5,
+    "speed": 1.3,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "rake-swipe",
+          "attach": "caster",
+          "orient": "target"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "taunt",
+      "name": "倒打一耙",
+      "type": "active",
+      "description": "满能量向目标方向横扫前方长3.5宽3.6格，最多4敌受120%攻击伤害并被嘲讽3.5秒、攻速降低20%；首领仅受伤害。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "frontRect",
+        "range": "stats.range",
+        "length": 3.5,
+        "width": 3.6,
+        "limit": 4,
+        "sort": [
+          "distanceToCasterAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 1.2
+        },
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "requiresAlive": true,
+          "excludeBoss": true,
+          "status": {
+            "id": "taunt",
+            "duration": 3.5,
+            "forceTarget": "caster",
+            "stacking": "refresh",
+            "attackSpeedPct": -0.2
+          }
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "rake-sweep",
+            "attach": "caster",
+            "orient": "target"
+          },
+          {
+            "event": "status_active",
+            "status": "taunt",
+            "effect": "taunt-mark",
+            "attach": "eachTarget",
+            "offsetWorld": {
+              "y": -0.82
+            },
+            "loop": true,
+            "stop": "expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-taunt-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-taunt-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "thickHide",
+      "name": "厚皮",
+      "type": "passive",
+      "description": "承受第3次普攻后触发4秒35%普攻减伤，触发那一次不减免，生效期间不累计。",
+      "trigger": {
+        "event": "received_basic_attack",
+        "every": 3,
+        "countWhileActive": false,
+        "applyAfterDamage": true
+      },
+      "selector": {
+        "type": "self"
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "caster",
+          "status": {
+            "id": "thickHide",
+            "duration": 4,
+            "reduction": 0.35,
+            "damageKind": "basic",
+            "stacking": "refresh"
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "thickHide",
+            "effect": "thick-hide",
+            "attach": "caster",
+            "loop": true,
+            "stop": "expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-thick-hide-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "rake-swipe",
+      "file": "rake-swipe.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.3,
+      "fps": 40.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "sha256": "cc18ba92c966d560f237af427909125d2f0b2f7e0f65aa4c06b875f504dfa7e6"
+    },
+    {
+      "id": "rake-sweep",
+      "file": "rake-sweep.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.45,
+      "fps": 26.666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.55,
+        "height": 3
+      },
+      "sha256": "8075b6fb0c6b25daadc279bff93a8ce39dce8591c6021fd74ce69620c1ab22c4"
+    },
+    {
+      "id": "taunt-mark",
+      "file": "taunt-mark.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.9,
+      "fps": 13.333333333333332,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.55,
+        "height": 0.55
+      },
+      "sha256": "0946da147c375f7bf66142353040f2b4bc6b547bb2d685f28605015c6f4355e9"
+    },
+    {
+      "id": "thick-hide",
+      "file": "thick-hide.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.9,
+      "fps": 13.333333333333332,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92
+      },
+      "worldSize": {
+        "width": 1.1,
+        "height": 1.3
+      },
+      "sha256": "69f2e5178e7a6f686b48f4659e135a8126b6763f7864e7578eea2fd3ec6060b0"
+    }
+  ],
+  "preview": {
+    "engine": "rake_taunt_v1",
+    "gameplayNote": "嘲讽标记动态附着每名敌人；训练场可测试敌方选择普攻目标，并可直接模拟普攻和技能受击来验证厚皮数值。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "bajie",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/bajie/1.0.0",
+    "downloadUrl": "/api/audio/heroes/bajie/1.0.0/download",
+    "sha256": "914efb0d98a82cc7a768d645b482db7d3d196a13e78c8a8f2c880f0ea579c721"
+  }
+}

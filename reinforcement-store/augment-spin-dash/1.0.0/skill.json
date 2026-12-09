@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-spin-dash",
+  "name": "旋影破阵",
+  "version": "1.0.0",
+  "category": "突进",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "锁定5格内攻击距离最长的敌人，旋转突进0.65秒至其身旁。路径内各敌人只受一次60%攻击力伤害；落地直径2.4格回旋斩造成90%攻击力伤害，并自身减伤25%持续2秒。结束后14秒冷却，受冷却缩减影响。",
+  "rules": {
+    "type": "sweptDash",
+    "selection": "highestAttackRangeEnemy",
+    "castRange": 5,
+    "dashDuration": 0.65,
+    "pathRadius": 0.58,
+    "landingRadius": 1.2,
+    "landingGap": 0.65,
+    "pathDamageMultiplier": 0.6,
+    "landingDamageMultiplier": 0.9,
+    "buffDuration": 2,
+    "damageReduction": 0.25,
+    "cooldown": 14,
+    "cooldownStarts": "onCompletion",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "hitEachPathTargetOnce": true
+  },
+  "presentation": {
+    "takeoff": "augment-spin-dash-takeoff",
+    "spin": "augment-spin-dash-spin",
+    "trail": "augment-spin-dash-trail",
+    "pathHit": "augment-spin-dash-hit",
+    "landing": "augment-spin-dash-land",
+    "guard": "augment-spin-dash-guard",
+    "actorRotationTurns": 2
+  },
+  "visualEffects": [
+    {
+      "id": "augment-spin-dash-takeoff",
+      "file": "augment-spin-dash-takeoff.png",
+      "bytes": 391380,
+      "sha256": "062d7e4142275b6fb30d65837b5e908711878b8e0c65f80fd8179397ff2f37dc",
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/effects/augment-spin-dash-takeoff.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 10,
+      "fps": 30,
+      "duration": 0.3333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.8,
+        "height": 1.8
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-spin-dash-spin",
+      "file": "augment-spin-dash-spin.png",
+      "bytes": 1396167,
+      "sha256": "2ce4b66203599c69cb258f88af59b64951bd556bd0b28ba3bcafefa731f6a9ee",
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/effects/augment-spin-dash-spin.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 48,
+      "duration": 0.5,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.85,
+        "height": 1.85
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-spin-dash-trail",
+      "file": "augment-spin-dash-trail.png",
+      "bytes": 323773,
+      "sha256": "d8a2863e0bd76d92ea8351c020016c7d93d01c6a8dba171208639786269dda3e",
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/effects/augment-spin-dash-trail.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.3,
+        "height": 0.85
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-spin-dash-hit",
+      "file": "augment-spin-dash-hit.png",
+      "bytes": 160919,
+      "sha256": "2c0c14418c1e38beb965c3230ee05bec514e23ea6052ced771e07b7ec2c7deac",
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/effects/augment-spin-dash-hit.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 10,
+      "fps": 30,
+      "duration": 0.3333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.4,
+        "height": 1.4
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-spin-dash-land",
+      "file": "augment-spin-dash-land.png",
+      "bytes": 850058,
+      "sha256": "cf297f7fd1c90ae13099c3f672f568f76a8d3e8276b5bf39e354a9d11b036074",
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/effects/augment-spin-dash-land.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 5,
+      "frames": 20,
+      "fps": 30,
+      "duration": 0.6666666666666666,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.6,
+        "height": 2.6
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-spin-dash-guard",
+      "file": "augment-spin-dash-guard.png",
+      "bytes": 695270,
+      "sha256": "7c3d3a4d3c2747bea7e55754c68e0c6f69ebeb87923206a2ca0ed7805c62ec28",
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/effects/augment-spin-dash-guard.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-spin-dash-takeoff",
+      "file": "augment-spin-dash-takeoff.mp3",
+      "bytes": 4365,
+      "sha256": "4d8de2c44fba54bef600145eeed1c774347c535db4706cd5fd9a7ef5ef3f0e71",
+      "event": "takeoff",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.3,
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/sounds/augment-spin-dash-takeoff.mp3"
+    },
+    {
+      "id": "augment-spin-dash-dash",
+      "file": "augment-spin-dash-dash.mp3",
+      "bytes": 8685,
+      "sha256": "f445700ff73bdbffe6c316b15374f3ff03ffb7fa9bb130f71588c922f81af85c",
+      "event": "dash",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.65,
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/sounds/augment-spin-dash-dash.mp3"
+    },
+    {
+      "id": "augment-spin-dash-hit",
+      "file": "augment-spin-dash-hit.mp3",
+      "bytes": 3501,
+      "sha256": "47a562414b3c570e25754569a500680164902540d8219cd9010c546e428462ed",
+      "event": "hit",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.24,
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/sounds/augment-spin-dash-hit.mp3"
+    },
+    {
+      "id": "augment-spin-dash-land",
+      "file": "augment-spin-dash-land.mp3",
+      "bytes": 9117,
+      "sha256": "72bffc2068606b253df87bbc702acacf9a2bfe4b6657d9f04ba2c06558561004",
+      "event": "land",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.72,
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/sounds/augment-spin-dash-land.mp3"
+    },
+    {
+      "id": "augment-spin-dash-guard",
+      "file": "augment-spin-dash-guard.mp3",
+      "bytes": 6525,
+      "sha256": "127fb85098a9bb628327d61aa057a845494261c6157a52642576616543f2a701",
+      "event": "guard",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.48,
+      "url": "/api/reinforcements/augment-spin-dash/1.0.0/sounds/augment-spin-dash-guard.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-spin-dash/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-spin-dash/1.0.0/download",
+  "previewUrl": "/reinforcements/spin-dash",
+  "implementationUrl": "/api/reinforcements/augment-spin-dash/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "a90d6005f32bc2a066b7d87a3db7faefaf4b93f67a1c496ef75b33eb86c3fe17",
+    "url": "/api/reinforcements/augment-spin-dash/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

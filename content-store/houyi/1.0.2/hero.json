@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "id": "houyi",
+  "name": "后羿",
+  "version": "1.0.2",
+  "status": "prototype",
+  "modelId": "houyi",
+  "modelVersion": "1.0.0",
+  "role": "射手",
+  "materials": [
+    "后",
+    "羿"
+  ],
+  "summonThreshold": 36,
+  "stats": {
+    "hp": 580,
+    "armor": 8,
+    "attack": 41,
+    "interval": 1.05,
+    "range": 4.4,
+    "speed": 1.48,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "projectile": {
+        "effect": "bow-arrow",
+        "speed": 10,
+        "visualOnly": true,
+        "attach": "target"
+      }
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "sunshot",
+      "name": "射日",
+      "type": "active",
+      "description": "射程内攻击最高的敌人受到220%攻击伤害，无视30%护甲。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "highestAttackEnemy",
+        "range": "stats.range",
+        "sort": [
+          "attackDesc",
+          "distanceAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 2.2,
+          "armorPierce": 0.3
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "projectile": {
+          "effect": "sun-arrow",
+          "speed": 11,
+          "visualOnly": true,
+          "attach": "target"
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "sun-charge",
+            "attach": "caster"
+          },
+          {
+            "event": "onVisualImpact",
+            "effect": "sun-impact",
+            "attach": "target"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-sunshot-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-sunshot-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "piercingArrow",
+      "name": "逐日",
+      "type": "passive",
+      "description": "每4次普攻，穿透主目标之后，沿自身发射方向总长8格、宽0.8格的首个敌人受到55%攻击伤害。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 4
+      },
+      "selector": {
+        "type": "lineAfterPrimary",
+        "length": 8,
+        "width": 0.8,
+        "limit": 1,
+        "afterTarget": true,
+        "sort": [
+          "projectionAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 0.55
+        }
+      ],
+      "presentation": {
+        "projectile": {
+          "effect": "sun-arrow",
+          "speed": 11,
+          "visualOnly": true,
+          "attach": "target",
+          "origin": "primary"
+        },
+        "events": [
+          {
+            "event": "onVisualImpact",
+            "effect": "sun-impact",
+            "attach": "target"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-piercing-arrow-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "bow-arrow",
+      "file": "bow-arrow.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.92,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.68,
+        "height": 0.27
+      },
+      "sha256": "dd7276ce19dff311b3d9e104d7e2b491ee9db3cc615bc99e443d96f2f1deaaad"
+    },
+    {
+      "id": "sun-arrow",
+      "file": "sun-arrow.png",
+      "frameWidth": 80,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.92,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1,
+        "height": 0.42
+      },
+      "sha256": "7753c6d847824c1eab493b059db856ad8e4e3f073edcdd198199a3e2b3f3ffb5"
+    },
+    {
+      "id": "sun-charge",
+      "file": "sun-charge.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.15,
+        "height": 1.15
+      },
+      "sha256": "e45d90101892bf091956100c75a4f6c9c2fa08a8762732830c1a91eb527765b4"
+    },
+    {
+      "id": "sun-impact",
+      "file": "sun-impact.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.45,
+      "fps": 26.666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "sha256": "5811e13b7778228effee19e1f18d7dafb9d7d40989632e5785ace116e8e04bf3"
+    }
+  ],
+  "preview": {
+    "engine": "sun_archer_v1",
+    "gameplayNote": "沿用原核心的即时伤害结算，箭矢为独立可移动表现；逐日只选择主目标身后首个符合直线判定的敌人，射程不截断穿透段。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "houyi",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/houyi/1.0.0",
+    "downloadUrl": "/api/audio/heroes/houyi/1.0.0/download",
+    "sha256": "45846d256e35ed1b31b539637f7db032b083f5361ea8c5330a46a53efbbdb550"
+  }
+}

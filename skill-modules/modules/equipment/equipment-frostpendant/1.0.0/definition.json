@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-frostpendant",
+  "name": "霜锋佩",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "技能·攻速",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "attackFlat": 12
+  },
+  "description": "攻击+12。主动技能成功完成后4秒攻速+25个百分点，触发即开始8秒冷却；零消耗技能可触发，失败、取消、重复ID不计。",
+  "skill": {
+    "id": "frostpendant-skill",
+    "name": "霜锋",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-frostpendant"
+    },
+    "rules": {
+      "duration": 4,
+      "cooldown": 8,
+      "attackSpeedBonus": 0.25
+    }
+  },
+  "icon": {
+    "id": "equipment-frostpendant-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-frostpendant/1.0.0/icons/icon.png",
+    "bytes": 22553,
+    "sha256": "1b6ea2b5bec022af255bc634eab459a962179adc0dff77fb9fbbc5413513d5e1",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-frostpendant-pulse",
+      "file": "equipment-frostpendant-pulse.png",
+      "url": "/api/equipment/equipment-frostpendant/1.0.0/effects/equipment-frostpendant-pulse.png",
+      "bytes": 217226,
+      "sha256": "41dc52ec46d728e87686a8b8ec6cc17bc9908252f890405fb9b1b79a4bb1af61",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-frostpendant-aura",
+      "file": "equipment-frostpendant-aura.png",
+      "url": "/api/equipment/equipment-frostpendant/1.0.0/effects/equipment-frostpendant-aura.png",
+      "bytes": 711427,
+      "sha256": "2c13b3a1ba27ec15decc13e4de6349b898f921b69393c8ebea20090485e25b82",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-frostpendant-gain",
+      "file": "equipment-frostpendant-gain.mp3",
+      "url": "/api/equipment/equipment-frostpendant/1.0.0/sounds/equipment-frostpendant-gain.mp3",
+      "bytes": 3933,
+      "sha256": "31032c38fbfefb6f6e70602a6a74c6796b5233279a5e8623d01e55a1245a731e",
+      "contentType": "audio/mpeg",
+      "event": "gain",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.6
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/equipment/equipment-frostpendant/1.0.0/implementation",
+    "bytes": 1492,
+    "sha256": "6e7d63087b6aa02b2f330b8bffa390cfe1afc56e44b2f5129210a9a2e1766da7",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-frostpendant/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-frostpendant/1.0.0/download",
+  "previewUrl": "/equipment/frostpendant"
+}

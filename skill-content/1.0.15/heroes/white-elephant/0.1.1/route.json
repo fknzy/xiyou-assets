@@ -1,0 +1,44 @@
+{
+  "heroId": "white-elephant",
+  "name": "白象精",
+  "version": "0.1.1",
+  "manifestUrl": "/api/content/heroes/white-elephant/0.1.1",
+  "definitionSha256": "2a07268656cc89ac82721d7afde7c8973de75e9432123b9722327fbefb1f0b2a",
+  "mode": "script",
+  "skills": [
+    {
+      "id": "trunk_pull",
+      "name": "象鼻牵阵",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-white-elephant",
+        "entrypoint": "trunk_pull",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-white-elephant/0.1.1/manifest",
+        "moduleVersion": "0.1.1",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-white-elephant/0.1.1/download",
+          "sha256": "620d40d22f00c2c76306a24c09a5f4690ec38d4c10a2642ea42ccf44e69b804e",
+          "bytes": 6994,
+          "contentType": "application/zip"
+        }
+      }
+    },
+    {
+      "id": "heavy_stomp",
+      "name": "重踏",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-white-elephant",
+        "entrypoint": "heavy_stomp",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-white-elephant/0.1.1/manifest",
+        "moduleVersion": "0.1.1",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-white-elephant/0.1.1/download",
+          "sha256": "620d40d22f00c2c76306a24c09a5f4690ec38d4c10a2642ea42ccf44e69b804e",
+          "bytes": 6994,
+          "contentType": "application/zip"
+        }
+      }
+    }
+  ]
+}

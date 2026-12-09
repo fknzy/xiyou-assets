@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-soulpendant",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-soulpendant/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "79664030898f7de3d05b3c2e210715f10d11b0d97e5202e95fcbe39a96a460be",
+      "bytes": 6470
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "3c826fe6b4f7f1323619a82cfed450b4bf0ecc0c6d51aab27ae3e0edefa0b622",
+      "bytes": 2647
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "7d15dc45e32dc38578d46d7b69c5751be6df0c005b43a3fe314f5be5cc10780b",
+      "bytes": 234
+    }
+  ]
+}

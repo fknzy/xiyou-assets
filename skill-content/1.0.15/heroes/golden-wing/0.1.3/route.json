@@ -1,0 +1,51 @@
+{
+  "heroId": "golden-wing",
+  "name": "金翅大鹏",
+  "version": "0.1.3",
+  "manifestUrl": "/api/content/heroes/golden-wing/0.1.3",
+  "definitionSha256": "3f5ceceeb2dff2dd2bb36c25aae1797a1d72b6535240ae4f21e24d4b136436a1",
+  "mode": "hybrid",
+  "skills": [
+    {
+      "id": "dive",
+      "name": "扶摇直下",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-golden-wing",
+        "entrypoint": "dive",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-golden-wing/0.1.3/manifest",
+        "moduleVersion": "0.1.3",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-golden-wing/0.1.3/download",
+          "sha256": "eb3c63634c478c722201461df77831ed1c65931c2e415cdae9e121a60236fb57",
+          "bytes": 7221,
+          "contentType": "application/zip"
+        }
+      }
+    },
+    {
+      "id": "afterimage",
+      "name": "掠影",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-golden-wing",
+        "entrypoint": "afterimage",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-golden-wing/0.1.3/manifest",
+        "moduleVersion": "0.1.3",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-golden-wing/0.1.3/download",
+          "sha256": "eb3c63634c478c722201461df77831ed1c65931c2e415cdae9e121a60236fb57",
+          "bytes": 7221,
+          "contentType": "application/zip"
+        }
+      }
+    },
+    {
+      "id": "soaring_start",
+      "name": "振翅聚气",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

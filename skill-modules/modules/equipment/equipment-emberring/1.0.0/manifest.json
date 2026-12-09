@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-emberring",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-emberring/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "5f6ed504402522df6dd0f63da09cdd01d0da51c772061c43aaae5d967e7c9171",
+      "bytes": 7277
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "f860b8a1d30cfc468270d142de3a3059d48638f30302a04c496e38e18a589fa6",
+      "bytes": 3886
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "77d72b2420949be29318127e4c0667d2b3f584ac70d41015cd1d62cbc466e70e",
+      "bytes": 230
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-emberring/1.0.0/download",
+    "sha256": "7b08e13fa005395a19e0465fbaff023cc4f3778889841419fa89de735349e086",
+    "bytes": 4558,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-emberring/1.0.0/manifest"
+}

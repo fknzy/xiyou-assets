@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-earth-bulwark",
+  "name": "磐岩反震",
+  "version": "1.0.0",
+  "category": "防御反击",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "自身获得20%最大生命值岩甲护盾，持续5秒。破盾或到期时，若实际吸收伤害大于0，则半径1.8格内敌人受到50%自身攻击力+40%已吸收伤害（吸收值加成最多100%攻击力）并减速35%持续2秒。死亡取消，结束后15秒冷却。",
+  "rules": {
+    "type": "absorptionRebound",
+    "duration": 5,
+    "shieldMaxHpRatio": 0.2,
+    "radius": 1.8,
+    "baseDamageMultiplier": 0.5,
+    "absorbedDamageMultiplier": 0.4,
+    "absorbedBonusCapAttackMultiplier": 1,
+    "slow": 0.35,
+    "slowDuration": 2,
+    "cooldown": 15,
+    "cooldownStarts": "onShieldEnd",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "requiresPositiveAbsorption": true,
+    "deathCancels": true,
+    "absorbPostMitigation": true
+  },
+  "presentation": {
+    "cast": "augment-earth-bulwark-cast",
+    "armor": "augment-earth-bulwark-armor",
+    "impact": "augment-earth-bulwark-impact",
+    "shatter": "augment-earth-bulwark-shatter",
+    "quake": "augment-earth-bulwark-quake",
+    "slow": "augment-earth-bulwark-slow"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-earth-bulwark-cast",
+      "file": "augment-earth-bulwark-cast.png",
+      "bytes": 669551,
+      "sha256": "41c4794ddc74b439587c397f863e52111e4427e0b0ae364050e2b1b5b1674021",
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/effects/augment-earth-bulwark-cast.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.0,
+        "height": 2.0
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-earth-bulwark-armor",
+      "file": "augment-earth-bulwark-armor.png",
+      "bytes": 812638,
+      "sha256": "c3e42273e474e11e0a92fae7c687fdc4ee88098136e77fc832d41483c06abbbe",
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/effects/augment-earth-bulwark-armor.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.87,
+        "height": 1.87
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-earth-bulwark-impact",
+      "file": "augment-earth-bulwark-impact.png",
+      "bytes": 362815,
+      "sha256": "aa5c2fb004ba62a68f22df14542bdaefef0dcaa6d687ae12b45359261660d578",
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/effects/augment-earth-bulwark-impact.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.2,
+        "height": 1.2
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-earth-bulwark-shatter",
+      "file": "augment-earth-bulwark-shatter.png",
+      "bytes": 626181,
+      "sha256": "3c5c6622b00f794bc43fb966b49f2aaf4251deda53f9d7262d41b48699609f5e",
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/effects/augment-earth-bulwark-shatter.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 5,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.4,
+        "height": 2.4
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-earth-bulwark-quake",
+      "file": "augment-earth-bulwark-quake.png",
+      "bytes": 1424476,
+      "sha256": "b40c469ebdc2f1ceb237944e80f41fa8f5ba451cf4de8ecb33356ac0553818af",
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/effects/augment-earth-bulwark-quake.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 30,
+      "duration": 0.8,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 4.2,
+        "height": 4.2
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-earth-bulwark-slow",
+      "file": "augment-earth-bulwark-slow.png",
+      "bytes": 522476,
+      "sha256": "345b15a5895d2e1353c3f10df8506547cb12c12c3a29df4d4b17b70fd404011f",
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/effects/augment-earth-bulwark-slow.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.85,
+        "height": 0.85
+      },
+      "layer": "ground"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-earth-bulwark-cast",
+      "file": "augment-earth-bulwark-cast.mp3",
+      "bytes": 7389,
+      "sha256": "a67aca01af77f590ee7a32816b94315debe8f460f9fe7445fa9c84492566c89c",
+      "event": "cast",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.55,
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/sounds/augment-earth-bulwark-cast.mp3"
+    },
+    {
+      "id": "augment-earth-bulwark-absorb",
+      "file": "augment-earth-bulwark-absorb.mp3",
+      "bytes": 3069,
+      "sha256": "29c2c1f43789f986de4888417e203a7106421fcc0a8efe58c4d5396f3f3067a8",
+      "event": "absorb",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.21,
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/sounds/augment-earth-bulwark-absorb.mp3"
+    },
+    {
+      "id": "augment-earth-bulwark-shatter",
+      "file": "augment-earth-bulwark-shatter.mp3",
+      "bytes": 5661,
+      "sha256": "8b9f318a97964ed12766437efaafdf0353293473b026d22576e9795f12c35875",
+      "event": "shatter",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.43,
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/sounds/augment-earth-bulwark-shatter.mp3"
+    },
+    {
+      "id": "augment-earth-bulwark-quake",
+      "file": "augment-earth-bulwark-quake.mp3",
+      "bytes": 10413,
+      "sha256": "cb84211a96ebfcecb4066a1449c5410669c1c2acc66d0574c12ba4197865e53b",
+      "event": "quake",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.8,
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/sounds/augment-earth-bulwark-quake.mp3"
+    },
+    {
+      "id": "augment-earth-bulwark-expire",
+      "file": "augment-earth-bulwark-expire.mp3",
+      "bytes": 4797,
+      "sha256": "67b3d90e49c4d1490088747709bb5efd2e75f90cc6081ef0d148e623f392e32f",
+      "event": "expire",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.35,
+      "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/sounds/augment-earth-bulwark-expire.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-earth-bulwark/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-earth-bulwark/1.0.0/download",
+  "previewUrl": "/reinforcements/earth-bulwark",
+  "implementationUrl": "/api/reinforcements/augment-earth-bulwark/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "f8fcdae1d881f9f0a6eb2de35751d136072290df01f60e42133c6b9f88190e26",
+    "url": "/api/reinforcements/augment-earth-bulwark/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

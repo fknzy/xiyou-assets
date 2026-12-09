@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "coreVersion": "1.0.0",
+  "hostProtocolVersion": "1.4.0",
+  "entrypoint": "index.mjs",
+  "types": "index.d.ts",
+  "download": {
+    "url": "/api/core-sdk/1.0.0/download",
+    "sha256": "a9f110c8b1528978b9b15430b0a14983c25f6c7bac2e5a1efd8a182bb9b84bbc",
+    "bytes": 11133,
+    "contentType": "application/zip"
+  },
+  "docsUrl": "/api/core-sdk/1.0.0/docs",
+  "files": [
+    {
+      "path": "runtime.mjs",
+      "sha256": "1f642cc7932eba5342863bc10ec7da72cb2720fdc169f8c7a31437a4e6e6e897",
+      "bytes": 17478
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "54eafa5fb98e3c5e4cb69110da69eb45ee36898e1532cc5c706b0f1cebae4545",
+      "bytes": 3068
+    },
+    {
+      "path": "index.d.ts",
+      "sha256": "7374dd16f3e978fdeddb6d93d6c7b1e9501a782820e5687706510f72ae78407b",
+      "bytes": 7029
+    },
+    {
+      "path": "CODEX接入.md",
+      "sha256": "d8a07983d95acc9361526d601f8ce370485113576bb4af14732c84d556179cf8",
+      "bytes": 2807
+    },
+    {
+      "path": "README.md",
+      "sha256": "4d83c4e8c516a5a300e2f067f9a351fc448d53ddd676212863e341d9b1ff50ed",
+      "bytes": 79
+    }
+  ],
+  "bundledContent": false
+}

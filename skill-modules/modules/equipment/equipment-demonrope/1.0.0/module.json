@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-demonrope",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-demonrope/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "0073bc52158882d388103bae94b9e5db0d84afb48db1b9ebb23022bab62ffb04",
+      "bytes": 5970
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "fc7d591686b35c1eab5513e550e8f5b4854ec56c967cffeb592a7631773cf742",
+      "bytes": 2820
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "c62c1ae36ac20410dcfd802a49eadc6620dfa1d713a5efc8cff82e6445619b2f",
+      "bytes": 230
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "formation-echo",
+  "key": "连阵回响",
+  "name": "连阵回响",
+  "description": "每第 4 次激活独立基础战斗字，本次额外充能 1 点并重置计数。",
+  "version": "1.0.0",
+  "hostContractVersion": "1",
+  "type": "script",
+  "scriptPackage": {
+    "url": "/api/augment-effects/formation-echo/1.0.0/download",
+    "sha256": "fafe65e46b74124a54368c605cf26e781716e7aa0c8695622231e04bff4b65ae",
+    "bytes": 1889,
+    "contentType": "application/zip",
+    "entry": "effect.mjs",
+    "export": "scripts"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "heroId": "green-bull",
+  "name": "青牛精",
+  "version": "0.1.1",
+  "manifestUrl": "/api/content/heroes/green-bull/0.1.1",
+  "definitionSha256": "66abcf0581276fb99b8cedf12335a8eb66b5dcbd243537d0965947863634f294",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "diamond_ring",
+      "name": "金刚收兵",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "iron_bull",
+      "name": "铁牛护体",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

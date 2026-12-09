@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-time-rewind",
+  "name": "时砂逆流",
+  "version": "1.0.0",
+  "category": "回溯辅助",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "只锁定4格内生命比例最低且低于65%的友方英雄（含自己），记录位置与当前生命。3秒后回到记录位置，恢复期间净损失生命的60%，上限为最大生命25%。死亡无法回溯，原位被占用寻找附近合法位置。结束后18秒冷却。",
+  "rules": {
+    "type": "allyHeroRewind",
+    "target": "lowestHpRatioAlliedHero",
+    "heroOnly": true,
+    "includeSelf": true,
+    "excludeSummonedUnits": true,
+    "range": 4,
+    "healthThreshold": 0.65,
+    "delay": 3,
+    "restoreFraction": 0.6,
+    "restoreMaxHpCap": 0.25,
+    "searchRadius": 1.5,
+    "cooldown": 18,
+    "cooldownStarts": "onResolution",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "revive": false
+  },
+  "presentation": {
+    "hourglass": "augment-time-rewind-hourglass",
+    "anchor": "augment-time-rewind-anchor",
+    "historyTrail": "augment-time-rewind-trail",
+    "departure": "augment-time-rewind-departure",
+    "arrival": "augment-time-rewind-arrival",
+    "heal": "augment-time-rewind-heal",
+    "cancel": "augment-time-rewind-cancel",
+    "reverseHistory": true
+  },
+  "visualEffects": [
+    {
+      "id": "augment-time-rewind-hourglass",
+      "file": "augment-time-rewind-hourglass.png",
+      "bytes": 975873,
+      "sha256": "415055c9b0bb8236caeee61260f747a98a5d23c5683230fbe968fbea995022f2",
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/effects/augment-time-rewind-hourglass.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 16,
+      "duration": 3.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.05,
+        "height": 1.05
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-time-rewind-anchor",
+      "file": "augment-time-rewind-anchor.png",
+      "bytes": 769096,
+      "sha256": "ceffff71601281247dcb89d20e1728378b0bc43e67828b7b367bab3677da23c4",
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/effects/augment-time-rewind-anchor.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.72,
+        "height": 1.72
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-time-rewind-trail",
+      "file": "augment-time-rewind-trail.png",
+      "bytes": 236501,
+      "sha256": "cce72b3cee191d4b619375df6b2563b5d8f9888ee91eb46e883041ab71831f64",
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/effects/augment-time-rewind-trail.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.55,
+        "height": 0.72
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-time-rewind-departure",
+      "file": "augment-time-rewind-departure.png",
+      "bytes": 479560,
+      "sha256": "716af2e40a2f3c19ca02a0e5ba7708ed26ce0d1eb31b319ac33004bb72566f95",
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/effects/augment-time-rewind-departure.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.65,
+        "height": 1.65
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-time-rewind-arrival",
+      "file": "augment-time-rewind-arrival.png",
+      "bytes": 521886,
+      "sha256": "017445fd98fef833c6646bdfb92504f4b260dab1fd743da3a8628f179ecc53a3",
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/effects/augment-time-rewind-arrival.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.8,
+        "height": 1.8
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-time-rewind-heal",
+      "file": "augment-time-rewind-heal.png",
+      "bytes": 288112,
+      "sha256": "d23e1b5a55c86c58a92d287746d1889b196c71b7a7277597d9f09b7163ec36fe",
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/effects/augment-time-rewind-heal.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 24,
+      "duration": 0.6666666666666666,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.65,
+        "height": 1.65
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-time-rewind-cancel",
+      "file": "augment-time-rewind-cancel.png",
+      "bytes": 162504,
+      "sha256": "5c8cc369c127291c396955ee1cfba7de7d20d416c336b520cb30948565640248",
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/effects/augment-time-rewind-cancel.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 24,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-time-rewind-mark",
+      "file": "augment-time-rewind-mark.mp3",
+      "bytes": 8685,
+      "sha256": "a2451692cb312a370002b88a5da811f58305322f340baf34020f0c7eb3516104",
+      "event": "mark",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.65,
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/sounds/augment-time-rewind-mark.mp3"
+    },
+    {
+      "id": "augment-time-rewind-ticking",
+      "file": "augment-time-rewind-ticking.mp3",
+      "bytes": 36765,
+      "sha256": "e7bc7da6386310759541ef77879178bf876a172c8725d38456ef924ff677e7fb",
+      "event": "ticking",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 3,
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/sounds/augment-time-rewind-ticking.mp3"
+    },
+    {
+      "id": "augment-time-rewind-rewind",
+      "file": "augment-time-rewind-rewind.mp3",
+      "bytes": 8685,
+      "sha256": "f300963d00c7991e3a9e8016fac014f2e8f284d2a8f94866542f04cc2cc1c7ee",
+      "event": "rewind",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.65,
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/sounds/augment-time-rewind-rewind.mp3"
+    },
+    {
+      "id": "augment-time-rewind-heal",
+      "file": "augment-time-rewind-heal.mp3",
+      "bytes": 9549,
+      "sha256": "35df4fa691febd2619be668acadd7cd627b9e0c6dfcd728ebe84d117ccee36e2",
+      "event": "heal",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.75,
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/sounds/augment-time-rewind-heal.mp3"
+    },
+    {
+      "id": "augment-time-rewind-cancel",
+      "file": "augment-time-rewind-cancel.mp3",
+      "bytes": 6093,
+      "sha256": "49f25b01d5ddb79df78b2b902e1a76696fa2106ee5fac770fd916d16f4c74f27",
+      "event": "cancel",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.45,
+      "url": "/api/reinforcements/augment-time-rewind/1.0.0/sounds/augment-time-rewind-cancel.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-time-rewind/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-time-rewind/1.0.0/download",
+  "previewUrl": "/reinforcements/time-rewind",
+  "implementationUrl": "/api/reinforcements/augment-time-rewind/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "ba6fdf235dedd35e98b2af37f54bd37705d7983a07e0b7515d3451da95b2f076",
+    "url": "/api/reinforcements/augment-time-rewind/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-singularity",
+  "name": "万象归墟",
+  "version": "1.0.0",
+  "category": "引力",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "在敌人最密集处形成直径3格的引力场，场内敌人减速30%。每0.5秒向中心拉动0.2格并造成15%攻击伤害，持续5秒，共10次。妖王免疫拉动。结束后开始15秒冷却，受技能冷却属性影响。",
+  "rules": {
+    "type": "persistentArea",
+    "center": "densestEnemyArea",
+    "castRange": 5,
+    "diameter": 3,
+    "radius": 1.5,
+    "slowPct": 0.3,
+    "tickInterval": 0.5,
+    "pullDistance": 0.2,
+    "damageMultiplier": 0.15,
+    "duration": 5,
+    "cooldown": 15,
+    "cooldownStarts": "onExpiration",
+    "cooldownAffectedBySkillCooldown": true,
+    "bossImmuneToPull": true,
+    "energyCost": 0,
+    "affects": "allEnemiesInRadius"
+  },
+  "presentation": {
+    "open": "augment-singularity-open",
+    "groundLoop": "augment-singularity-orbit",
+    "pulse": "augment-singularity-pull",
+    "targetHit": "augment-singularity-impact",
+    "collapse": "augment-singularity-collapse",
+    "pulseCount": 10
+  },
+  "visualEffects": [
+    {
+      "id": "augment-singularity-open",
+      "file": "augment-singularity-open.png",
+      "bytes": 694074,
+      "sha256": "de3a9334e89ed94613c66ca314b1f11b7597778241d84ac8d5de023d3d58f796",
+      "url": "/api/reinforcements/augment-singularity/1.0.0/effects/augment-singularity-open.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 24,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.24,
+        "height": 3.24
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-singularity-orbit",
+      "file": "augment-singularity-orbit.png",
+      "bytes": 3062632,
+      "sha256": "808c0827d4405371b593613c707872ae71eaa120947d6a5f6f04b80d52279d51",
+      "url": "/api/reinforcements/augment-singularity/1.0.0/effects/augment-singularity-orbit.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 4,
+      "frames": 32,
+      "fps": 24,
+      "duration": 1.3333333333333333,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.24,
+        "height": 3.24
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-singularity-pull",
+      "file": "augment-singularity-pull.png",
+      "bytes": 214066,
+      "sha256": "b7ca388f09b12f325c6f9c3871312100e1bbbe1e505b75644a9ed25314b8d3c6",
+      "url": "/api/reinforcements/augment-singularity/1.0.0/effects/augment-singularity-pull.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 24,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.24,
+        "height": 3.24
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-singularity-impact",
+      "file": "augment-singularity-impact.png",
+      "bytes": 44983,
+      "sha256": "bb9c2a7d4c15e44d2b1f160602257ab2b5212dcd3c7a1afb13c09f592107ae69",
+      "url": "/api/reinforcements/augment-singularity/1.0.0/effects/augment-singularity-impact.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 2,
+      "frames": 8,
+      "fps": 24,
+      "duration": 0.3333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.8,
+        "height": 1.8
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-singularity-collapse",
+      "file": "augment-singularity-collapse.png",
+      "bytes": 464687,
+      "sha256": "cd703e60c39cfca82be6954baef0c87a806e703040b19eff0d3ab89aafe5a782",
+      "url": "/api/reinforcements/augment-singularity/1.0.0/effects/augment-singularity-collapse.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 24,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.24,
+        "height": 3.24
+      },
+      "layer": "ground"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-singularity-open",
+      "file": "augment-singularity-open.mp3",
+      "bytes": 8685,
+      "sha256": "0e5414ee134af692c3446a963b1e798f0d1154d2d86d3d8f3973e9c97bbf36d8",
+      "kind": "sfx",
+      "event": "open",
+      "format": "mp3",
+      "duration": 0.65,
+      "url": "/api/reinforcements/augment-singularity/1.0.0/sounds/augment-singularity-open.mp3"
+    },
+    {
+      "id": "augment-singularity-orbit",
+      "file": "augment-singularity-orbit.mp3",
+      "bytes": 60525,
+      "sha256": "90ddd56d0a6d5d4206086395b1b18393d8951512f200044c5a47a8429fce14ca",
+      "kind": "sfx",
+      "event": "orbit",
+      "format": "mp3",
+      "duration": 5,
+      "url": "/api/reinforcements/augment-singularity/1.0.0/sounds/augment-singularity-orbit.mp3"
+    },
+    {
+      "id": "augment-singularity-pull",
+      "file": "augment-singularity-pull.mp3",
+      "bytes": 5229,
+      "sha256": "1c0346571392fe6ba888185a1d82705dc6e8ec3b7fe8357cc40e2dfa3a03a722",
+      "kind": "sfx",
+      "event": "pull",
+      "format": "mp3",
+      "duration": 0.38,
+      "url": "/api/reinforcements/augment-singularity/1.0.0/sounds/augment-singularity-pull.mp3"
+    },
+    {
+      "id": "augment-singularity-impact",
+      "file": "augment-singularity-impact.mp3",
+      "bytes": 3069,
+      "sha256": "a9dcd07ab3c992514c7670fdfac9484ccae6bd10d3c77068c3fad1da6ddb3175",
+      "kind": "sfx",
+      "event": "impact",
+      "format": "mp3",
+      "duration": 0.21,
+      "url": "/api/reinforcements/augment-singularity/1.0.0/sounds/augment-singularity-impact.mp3"
+    },
+    {
+      "id": "augment-singularity-collapse",
+      "file": "augment-singularity-collapse.mp3",
+      "bytes": 9117,
+      "sha256": "5d899d3edb6de8602bb66f78fe920ca28133b8e43619bc5bc5e32b6551d9a018",
+      "kind": "sfx",
+      "event": "collapse",
+      "format": "mp3",
+      "duration": 0.7,
+      "url": "/api/reinforcements/augment-singularity/1.0.0/sounds/augment-singularity-collapse.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-singularity/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-singularity/1.0.0/download",
+  "previewUrl": "/reinforcements/singularity",
+  "implementationUrl": "/api/reinforcements/augment-singularity/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "c10f95cf7a1f0c8d75d594302d7e022e2d88de39464a85e47c025020a98a148b",
+    "url": "/api/reinforcements/augment-singularity/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

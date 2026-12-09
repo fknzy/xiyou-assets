@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "id": "green-bull",
+  "name": "青牛精",
+  "version": "0.1.1",
+  "status": "prototype",
+  "modelId": "green-bull",
+  "modelVersion": "1.0.0",
+  "role": "肉盾",
+  "materials": [
+    "青",
+    "牛",
+    "精"
+  ],
+  "summonThreshold": 12,
+  "stats": {
+    "hp": 925,
+    "armor": 44,
+    "attack": 42,
+    "interval": 1.25,
+    "range": 1.5,
+    "speed": 1.35,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "ring-hit",
+          "attach": "eachTarget"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "diamond_ring",
+      "name": "金刚收兵",
+      "type": "active",
+      "description": "自身获得18%最大生命护盾持续4秒；2.5格内最近3名敌人攻速降低25%持续3秒。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "nearbyEnemy",
+        "radius": 2.5,
+        "limit": 3,
+        "sort": [
+          "distanceAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "apply_temporary_shield",
+          "target": "self",
+          "maxHpRatio": 0.18,
+          "duration": 4,
+          "stacking": "maxRefresh"
+        },
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "ring_disarm",
+            "duration": 3,
+            "stacking": "refresh",
+            "attackSpeedPct": -0.25,
+            "dispellable": true
+          }
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "ring-cast",
+            "attach": "caster"
+          },
+          {
+            "event": "status_active",
+            "status": "temporaryShield",
+            "effect": "ring-guard",
+            "attach": "caster",
+            "loop": true,
+            "stop": "absorbed_or_expired"
+          },
+          {
+            "event": "status_active",
+            "status": "ring_disarm",
+            "effect": "ring-disarm",
+            "attach": "eachTarget",
+            "loop": true,
+            "stop": "expired_or_cleansed"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-diamond-ring-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-diamond-ring-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "iron_bull",
+      "name": "铁牛护体",
+      "type": "passive",
+      "description": "每承受5次普攻获得10%最大生命护盾，持续2秒。",
+      "trigger": {
+        "event": "damage_received",
+        "damageKind": "basic_attack",
+        "every": 5
+      },
+      "selector": {
+        "type": "self"
+      },
+      "effects": [
+        {
+          "op": "apply_temporary_shield",
+          "target": "self",
+          "maxHpRatio": 0.1,
+          "duration": 2,
+          "stacking": "maxRefresh"
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "status": "temporaryShield",
+            "effect": "ring-guard",
+            "attach": "caster",
+            "loop": true,
+            "stop": "absorbed_or_expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-iron-bull-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "ring-cast",
+      "file": "ring-cast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.45,
+      "fps": 26.666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.8,
+        "height": 1.8
+      },
+      "sha256": "ba0611cc2cdcb67e34ef83fc82d4c55c9393e08e17ae7165c7db0a629841f003"
+    },
+    {
+      "id": "ring-guard",
+      "file": "ring-guard.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "worldSize": {
+        "width": 1.2,
+        "height": 1.4
+      },
+      "sha256": "e724d1814c1684e1a4afda54e32ca1cccebe88c8fa38b65c5aee5fcbdb4dfcdb"
+    },
+    {
+      "id": "ring-disarm",
+      "file": "ring-disarm.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.7,
+      "fps": 17.142857142857142,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.8,
+        "height": 0.8
+      },
+      "sha256": "e7a47775e68c62dc6af493513e15c4a4ebf8539cccaaf0e90092f41f62418f80"
+    },
+    {
+      "id": "ring-hit",
+      "file": "ring-hit.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1,
+        "height": 1
+      },
+      "sha256": "80f2b82ca838e730820614de86ffda476ee57a9c7a2fc5bca888c143c467c45c"
+    }
+  ],
+  "preview": {
+    "engine": "diamond_ring_v1",
+    "gameplayNote": "主动盾与被动盾采用临时护盾刷新不叠加；选中青牛精后模拟受一次普攻，累计5次触发被动。"
+  },
+  "sourceStatus": "draft",
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "green-bull",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/green-bull/1.0.0",
+    "downloadUrl": "/api/audio/heroes/green-bull/1.0.0/download",
+    "sha256": "4ec0754519783d641b0c45a56dfccc7450c9dbd7c063d9bd88387127aa7915d1"
+  }
+}

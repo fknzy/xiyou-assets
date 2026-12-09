@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-moon-resonance",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-moon-resonance/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "4cc0e11e5c57af4d5d33fcfc1078a11486f712fd5c18379e944a49047c35a1eb",
+      "bytes": 2769
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "b727cf397275920a06ce233916ec70cb3559e881f4146d0e6e31c162405f3b86",
+      "bytes": 5464
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/reinforcement/augment-moon-resonance/1.0.0/download",
+    "sha256": "5bbc87b65275c3bf2d9fcf4b464c4fbdbc693e3068e06812bf14b3593d8104f6",
+    "bytes": 8737,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/reinforcement/augment-moon-resonance/1.0.0/manifest"
+}

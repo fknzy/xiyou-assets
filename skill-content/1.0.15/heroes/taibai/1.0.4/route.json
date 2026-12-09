@@ -1,0 +1,24 @@
+{
+  "heroId": "taibai",
+  "name": "太白金星",
+  "version": "1.0.4",
+  "manifestUrl": "/api/content/heroes/taibai/1.0.4",
+  "definitionSha256": "35918d45f40fb33a200c58ab91b8affd1b057c47902c0cef38281bfe396f0a8d",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "starlightWard",
+      "name": "金星照护",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "rescueCharm",
+      "name": "护身符",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

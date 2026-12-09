@@ -1,0 +1,292 @@
+{
+  "wukong": {
+    "id": "wukong",
+    "name": "孙悟空",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/wukong/1.0.0",
+    "downloadUrl": "/api/audio/heroes/wukong/1.0.0/download",
+    "sha256": "c275cf0cf9f77679fd37ec2ae3aa7e38bce5116da0ed9df461ec54fc69e57151",
+    "bytes": 27249
+  },
+  "bailong": {
+    "id": "bailong",
+    "name": "小白龙",
+    "version": "1.0.0",
+    "tracks": 9,
+    "manifestUrl": "/api/audio/heroes/bailong/1.0.0",
+    "downloadUrl": "/api/audio/heroes/bailong/1.0.0/download",
+    "sha256": "5b8b3b56a20e5d6712825ab9038d6445186be5b9840b2a8a0ab23050ada71d60",
+    "bytes": 33651
+  },
+  "tangseng": {
+    "id": "tangseng",
+    "name": "唐僧",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/tangseng/1.0.0",
+    "downloadUrl": "/api/audio/heroes/tangseng/1.0.0/download",
+    "sha256": "d40aa9eaf4131c3c4d106852266d32e4a5ac19df40729a1d2856b37387270d29",
+    "bytes": 30371
+  },
+  "change": {
+    "id": "change",
+    "name": "嫦娥",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/change/1.0.0",
+    "downloadUrl": "/api/audio/heroes/change/1.0.0/download",
+    "sha256": "89ce8104896481424fcee344cb538d18bcbed7d5506ebe88b7e022acd155d6d3",
+    "bytes": 30812
+  },
+  "guanyin": {
+    "id": "guanyin",
+    "name": "观世音",
+    "version": "1.0.0",
+    "tracks": 9,
+    "manifestUrl": "/api/audio/heroes/guanyin/1.0.0",
+    "downloadUrl": "/api/audio/heroes/guanyin/1.0.0/download",
+    "sha256": "dc230b4a7773a7437b2c372be786d345828d0486b8d0bed65dc5b78f648c6ee3",
+    "bytes": 30300
+  },
+  "wujing": {
+    "id": "wujing",
+    "name": "沙悟净",
+    "version": "1.0.0",
+    "tracks": 9,
+    "manifestUrl": "/api/audio/heroes/wujing/1.0.0",
+    "downloadUrl": "/api/audio/heroes/wujing/1.0.0/download",
+    "sha256": "2eb06af3f5906f8abfe488dc260e012c811eafdd301fa9e893844ea46d40367b",
+    "bytes": 32247
+  },
+  "nezha": {
+    "id": "nezha",
+    "name": "哪吒",
+    "version": "1.0.0",
+    "tracks": 9,
+    "manifestUrl": "/api/audio/heroes/nezha/1.0.0",
+    "downloadUrl": "/api/audio/heroes/nezha/1.0.0/download",
+    "sha256": "c701cd327a6a9eeb4fdfac56e55dc649538913b79c8d7ebd7cb811a3515ce455",
+    "bytes": 29284
+  },
+  "houyi": {
+    "id": "houyi",
+    "name": "后羿",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/houyi/1.0.0",
+    "downloadUrl": "/api/audio/heroes/houyi/1.0.0/download",
+    "sha256": "45846d256e35ed1b31b539637f7db032b083f5361ea8c5330a46a53efbbdb550",
+    "bytes": 26615
+  },
+  "red-boy": {
+    "id": "red-boy",
+    "name": "红孩儿",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/red-boy/1.0.0",
+    "downloadUrl": "/api/audio/heroes/red-boy/1.0.0/download",
+    "sha256": "532f9d5664b1d930ab10fc93d3a874de66cca418f4a402873eed11245a64095a",
+    "bytes": 26112
+  },
+  "iron-fan": {
+    "id": "iron-fan",
+    "name": "铁扇公主",
+    "version": "1.0.0",
+    "tracks": 9,
+    "manifestUrl": "/api/audio/heroes/iron-fan/1.0.0",
+    "downloadUrl": "/api/audio/heroes/iron-fan/1.0.0/download",
+    "sha256": "ee826339e762070041500c202ef105f9f75b88095ff93fd4f25651266c3a354f",
+    "bytes": 29465
+  },
+  "scorpion": {
+    "id": "scorpion",
+    "name": "蝎子精",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/scorpion/1.0.0",
+    "downloadUrl": "/api/audio/heroes/scorpion/1.0.0/download",
+    "sha256": "259e636cfb6a7a0e8cd90feb588e213fa222da4efe3ea302fd7da69914988d96",
+    "bytes": 26037
+  },
+  "yangjian": {
+    "id": "yangjian",
+    "name": "杨戬",
+    "version": "1.0.0",
+    "tracks": 9,
+    "manifestUrl": "/api/audio/heroes/yangjian/1.0.0",
+    "downloadUrl": "/api/audio/heroes/yangjian/1.0.0/download",
+    "sha256": "dde3863c491e434f9e23dfd5ee4dfc1fb5af3e33941183cfaf1dc1f245ee7100",
+    "bytes": 30958
+  },
+  "bajie": {
+    "id": "bajie",
+    "name": "猪八戒",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/bajie/1.0.0",
+    "downloadUrl": "/api/audio/heroes/bajie/1.0.0/download",
+    "sha256": "914efb0d98a82cc7a768d645b482db7d3d196a13e78c8a8f2c880f0ea579c721",
+    "bytes": 29317
+  },
+  "taibai": {
+    "id": "taibai",
+    "name": "太白金星",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/taibai/1.0.0",
+    "downloadUrl": "/api/audio/heroes/taibai/1.0.0/download",
+    "sha256": "9cda87f29f81d92fc824bba120eb01682e55f39ba7914e86d19dd91bb7fded75",
+    "bytes": 31707
+  },
+  "white-bone": {
+    "id": "white-bone",
+    "name": "白骨精",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/white-bone/1.0.0",
+    "downloadUrl": "/api/audio/heroes/white-bone/1.0.0/download",
+    "sha256": "ded37a0c07f9aeef9a20e8130cd84f828e2cac3168fdfceac123228120b95ee1",
+    "bytes": 29058
+  },
+  "zhenyuan": {
+    "id": "zhenyuan",
+    "name": "镇元子",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/zhenyuan/1.0.0",
+    "downloadUrl": "/api/audio/heroes/zhenyuan/1.0.0/download",
+    "sha256": "5645d97e492f06d8a5b4e5d885234b9dd29d8adc905f4e5b81d963cfd94ec520",
+    "bytes": 27012
+  },
+  "bull-king": {
+    "id": "bull-king",
+    "name": "牛魔王",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/bull-king/1.0.0",
+    "downloadUrl": "/api/audio/heroes/bull-king/1.0.0/download",
+    "sha256": "afa8589e36a4e65f9c5f494534fe78d3e14b5cd4d858d3d51c06452bc74d8142",
+    "bytes": 29700
+  },
+  "gold-horn": {
+    "id": "gold-horn",
+    "name": "金角大王",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/gold-horn/1.0.0",
+    "downloadUrl": "/api/audio/heroes/gold-horn/1.0.0/download",
+    "sha256": "5167f5bc41f3a970c5683bd82371b7b1acbe16360ca4baa19de9ae806f9e8390",
+    "bytes": 29219
+  },
+  "silver-horn": {
+    "id": "silver-horn",
+    "name": "银角大王",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/silver-horn/1.0.0",
+    "downloadUrl": "/api/audio/heroes/silver-horn/1.0.0/download",
+    "sha256": "49567f2d3a70578fe47bf2fc54f1b811a264f84a6593d41a91476bbd5932a443",
+    "bytes": 26754
+  },
+  "yellow-wind": {
+    "id": "yellow-wind",
+    "name": "黄风怪",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/yellow-wind/1.0.0",
+    "downloadUrl": "/api/audio/heroes/yellow-wind/1.0.0/download",
+    "sha256": "b71971e646c27b31b9acd5b0c3cada09bb8316732cec1ebbe40be9558296f8bb",
+    "bytes": 25946
+  },
+  "spider": {
+    "id": "spider",
+    "name": "蜘蛛精",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/spider/1.0.0",
+    "downloadUrl": "/api/audio/heroes/spider/1.0.0/download",
+    "sha256": "cdc17dbbae3c2af92ab9db350ac74feeac925b7d5d60f46cb258ab2663c0b3a5",
+    "bytes": 25746
+  },
+  "six-ear": {
+    "id": "six-ear",
+    "name": "六耳猕猴",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/six-ear/1.0.0",
+    "downloadUrl": "/api/audio/heroes/six-ear/1.0.0/download",
+    "sha256": "470818557790a8464e1334aa5355b8876572791328d4c8890b3fee9448e270ec",
+    "bytes": 26961
+  },
+  "green-bull": {
+    "id": "green-bull",
+    "name": "青牛精",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/green-bull/1.0.0",
+    "downloadUrl": "/api/audio/heroes/green-bull/1.0.0/download",
+    "sha256": "4ec0754519783d641b0c45a56dfccc7450c9dbd7c063d9bd88387127aa7915d1",
+    "bytes": 27796
+  },
+  "yellow-brow": {
+    "id": "yellow-brow",
+    "name": "黄眉大王",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/yellow-brow/1.0.0",
+    "downloadUrl": "/api/audio/heroes/yellow-brow/1.0.0/download",
+    "sha256": "36bd88202f362220247abb25db4315dce18a0fe22b6fd58a2be9810e02585fb0",
+    "bytes": 30414
+  },
+  "golden-wing": {
+    "id": "golden-wing",
+    "name": "金翅大鹏",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/golden-wing/1.0.0",
+    "downloadUrl": "/api/audio/heroes/golden-wing/1.0.0/download",
+    "sha256": "24ff088e6f29a4dfa5b90ff9956f033ed8c8a3982d400afbb53aaba7d5e5ab98",
+    "bytes": 25820
+  },
+  "azure-lion": {
+    "id": "azure-lion",
+    "name": "青狮精",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/azure-lion/1.0.0",
+    "downloadUrl": "/api/audio/heroes/azure-lion/1.0.0/download",
+    "sha256": "c3a4e3de777ad35bd6dc0b5a7d0ee19f60437a6e25a50e4ffcc4579b11122c58",
+    "bytes": 28856
+  },
+  "white-elephant": {
+    "id": "white-elephant",
+    "name": "白象精",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/white-elephant/1.0.0",
+    "downloadUrl": "/api/audio/heroes/white-elephant/1.0.0/download",
+    "sha256": "04ad9d392686254c07f36a28ce52a4d0d4917ae393cab97a50d3ea6d27768656",
+    "bytes": 27670
+  },
+  "nine-spirit": {
+    "id": "nine-spirit",
+    "name": "九灵元圣",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/nine-spirit/1.0.0",
+    "downloadUrl": "/api/audio/heroes/nine-spirit/1.0.0/download",
+    "sha256": "e56a0441f196ce5bc6810a7eead151e63ae82800f2c22bb07a84e0111d0d70e9",
+    "bytes": 30896
+  },
+  "hundred-eyes": {
+    "id": "hundred-eyes",
+    "name": "百眼魔君",
+    "version": "1.0.0",
+    "tracks": 8,
+    "manifestUrl": "/api/audio/heroes/hundred-eyes/1.0.0",
+    "downloadUrl": "/api/audio/heroes/hundred-eyes/1.0.0/download",
+    "sha256": "b660cc06127e17731abe51b0a7791a2d25bb6a22a4d343bd08baa171e5d3b674",
+    "bytes": 27895
+  }
+}

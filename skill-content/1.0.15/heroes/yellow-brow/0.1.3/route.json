@@ -1,0 +1,44 @@
+{
+  "heroId": "yellow-brow",
+  "name": "黄眉大王",
+  "version": "0.1.3",
+  "manifestUrl": "/api/content/heroes/yellow-brow/0.1.3",
+  "definitionSha256": "536bdde3dc9dc1b4500f68c9064e73b27dea329df1c8e72118ee5f8a2f25223a",
+  "mode": "script",
+  "skills": [
+    {
+      "id": "gold_seal",
+      "name": "金铙封阵",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-yellow-brow",
+        "entrypoint": "gold_seal",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-yellow-brow/0.1.3/manifest",
+        "moduleVersion": "0.1.3",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-yellow-brow/0.1.3/download",
+          "sha256": "d7acdd14918a27937737c38dab97aec7eaa0bbc93b7a6b177766c3f333c9d407",
+          "bytes": 6933,
+          "contentType": "application/zip"
+        }
+      }
+    },
+    {
+      "id": "demon_chant",
+      "name": "佛音扰心",
+      "execution": {
+        "mode": "script",
+        "moduleId": "hero-yellow-brow",
+        "entrypoint": "demon_chant",
+        "moduleManifestUrl": "/api/skill-content/modules/hero/hero-yellow-brow/0.1.3/manifest",
+        "moduleVersion": "0.1.3",
+        "package": {
+          "url": "/api/skill-content/modules/hero/hero-yellow-brow/0.1.3/download",
+          "sha256": "d7acdd14918a27937737c38dab97aec7eaa0bbc93b7a6b177766c3f333c9d407",
+          "bytes": 6933,
+          "contentType": "application/zip"
+        }
+      }
+    }
+  ]
+}

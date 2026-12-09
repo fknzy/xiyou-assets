@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-turtleshield",
+  "name": "玄武盾",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "防御·周期挡击",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "maxHpFlat": 200,
+    "armorFlat": 20
+  },
+  "description": "生命值+200、护甲+20。每8秒首次受到的正数防御后伤害减少50%，挡击后立即进入冷却；在护盾扣减之前结算，不影响转移伤害。",
+  "skill": {
+    "id": "turtleshield-guard",
+    "name": "玄武守御",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-turtleshield"
+    },
+    "rules": {
+      "damageReduction": 0.5,
+      "cooldown": 8,
+      "cooldownStarts": "onPositiveDamageReduction",
+      "damagePhase": "postDefenseBeforeShields",
+      "transferredDamageExcluded": true,
+      "zeroDamageExcluded": true,
+      "oncePerPacket": true,
+      "energyCost": 0
+    }
+  },
+  "icon": {
+    "id": "equipment-turtleshield-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-turtleshield/1.0.0/icons/icon.png",
+    "bytes": 24327,
+    "sha256": "22d8881d93f2f516220c800a850be5d684b03b419ec3bbe3d1c98d95534e3833",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-turtleshield-shell",
+      "file": "equipment-turtleshield-shell.png",
+      "url": "/api/equipment/equipment-turtleshield/1.0.0/effects/equipment-turtleshield-shell.png",
+      "bytes": 570933,
+      "sha256": "5baf5d1624c4fc2da53aa801a52776f4b951533d728bf014e60207d5525e3910",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.75,
+        "height": 1.75
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-turtleshield-ward",
+      "file": "equipment-turtleshield-ward.png",
+      "url": "/api/equipment/equipment-turtleshield/1.0.0/effects/equipment-turtleshield-ward.png",
+      "bytes": 586515,
+      "sha256": "b801a06c18615a1d034a6c7d18f5284cab0e99cda259304da6e1535a73f27c84",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.75,
+        "height": 1.75
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-turtleshield-ripple",
+      "file": "equipment-turtleshield-ripple.png",
+      "url": "/api/equipment/equipment-turtleshield/1.0.0/effects/equipment-turtleshield-ripple.png",
+      "bytes": 433979,
+      "sha256": "39581518ce1136a83160a71c3724836be0e31fa2227ac9f6bce57bedfc02ca4e",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 18,
+      "fps": 30,
+      "duration": 0.6,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.5,
+        "height": 2.5
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "equipment-turtleshield-renew",
+      "file": "equipment-turtleshield-renew.png",
+      "url": "/api/equipment/equipment-turtleshield/1.0.0/effects/equipment-turtleshield-renew.png",
+      "bytes": 463240,
+      "sha256": "6930f59d03cd32685ad7f0cd7345c00d979e4ba2b172fb153dac0157af7a680d",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 15,
+      "fps": 30,
+      "duration": 0.5,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.35,
+        "height": 1.35
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-turtleshield-block",
+      "file": "equipment-turtleshield-block.mp3",
+      "url": "/api/equipment/equipment-turtleshield/1.0.0/sounds/equipment-turtleshield-block.mp3",
+      "bytes": 6525,
+      "sha256": "9c61217b3e57182ed2cfd71762c1c50e1bf26b9e70cec64d3deb88c50c668a8d",
+      "contentType": "audio/mpeg",
+      "event": "block",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.5
+    },
+    {
+      "id": "equipment-turtleshield-ready",
+      "file": "equipment-turtleshield-ready.mp3",
+      "url": "/api/equipment/equipment-turtleshield/1.0.0/sounds/equipment-turtleshield-ready.mp3",
+      "bytes": 6525,
+      "sha256": "e53c93b576cfa2f9a772e32fd76eda9f72460a835acc9de7fde35f2f2f38861f",
+      "contentType": "audio/mpeg",
+      "event": "ready",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.5
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-turtleshield/1.0.0/implementation",
+    "bytes": 2061,
+    "sha256": "d54e42e54d3dd40fd4f9708985338a953e9a18a3ea4af749178d247fc1b9890d",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-turtleshield/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-turtleshield/1.0.0/download",
+  "previewUrl": "/equipment/turtleshield"
+}

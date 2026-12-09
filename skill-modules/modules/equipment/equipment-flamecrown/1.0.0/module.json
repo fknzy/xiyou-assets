@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-flamecrown",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-flamecrown/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "4b36cef274a1d7cd7715ec57d27c0e19ba2e89fa75c8996ad8d952e082d85c49",
+      "bytes": 8002
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "e4e88064fcbff8d9cf15963efcdd530524f1ff1018af7e18debaaeb07f35d857",
+      "bytes": 2601
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "22cb428a52d47c5048fbf0a04ffe9e7bbef66e8679f2088a94b5c83a977884b2",
+      "bytes": 232
+    }
+  ]
+}

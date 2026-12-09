@@ -1,0 +1,24 @@
+{
+  "heroId": "bajie",
+  "name": "猪八戒",
+  "version": "1.0.2",
+  "manifestUrl": "/api/content/heroes/bajie/1.0.2",
+  "definitionSha256": "4f6ebeb8eddd4eef8756f5e589187a28a0c1fb906d090f1e20bb1f5d94c0e80d",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "taunt",
+      "name": "倒打一耙",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "thickHide",
+      "name": "厚皮",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

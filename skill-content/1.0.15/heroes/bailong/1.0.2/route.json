@@ -1,0 +1,31 @@
+{
+  "heroId": "bailong",
+  "name": "小白龙",
+  "version": "1.0.2",
+  "manifestUrl": "/api/content/heroes/bailong/1.0.2",
+  "definitionSha256": "59d97a2d0982d8f737412abee8ea463a37eaa06f865bfafb3d53d0dfbf38ffe1",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "freeze",
+      "name": "寒潭龙息",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "slow",
+      "name": "凝霜",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "chill",
+      "name": "寒鳞",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

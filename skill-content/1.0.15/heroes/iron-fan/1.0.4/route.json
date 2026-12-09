@@ -1,0 +1,31 @@
+{
+  "heroId": "iron-fan",
+  "name": "铁扇公主",
+  "version": "1.0.4",
+  "manifestUrl": "/api/content/heroes/iron-fan/1.0.4",
+  "definitionSha256": "c45c3ca4fdeb7888c9a2899cd312c09d0e37cc00a22bba3b888cc8b83453347e",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "wind",
+      "name": "芭蕉罡风",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "bolt",
+      "name": "追风刃",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "inspire",
+      "name": "顺风",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

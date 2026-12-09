@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-star-mirror",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-star-mirror/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "7cafc1ecc3fcf07abba9ba702ca70e75ed92704556aa8f5a7655f43006b75329",
+      "bytes": 2492
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "7845fb1d4b07ed3248b014a1a8ba05661d8eee3fe7810a37786b394abe86902a",
+      "bytes": 5669
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ]
+}

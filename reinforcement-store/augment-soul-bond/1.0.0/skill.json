@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-soul-bond",
+  "name": "双生契约",
+  "version": "1.0.0",
+  "category": "团队守护",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "锁定4格内血量比例最低的其他友方英雄，缔结6秒契约。双方承受的已结算伤害30%转移给对方，不额外制造伤害、不递归、不重复减伤。任一死亡或相距大于5格断开，结束后冷却16秒。",
+  "rules": {
+    "type": "bilateralDamageShare",
+    "selectRadius": 4,
+    "breakRadius": 5,
+    "duration": 6,
+    "share": 0.3,
+    "cooldown": 16,
+    "cooldownStarts": "onBondEnd",
+    "cooldownAffectedBySkillCooldown": true,
+    "energyCost": 0,
+    "targetPriority": "lowestHpRatio",
+    "excludeSelf": true,
+    "heroOnly": true,
+    "damageStage": "postMitigationPreHP",
+    "ignoreTransferredDamage": true,
+    "transferBypassesMitigation": true,
+    "transferTriggersOnHit": false
+  },
+  "presentation": {
+    "cast": "augment-soul-bond-cast",
+    "seal": "augment-soul-bond-seal",
+    "tether": "augment-soul-bond-tether",
+    "transfer": "augment-soul-bond-transfer",
+    "impact": "augment-soul-bond-impact",
+    "snap": "augment-soul-bond-snap",
+    "close": "augment-soul-bond-close"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-soul-bond-cast",
+      "file": "augment-soul-bond-cast.png",
+      "bytes": 639422,
+      "sha256": "c48233a6b0acf736cafd2684ac58f56461177955ecdd47b9d84d5be215154543",
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/effects/augment-soul-bond-cast.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.0,
+        "height": 2.0
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-soul-bond-seal",
+      "file": "augment-soul-bond-seal.png",
+      "bytes": 1144610,
+      "sha256": "0d234ab8bff8aca3bf895c15f81003c856bdc0a0639cfc649ebde61a229d584a",
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/effects/augment-soul-bond-seal.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.38,
+        "height": 1.38
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-soul-bond-tether",
+      "file": "augment-soul-bond-tether.png",
+      "bytes": 884327,
+      "sha256": "c6be8d7212170d28580043fabd05996b86a9bfdca397c518a9dc701b6be28d94",
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/effects/augment-soul-bond-tether.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1,
+        "height": 0.43
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-soul-bond-transfer",
+      "file": "augment-soul-bond-transfer.png",
+      "bytes": 234300,
+      "sha256": "d997262682017f165f718e773cf1f17bb6594c8d81526a94151ff59feddeac30",
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/effects/augment-soul-bond-transfer.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 32,
+      "duration": 0.5,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1,
+        "height": 0.56
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-soul-bond-impact",
+      "file": "augment-soul-bond-impact.png",
+      "bytes": 274528,
+      "sha256": "cf95da58f130ad4770516f271de2c75254a5db601b0fb4fc47416f6416f1d0a6",
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/effects/augment-soul-bond-impact.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 32,
+      "duration": 0.375,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.2,
+        "height": 1.2
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-soul-bond-snap",
+      "file": "augment-soul-bond-snap.png",
+      "bytes": 459522,
+      "sha256": "a9d3e974f56caea1957d9eb0c0c26a696370747ecde1b12025e77c4e2aac2a3b",
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/effects/augment-soul-bond-snap.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-soul-bond-close",
+      "file": "augment-soul-bond-close.png",
+      "bytes": 282524,
+      "sha256": "5a61ef4b2c0caf4117b6a3da9041288bb322f2f5dea20c66d1a24d6b45182a4c",
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/effects/augment-soul-bond-close.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 14,
+      "fps": 30,
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "ground"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-soul-bond-cast",
+      "file": "augment-soul-bond-cast.mp3",
+      "bytes": 8253,
+      "sha256": "5c89cbe7ad2835de7cd2245f8faae72429a436b69ecc8c135fdff9aa5eb9e11c",
+      "event": "cast",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.62,
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/sounds/augment-soul-bond-cast.mp3"
+    },
+    {
+      "id": "augment-soul-bond-transfer",
+      "file": "augment-soul-bond-transfer.mp3",
+      "bytes": 4797,
+      "sha256": "215c9155070b497f97f37ea777a7490aff3f21534d543bed9a459dbc7ce98be7",
+      "event": "transfer",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.34,
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/sounds/augment-soul-bond-transfer.mp3"
+    },
+    {
+      "id": "augment-soul-bond-impact",
+      "file": "augment-soul-bond-impact.mp3",
+      "bytes": 3501,
+      "sha256": "c5d77e100a2e8b75164157da373c69432d2caf96eee10aede94ea4973c670c71",
+      "event": "impact",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.22,
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/sounds/augment-soul-bond-impact.mp3"
+    },
+    {
+      "id": "augment-soul-bond-snap",
+      "file": "augment-soul-bond-snap.mp3",
+      "bytes": 6093,
+      "sha256": "19b23f40e6c4a92c47f0ea15e0c441cd6332a6c087feab7766d522fd68767464",
+      "event": "snap",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.46,
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/sounds/augment-soul-bond-snap.mp3"
+    },
+    {
+      "id": "augment-soul-bond-close",
+      "file": "augment-soul-bond-close.mp3",
+      "bytes": 6957,
+      "sha256": "1930b30b5e65442890af40bdaf535102331ed38ef0dc496c6c350ce81af823ba",
+      "event": "close",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.52,
+      "url": "/api/reinforcements/augment-soul-bond/1.0.0/sounds/augment-soul-bond-close.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-soul-bond/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-soul-bond/1.0.0/download",
+  "previewUrl": "/reinforcements/soul-bond",
+  "implementationUrl": "/api/reinforcements/augment-soul-bond/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "68884fd9555b88694258c45dba8caa15b3dfb2eaea5007c12703d77ef63f7a58",
+    "url": "/api/reinforcements/augment-soul-bond/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

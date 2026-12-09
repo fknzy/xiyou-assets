@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "commander-soulflag",
+  "name": "招魂幡",
+  "version": "1.0.0",
+  "type": "commander-equipment",
+  "category": "召唤强化",
+  "status": "ready",
+  "uniquePerOwner": true,
+  "stats": {
+    "summonMaxHpBonus": 0.1
+  },
+  "description": "召唤单位生命值+10%。累计8个正常棋盘召唤后，第9次额外生成同一单位，复制体拥有原单位70%最大生命与攻击，复制体不计算进度；若复制落位失败保留充能。",
+  "skill": {
+    "id": "soulflag-duplicate",
+    "name": "双生招魂",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "commander-soulflag",
+      "protocolVersion": "1.0.0"
+    },
+    "rules": {
+      "chargeCount": 8,
+      "copyHpMultiplier": 0.7,
+      "copyAttackMultiplier": 0.7,
+      "source": "board",
+      "skipCopies": true,
+      "retainChargeOnBlocked": true
+    }
+  },
+  "icon": {
+    "id": "soulflag-icon",
+    "file": "icon.png",
+    "url": "/api/commander-equipment/commander-soulflag/1.0.0/icons/icon.png",
+    "bytes": 10226,
+    "sha256": "5de684c0650f4b8f09256f91736941d9c0b7a8fb75a99ecd4742509f36fc7e25",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "soulflag-ready",
+      "file": "soulflag-ready.png",
+      "url": "/api/commander-equipment/commander-soulflag/1.0.0/effects/soulflag-ready.png",
+      "bytes": 456711,
+      "sha256": "254f20f7622fb060f73facd3ae01c734daea0ec7cb6302f5e294f74bfe7248a2",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 22,
+      "fps": 30,
+      "duration": 0.7333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "worldSize": {
+        "width": 2.5,
+        "height": 3
+      },
+      "layer": "battlefield"
+    },
+    {
+      "id": "soulflag-portal",
+      "file": "soulflag-portal.png",
+      "url": "/api/commander-equipment/commander-soulflag/1.0.0/effects/soulflag-portal.png",
+      "bytes": 807898,
+      "sha256": "958688e795eeac6f6b54e0e298d1a7c69e5517dc25bd09bdfe48b0fbecabaf23",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 5,
+      "frames": 30,
+      "fps": 30,
+      "duration": 1.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "worldSize": {
+        "width": 2.5,
+        "height": 3
+      },
+      "layer": "battlefield"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "soulflag-ready-sfx",
+      "file": "soulflag-ready.mp3",
+      "url": "/api/commander-equipment/commander-soulflag/1.0.0/sounds/soulflag-ready.mp3",
+      "bytes": 9135,
+      "sha256": "2ff3f2476075e61bd25f5f8ef422003e4f4163e43d7d4d6de6237c31bebb4556",
+      "contentType": "audio/mpeg",
+      "duration": 0.7,
+      "loop": false
+    },
+    {
+      "id": "soulflag-portal-sfx",
+      "file": "soulflag-portal.mp3",
+      "url": "/api/commander-equipment/commander-soulflag/1.0.0/sounds/soulflag-portal.mp3",
+      "bytes": 11643,
+      "sha256": "096c69400d5b9ce4a143b713e2441870b2638fa60fce23f198a4108755e520ad",
+      "contentType": "audio/mpeg",
+      "duration": 0.9,
+      "loop": false
+    }
+  ],
+  "implementation": {
+    "file": "implementation.mjs",
+    "url": "/api/commander-equipment/commander-soulflag/1.0.0/implementation",
+    "bytes": 2171,
+    "sha256": "c79bede3f203d9ade9ffb3b5c4d735b94960974f9ce5854c4391daaded6d7f96",
+    "contentType": "application/javascript"
+  },
+  "previewUrl": "/commander-equipment/soulflag",
+  "downloadUrl": "/api/commander-equipment/commander-soulflag/1.0.0/download",
+  "manifestUrl": "/api/commander-equipment/commander-soulflag/1.0.0"
+}

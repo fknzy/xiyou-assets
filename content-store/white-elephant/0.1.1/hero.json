@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "id": "white-elephant",
+  "name": "白象精",
+  "version": "0.1.1",
+  "status": "prototype",
+  "modelId": "white-elephant",
+  "modelVersion": "1.0.0",
+  "role": "战士",
+  "materials": [
+    "白",
+    "象",
+    "精"
+  ],
+  "summonThreshold": 12,
+  "stats": {
+    "hp": 820,
+    "armor": 28,
+    "attack": 50,
+    "interval": 1.15,
+    "range": 1.65,
+    "speed": 1.4,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "elephant-spear",
+          "attach": "eachTarget"
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "trunk_pull",
+      "name": "象鼻牵阵",
+      "type": "active",
+      "description": "3格内最近远程敌人受到120%攻击伤害，并向自身拉近1格（合法空位）；首领、免控或无合法落点时只受到伤害。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "nearbyEnemy",
+        "radius": 3,
+        "limit": 1,
+        "condition": {
+          "isRanged": true
+        },
+        "sort": [
+          "distanceAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "pull",
+          "target": "selected",
+          "toward": "caster",
+          "distance": 1,
+          "requireFreePosition": true,
+          "condition": {
+            "excludeBoss": true,
+            "excludeControlImmune": true
+          }
+        },
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 1.2,
+          "triggersHit": false
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "elephant-trunk",
+            "attach": "caster",
+            "scaleToTarget": true
+          },
+          {
+            "event": "onPull",
+            "effect": "elephant-mark",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-trunk-pull-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-trunk-pull-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "heavy_stomp",
+      "name": "重踏",
+      "type": "passive",
+      "description": "每4次普攻附加70%攻击伤害；若目标当前移速低于自身基础1.4，附加1秒15%减速，取最大不叠加。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 4
+      },
+      "selector": {
+        "type": "currentTarget"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 0.7,
+          "triggersHit": false
+        },
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "condition": {
+            "targetMoveSpeedLessThanCasterBase": true,
+            "excludeControlImmune": true,
+            "excludeBoss": true
+          },
+          "status": {
+            "id": "heavy_stomp",
+            "duration": 1,
+            "stacking": "maxRefresh",
+            "speedMultiplier": 0.85,
+            "dispellable": true
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "onHit",
+            "effect": "elephant-stomp",
+            "attach": "eachTarget"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-heavy-stomp-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "elephant-trunk",
+      "file": "elephant-trunk.png",
+      "frameWidth": 96,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.48,
+      "fps": 25.0,
+      "loop": false,
+      "anchor": {
+        "x": 0,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.6,
+        "height": 0.45
+      },
+      "sha256": "75171c6980cac4bae9f2a5753fe3d507595359dcdf6ad81f116921da6fcaa57e"
+    },
+    {
+      "id": "elephant-mark",
+      "file": "elephant-mark.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.5,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.85,
+        "height": 0.85
+      },
+      "sha256": "0fedea3b6131e856890f02d530019fa47be7fe972dd8aebf7f61e2319fb9eee3"
+    },
+    {
+      "id": "elephant-stomp",
+      "file": "elephant-stomp.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.42,
+      "fps": 28.571428571428573,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "worldSize": {
+        "width": 1.1,
+        "height": 1.1
+      },
+      "sha256": "6b337148b7428dcd4dc7ae80dcb03723ae783ed6d14dc3f4b4333231bb5f7190"
+    },
+    {
+      "id": "elephant-spear",
+      "file": "elephant-spear.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.1,
+        "height": 1.1
+      },
+      "sha256": "7fad7a2e0b554e1e181b56d34d75ac5f538d09a6e1350a6dcc5a60a44604bc20"
+    }
+  ],
+  "preview": {
+    "engine": "white_elephant_v1",
+    "gameplayNote": "新英雄原型；可切换远程、首领和免控，调整移动速度与封堵落点。"
+  },
+  "sourceStatus": "draft",
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "white-elephant",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/white-elephant/1.0.0",
+    "downloadUrl": "/api/audio/heroes/white-elephant/1.0.0/download",
+    "sha256": "04ad9d392686254c07f36a28ce52a4d0d4917ae393cab97a50d3ea6d27768656"
+  }
+}

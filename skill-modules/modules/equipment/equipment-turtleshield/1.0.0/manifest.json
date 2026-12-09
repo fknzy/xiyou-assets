@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-turtleshield",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-turtleshield/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "fdea285f322dba6665368dbf419a3fcb57aa1226e8ca28ac881b0c401b705b5a",
+      "bytes": 5344
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "d54e42e54d3dd40fd4f9708985338a953e9a18a3ea4af749178d247fc1b9890d",
+      "bytes": 2061
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "96c03204b07cb05b638323ac238e2b500f86351d547ad20d2660668676a7ab10",
+      "bytes": 236
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-turtleshield/1.0.0/download",
+    "sha256": "33c1422d75b4862ac168a8dcdb59914621a54cdfe0ab9cf448610776f4061372",
+    "bytes": 3546,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-turtleshield/1.0.0/manifest"
+}

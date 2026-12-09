@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "id": "zhenyuan",
+  "name": "镇元子",
+  "version": "1.0.1",
+  "status": "prototype",
+  "modelId": "zhenyuan",
+  "modelVersion": "1.0.0",
+  "role": "法师",
+  "materials": [
+    "镇",
+    "元",
+    "子"
+  ],
+  "summonThreshold": 37,
+  "stats": {
+    "hp": 690,
+    "armor": 14,
+    "attack": 43,
+    "interval": 1.12,
+    "range": 3.65,
+    "speed": 1.4,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "projectile": {
+        "effect": "whisk-wave",
+        "speed": 8,
+        "visualOnly": true,
+        "attach": "target"
+      }
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "banish",
+      "name": "袖里乾坤",
+      "type": "active",
+      "description": "收走射程内护甲最高的非首领敌军1.5秒（护甲相同优先最近），无法行动和被选中，现有状态照常计时；到期在原位置向战场外侧0.8格的合法空位回归。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100
+      },
+      "selector": {
+        "type": "highestArmorEnemy",
+        "range": "stats.range",
+        "excludeBoss": true,
+        "sort": [
+          "armorDesc",
+          "distanceAsc",
+          "id"
+        ]
+      },
+      "effects": [
+        {
+          "op": "banish",
+          "target": "selected",
+          "duration": 1.5,
+          "disableActions": true,
+          "untargetable": true,
+          "keepStatusTimers": true,
+          "returnDistance": 0.8,
+          "returnDirection": "awayFromArenaMidline",
+          "requireFreePosition": true
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 3,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "sleeve-cast",
+            "attach": "caster"
+          },
+          {
+            "event": "onBanish",
+            "effect": "sleeve-capture",
+            "attach": "origin"
+          },
+          {
+            "event": "onReturn",
+            "effect": "sleeve-release",
+            "attach": "destination"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-banish-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-banish-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "sideSweep",
+      "name": "拂尘拨阵",
+      "type": "passive",
+      "description": "每4次普攻对当前存活目标追加55%攻击伤害，并向施法者外侧找合法空位侧移0.8格；首领仅受伤害。",
+      "trigger": {
+        "event": "basic_attack_hit",
+        "every": 4
+      },
+      "selector": {
+        "type": "currentEnemy"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "multiplier": 0.55,
+          "requiresAlive": true
+        },
+        {
+          "op": "side_move",
+          "target": "selected",
+          "distance": 0.8,
+          "direction": "awayFromCasterX",
+          "excludeBoss": true,
+          "requiresAlive": true,
+          "requireFreePosition": true
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "onHit",
+            "effect": "side-sweep",
+            "attach": "target",
+            "orient": "sideMoveDirection"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-side-sweep-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "sleeve-cast",
+      "file": "sleeve-cast.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "sha256": "764751ef15e8537986215aabb9b7b7760c57388f99f64c5eac80bc2cdf6a399c"
+    },
+    {
+      "id": "sleeve-capture",
+      "file": "sleeve-capture.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.4,
+      "fps": 30.0,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "sha256": "39278ff6402031b644d7326d328def278a3b0c7dec5be23f7b241eba2ee5c517"
+    },
+    {
+      "id": "sleeve-release",
+      "file": "sleeve-release.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.45,
+      "fps": 26.666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "sha256": "8b53bb51e053c82b23f6f58a04aebad384d19ca5d4d492debfc07b1b21384b12"
+    },
+    {
+      "id": "whisk-wave",
+      "file": "whisk-wave.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.82,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.7,
+        "height": 0.32
+      },
+      "sha256": "cf1af19d573c4049f2b17525e5da6e2f2b8897766e6222a56dddfb3e1752402d"
+    },
+    {
+      "id": "side-sweep",
+      "file": "side-sweep.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.35,
+      "fps": 34.285714285714285,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.9,
+        "height": 0.9
+      },
+      "sha256": "b48245ba8a725a978aa5b02155c0fdfeedcfdc0825f63930949bb5030a08b126"
+    }
+  ],
+  "preview": {
+    "engine": "sleeve_banish_v1",
+    "gameplayNote": "收走与回归光门独立定位；目标暂时移出可选列表，状态时钟继续，回归与侧移均搜索合法空位。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "zhenyuan",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/zhenyuan/1.0.0",
+    "downloadUrl": "/api/audio/heroes/zhenyuan/1.0.0/download",
+    "sha256": "5645d97e492f06d8a5b4e5d885234b9dd29d8adc905f4e5b81d963cfd94ec520"
+  }
+}

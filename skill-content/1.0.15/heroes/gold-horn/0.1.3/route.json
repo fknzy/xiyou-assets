@@ -1,0 +1,24 @@
+{
+  "heroId": "gold-horn",
+  "name": "金角大王",
+  "version": "0.1.3",
+  "manifestUrl": "/api/content/heroes/gold-horn/0.1.3",
+  "definitionSha256": "0aa4ff5516c659ebb2a2ceb2ab4b63561e85d03bd08bdb1c0899f3d834d2e462",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "gourd_seal",
+      "name": "紫金收摄",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "gourd_charge",
+      "name": "宝葫聚气",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

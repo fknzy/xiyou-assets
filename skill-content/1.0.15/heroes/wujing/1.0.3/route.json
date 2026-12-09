@@ -1,0 +1,31 @@
+{
+  "heroId": "wujing",
+  "name": "沙悟净",
+  "version": "1.0.3",
+  "manifestUrl": "/api/content/heroes/wujing/1.0.3",
+  "definitionSha256": "a238c2501377fdf2263b117b748edb3713c00a94a5f9805e5532db974ac249cb",
+  "mode": "json",
+  "skills": [
+    {
+      "id": "shield",
+      "name": "流沙金身",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "guard",
+      "name": "流沙护体",
+      "execution": {
+        "mode": "json"
+      }
+    },
+    {
+      "id": "renew",
+      "name": "流沙甲",
+      "execution": {
+        "mode": "json"
+      }
+    }
+  ]
+}

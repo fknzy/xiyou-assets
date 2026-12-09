@@ -1,0 +1,13 @@
+import {commanderEquipment as e0,createCommanderRuntime as m0} from './equipment/commander-dinghai/implementation.mjs';
+import {commanderEquipment as e1,createCommanderRuntime as m1} from './equipment/commander-soulflag/implementation.mjs';
+import {commanderEquipment as e2,createCommanderRuntime as m2} from './equipment/commander-xuntian/implementation.mjs';
+import {commanderEquipment as e3,createCommanderRuntime as m3} from './equipment/commander-juxing/implementation.mjs';
+import {commanderEquipment as e4,createCommanderRuntime as m4} from './equipment/commander-springorder/implementation.mjs';
+import {commanderEquipment as e5,createCommanderRuntime as m5} from './equipment/commander-guardseal/implementation.mjs';
+import {commanderEquipment as e6,createCommanderRuntime as m6} from './equipment/commander-thunderorder/implementation.mjs';
+import {commanderEquipment as e7,createCommanderRuntime as m7} from './equipment/commander-frostbell/implementation.mjs';
+import {commanderEquipment as e8,createCommanderRuntime as m8} from './equipment/commander-skyscreen/implementation.mjs';
+import {commanderEquipment as e9,createCommanderRuntime as m9} from './equipment/commander-lightwheel/implementation.mjs';
+import {commanderEquipment as e10,createCommanderRuntime as m10} from './equipment/commander-breakwardrum/implementation.mjs';
+import {commanderEquipment as e11,createCommanderRuntime as m11} from './equipment/commander-yuanlamp/implementation.mjs';
+export const registry=Object.freeze({[e0.id]:Object.freeze({...e0,create:m0}),[e1.id]:Object.freeze({...e1,create:m1}),[e2.id]:Object.freeze({...e2,create:m2}),[e3.id]:Object.freeze({...e3,create:m3}),[e4.id]:Object.freeze({...e4,create:m4}),[e5.id]:Object.freeze({...e5,create:m5}),[e6.id]:Object.freeze({...e6,create:m6}),[e7.id]:Object.freeze({...e7,create:m7}),[e8.id]:Object.freeze({...e8,create:m8}),[e9.id]:Object.freeze({...e9,create:m9}),[e10.id]:Object.freeze({...e10,create:m10}),[e11.id]:Object.freeze({...e11,create:m11})});

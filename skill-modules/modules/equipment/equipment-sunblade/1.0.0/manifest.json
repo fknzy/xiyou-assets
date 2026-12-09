@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-sunblade",
+  "version": "1.0.0",
+  "category": "equipment",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/equipment/equipment-sunblade/1.0.0",
+  "files": [
+    {
+      "path": "definition.json",
+      "sha256": "d58830de5c57f8e0844e28757b72e4d948582325f17d9f0810881402d89fcec4",
+      "bytes": 4317
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "671c14293ffcd6f5f77c766d03d28c580df5306036890d50a1bd9478524bef0c",
+      "bytes": 1473
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "dd1a155a798d5defb71b7346e3fe71981b5fe9d6c83db8d386b40d69a0315e97",
+      "bytes": 228
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/equipment/equipment-sunblade/1.0.0/download",
+    "bytes": 2976,
+    "sha256": "7e33bc8faa5ab2d0f6bb79ee5eedd5d6b60be28d6f14d800f2202227485e1385",
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/equipment/equipment-sunblade/1.0.0/manifest"
+}

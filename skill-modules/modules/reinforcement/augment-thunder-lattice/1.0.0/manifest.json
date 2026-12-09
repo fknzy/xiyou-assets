@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-thunder-lattice",
+  "version": "1.0.0",
+  "category": "reinforcement",
+  "protocolVersion": "1.4.0",
+  "coreVersion": "1.0.0",
+  "entrypoint": "index.mjs",
+  "export": "descriptor",
+  "definitionUrl": "/api/reinforcements/augment-thunder-lattice/1.0.0",
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "sha256": "1eb2970cc6c88e3d17149105c61347318dc74cdbb86f7783b474cf3e30b062c6",
+      "bytes": 5220
+    },
+    {
+      "path": "implementation.mjs",
+      "sha256": "d6041418ec997f26045f89f02a92dbe86bf60852522356cb0b23dc626f6e9e67",
+      "bytes": 2155
+    },
+    {
+      "path": "index.mjs",
+      "sha256": "0e7c7fdbcc8533f4c88f31b07a8bd6119f1140217b3e281bd230a3c9e7bb0dfb",
+      "bytes": 5471
+    },
+    {
+      "path": "presentation.mjs",
+      "sha256": "c40fe998030cf09ad7a672a01c97d794534db83c529498e0e50feb85f90a7259",
+      "bytes": 11591
+    }
+  ],
+  "package": {
+    "url": "/api/skill-content/modules/reinforcement/augment-thunder-lattice/1.0.0/download",
+    "sha256": "56b17e5ec27635ed16a74424bb1a1e984170dfbd6943855e9952e1e32c07676f",
+    "bytes": 8504,
+    "contentType": "application/zip"
+  },
+  "manifestUrl": "/api/skill-content/modules/reinforcement/augment-thunder-lattice/1.0.0/manifest"
+}

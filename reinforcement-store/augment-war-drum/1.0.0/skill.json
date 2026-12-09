@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-war-drum",
+  "name": "雷鸣战鼓",
+  "version": "1.0.0",
+  "category": "群体普攻强化",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "向自身2.5格内攻速最高的最多3名友方英雄赋予5秒印记。每人独立累计成功普攻，第3次对主目标追加施法者80%攻击力伤害，仅触发一次。全员触发或死亡可提前结束，结束后14秒冷却。",
+  "rules": {
+    "type": "warDrumMarks",
+    "radius": 2.5,
+    "maxHeroes": 3,
+    "duration": 5,
+    "requiredAttacks": 3,
+    "damageMultiplier": 0.8,
+    "cooldown": 14,
+    "cooldownAffectedBySkillCooldown": true,
+    "cooldownStarts": "onResolvedOrExpired",
+    "heroOnly": true,
+    "includeCaster": true,
+    "selection": "highestAttackSpeed",
+    "uniqueAttackIdPerHero": true,
+    "noRecursiveTrigger": true,
+    "attackSnapshot": true,
+    "energyCost": 0
+  },
+  "presentation": {
+    "cast": "augment-war-drum-cast",
+    "mark0": "augment-war-drum-mark0",
+    "mark1": "augment-war-drum-mark1",
+    "mark2": "augment-war-drum-mark2",
+    "beat": "augment-war-drum-beat",
+    "proc": "augment-war-drum-proc",
+    "fade": "augment-war-drum-fade"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-war-drum-cast",
+      "file": "augment-war-drum-cast.png",
+      "bytes": 653945,
+      "sha256": "b60cf739eb04768e3ce13da4fddea7dabcbe3514d7b95d1628f5c05a3c2de87e",
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/effects/augment-war-drum-cast.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 6,
+      "frames": 21,
+      "fps": 30,
+      "duration": 0.7,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 2.2,
+        "height": 2.2
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-war-drum-mark0",
+      "file": "augment-war-drum-mark0.png",
+      "bytes": 407936,
+      "sha256": "782935c39a11a5d1094d5d9c888d22ecce7ddbd5b66f73b01ae0dd3e8890ac5d",
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/effects/augment-war-drum-mark0.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.18,
+        "height": 1.18
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-war-drum-mark1",
+      "file": "augment-war-drum-mark1.png",
+      "bytes": 414315,
+      "sha256": "9ba85f592f8d5567dc4ac4b1fb399ca2f763381baaf2f9bbb355ff82fc4f1c5c",
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/effects/augment-war-drum-mark1.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.18,
+        "height": 1.18
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-war-drum-mark2",
+      "file": "augment-war-drum-mark2.png",
+      "bytes": 426346,
+      "sha256": "d709b63995cf69d97a7849002f1bc84bb779f5d3e7f63ab7a9fde38e198845a7",
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/effects/augment-war-drum-mark2.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 3,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.18,
+        "height": 1.18
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-war-drum-beat",
+      "file": "augment-war-drum-beat.png",
+      "bytes": 275048,
+      "sha256": "321d1d3323396bb7ce551a5ae18ff0b87d2a978368fa48fdda6d7c9d4d1886b0",
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/effects/augment-war-drum-beat.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 11,
+      "fps": 30,
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.55,
+        "height": 1.55
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-war-drum-proc",
+      "file": "augment-war-drum-proc.png",
+      "bytes": 663386,
+      "sha256": "925ab7d22583b07378369d01b98cc23a3802fd68eeabad4fe7de211c2c4aa859",
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/effects/augment-war-drum-proc.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 5,
+      "frames": 17,
+      "fps": 30,
+      "duration": 0.5666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.7,
+        "height": 1.7
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-war-drum-fade",
+      "file": "augment-war-drum-fade.png",
+      "bytes": 101158,
+      "sha256": "abb6a4aaa30f89b28730e81d8d89395675578c8dc6150a30441b7a20772f0de2",
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/effects/augment-war-drum-fade.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "ground"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-war-drum-cast",
+      "file": "augment-war-drum-cast.mp3",
+      "bytes": 9117,
+      "sha256": "29a8b4c8ad156394a60042999cb6818052674e569b312afe41eeb66347dbe3e5",
+      "event": "cast",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.72,
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/sounds/augment-war-drum-cast.mp3"
+    },
+    {
+      "id": "augment-war-drum-beat1",
+      "file": "augment-war-drum-beat1.mp3",
+      "bytes": 3933,
+      "sha256": "71fd92fb3332cdf99cae3992aa19043a3f0552dcff376a22ec8e6d32c2a8a0f3",
+      "event": "beat1",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.28,
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/sounds/augment-war-drum-beat1.mp3"
+    },
+    {
+      "id": "augment-war-drum-beat2",
+      "file": "augment-war-drum-beat2.mp3",
+      "bytes": 4365,
+      "sha256": "6bdb2e7538717832aa4d3a2485860a342ffc02b1a1efd37a74f6533322421f38",
+      "event": "beat2",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.32,
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/sounds/augment-war-drum-beat2.mp3"
+    },
+    {
+      "id": "augment-war-drum-beat3",
+      "file": "augment-war-drum-beat3.mp3",
+      "bytes": 4797,
+      "sha256": "ec8e665a0d26a56ec5bebf729a62a78e34fd78921afa7a17078e0a4a8e0bd82d",
+      "event": "beat3",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.35,
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/sounds/augment-war-drum-beat3.mp3"
+    },
+    {
+      "id": "augment-war-drum-proc",
+      "file": "augment-war-drum-proc.mp3",
+      "bytes": 8685,
+      "sha256": "1175485aee24cdf4af077dea2344827437e3d4fbbeedf9ad02aca64c726f1439",
+      "event": "proc",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.65,
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/sounds/augment-war-drum-proc.mp3"
+    },
+    {
+      "id": "augment-war-drum-fade",
+      "file": "augment-war-drum-fade.mp3",
+      "bytes": 5229,
+      "sha256": "da726fda2c31919b2bad9ddb74048e4667ec9072260c665136e369246ad15589",
+      "event": "fade",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.37,
+      "url": "/api/reinforcements/augment-war-drum/1.0.0/sounds/augment-war-drum-fade.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-war-drum/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-war-drum/1.0.0/download",
+  "previewUrl": "/reinforcements/war-drum",
+  "implementationUrl": "/api/reinforcements/augment-war-drum/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "00aaa7cf71450c232113c5da280223d28b8f033aa4879a942c7f37072a40835f",
+    "url": "/api/reinforcements/augment-war-drum/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}

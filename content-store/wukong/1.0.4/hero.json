@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "id": "wukong",
+  "name": "孙悟空",
+  "version": "1.0.4",
+  "status": "prototype",
+  "modelId": "wukong",
+  "modelVersion": "1.0.0",
+  "role": "刺客",
+  "materials": [
+    "孙",
+    "悟",
+    "空"
+  ],
+  "summonThreshold": 12,
+  "stats": {
+    "hp": 710,
+    "attack": 54,
+    "armor": 18,
+    "interval": 1,
+    "range": 1.4,
+    "speed": 1.7,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "skills": [
+    {
+      "id": "sweep",
+      "name": "横扫千军",
+      "type": "active",
+      "description": "满能量时朝最近且位于1.4格攻击范围内的敌人施放；对前方2.8×2.4格矩形内所有敌人造成165%攻击伤害。 每次成功施放后自身恢复120%攻击力的生命，最多至满生命。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100,
+        "requiresTarget": true
+      },
+      "selector": {
+        "type": "frontalRect",
+        "facing": "nearestEnemy",
+        "primaryRange": 1.4,
+        "length": 2.8,
+        "width": 2.4,
+        "sort": [
+          "distance",
+          "id"
+        ],
+        "team": "enemy"
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "amount": {
+            "stat": "attack",
+            "multiplier": 1.65
+          },
+          "triggersHit": false
+        },
+        {
+          "op": "heal",
+          "target": "caster",
+          "multiplier": 1.2
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onCast",
+            "effect": "cast-charge",
+            "attach": "caster",
+            "offsetSeconds": 0
+          },
+          {
+            "event": "onCast",
+            "effect": "sweep-arc",
+            "attach": "caster",
+            "rotate": "castDirection",
+            "offsetSeconds": 0.08
+          },
+          {
+            "event": "onHit",
+            "effect": "impact-gold",
+            "attach": "eachTarget",
+            "offsetSeconds": 0.08,
+            "offsetWorld": {
+              "x": 0,
+              "y": -0.18
+            }
+          },
+          {
+            "event": "onHeal",
+            "effect": "momentum-aura",
+            "attach": "caster"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-sweep-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-sweep-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "momentum",
+      "name": "斗意",
+      "type": "passive",
+      "description": "每次普攻命中后获得1层斗意，每层攻速+5%，最多4层；3秒没有命中则全部清空。每次命中同时获得一层3秒内可抵消下一次受击28%伤害的守势，不可叠加，新的命中刷新。",
+      "trigger": {
+        "event": "basic_attack_hit"
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "self",
+          "status": {
+            "id": "momentum",
+            "duration": 3,
+            "stacking": "increment_refresh",
+            "maxStacks": 4,
+            "modifiers": [
+              {
+                "stat": "attackSpeed",
+                "operation": "addPerStack",
+                "value": 0.05
+              }
+            ],
+            "damageReduction": 0.28
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "effect": "momentum-aura",
+            "attach": "caster",
+            "loop": true,
+            "stop": "status_expired"
+          }
+        ],
+        "stackLabel": {
+          "attach": "casterHead",
+          "value": "status.stacks"
+        }
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-momentum-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onHit",
+          "effect": "impact-gold",
+          "attach": "target",
+          "offsetSeconds": 0,
+          "offsetWorld": {
+            "x": 0,
+            "y": -0.18
+          }
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "visualEffects": [
+    {
+      "id": "cast-charge",
+      "file": "cast-charge.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.2,
+      "fps": 60,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.73
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "sha256": "b4560d23d1a4bcaef75bc3adc6e472824ea3aa7043deacd8032573991ffee468"
+    },
+    {
+      "id": "sweep-arc",
+      "file": "sweep-arc.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.38,
+      "fps": 31.57894736842105,
+      "loop": false,
+      "anchor": {
+        "x": 0.17708333333333334,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.65,
+        "height": 3.1
+      },
+      "sha256": "bfcecab5cee32623e1d5ffdeb51b27956b25eda3fc545552129da6c261002f8d"
+    },
+    {
+      "id": "impact-gold",
+      "file": "impact-gold.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.28,
+      "fps": 42.857142857142854,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.9,
+        "height": 0.9
+      },
+      "sha256": "32b832b68281c67e46d68166c1d0fcc16e686f8fc19433625e11ca77dfba91cc"
+    },
+    {
+      "id": "momentum-aura",
+      "file": "momentum-aura.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.8,
+      "fps": 15,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "sha256": "fca84efc201a45aaee9958c6bd684d7201f8bf375b430d4056ef8c0651fca5a2"
+    }
+  ],
+  "preview": {
+    "armorFormula": "attack*multiplier*100/(100+armor)",
+    "critical": false,
+    "gameplayNote": "预览固定无暴击、无其他装备/强化；伤害在技能判定时结算，视觉延迟不影响判定。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "wukong",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/wukong/1.0.0",
+    "downloadUrl": "/api/audio/heroes/wukong/1.0.0/download",
+    "sha256": "c275cf0cf9f77679fd37ec2ae3aa7e38bce5116da0ed9df461ec54fc69e57151"
+  }
+}

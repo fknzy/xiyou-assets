@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "equipment-emberring",
+  "name": "赤焰戒",
+  "version": "1.0.0",
+  "type": "equipment",
+  "category": "攻击·暴击灼烧",
+  "status": "prototype",
+  "uniquePerOwner": true,
+  "stats": {
+    "attackFlat": 15,
+    "criticalChanceBonus": 0.1
+  },
+  "description": "攻击力+15、暴击率+10个百分点。成功普攻或主动技能暴击时附加灼烧，3秒内每秒造成20%施加时攻击力的魔法伤害（共60%）；重复暴击刷新3秒并更新快照，不叠层、不重置原跳伤节奏。灼烧不暴击、不触发普攻特效。",
+  "skill": {
+    "id": "emberring-burn",
+    "name": "赤焰灼烧",
+    "type": "passive",
+    "execution": {
+      "mode": "script",
+      "moduleId": "equipment-emberring"
+    },
+    "rules": {
+      "duration": 3,
+      "tickInterval": 1,
+      "tickMultiplier": 0.2,
+      "totalMultiplierWithoutRefresh": 0.6,
+      "damageType": "magic",
+      "criticalPolicy": "never",
+      "criticalHitKinds": [
+        "basic",
+        "skill"
+      ],
+      "requiresSuccessfulHit": true,
+      "requiresCritical": true,
+      "refreshOnCritical": true,
+      "refreshTickCadence": "preserveNextTick",
+      "refreshSnapshot": "latestAttackSnapshot",
+      "stacking": "onePerSourceTarget",
+      "dispellable": true,
+      "triggerBasicAttack": false,
+      "energyCost": 0,
+      "cooldown": 0,
+      "persistsAfterSourceDeath": true
+    }
+  },
+  "icon": {
+    "id": "equipment-emberring-icon",
+    "file": "icon.png",
+    "url": "/api/equipment/equipment-emberring/1.0.0/icons/icon.png",
+    "bytes": 21634,
+    "sha256": "099b37d2976063ca828ec70e7b5491ce967a570d94266faa44c21521f92662c8",
+    "contentType": "image/png",
+    "width": 256,
+    "height": 256
+  },
+  "visualEffects": [
+    {
+      "id": "equipment-emberring-ignite",
+      "file": "equipment-emberring-ignite.png",
+      "url": "/api/equipment/equipment-emberring/1.0.0/effects/equipment-emberring-ignite.png",
+      "bytes": 500823,
+      "sha256": "4e8b7717444b412af383bfcfd7115bd69c248ccaa15213c70863c15ff4ee9619",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 3,
+      "frames": 17,
+      "fps": 30,
+      "duration": 0.5666666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.65,
+        "height": 1.65
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-emberring-burn",
+      "file": "equipment-emberring-burn.png",
+      "url": "/api/equipment/equipment-emberring/1.0.0/effects/equipment-emberring-burn.png",
+      "bytes": 558815,
+      "sha256": "92e467d82f75e31ec5eea81cb1ff6fe23cf8db07762f81e767e9e0d197bec6b1",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration": 1.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.35,
+        "height": 1.35
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-emberring-refresh",
+      "file": "equipment-emberring-refresh.png",
+      "url": "/api/equipment/equipment-emberring/1.0.0/effects/equipment-emberring-refresh.png",
+      "bytes": 263235,
+      "sha256": "43d14cb987d1dc46a12ea116473a66b80e3299cdbf5bdfd37c8ae87866483647",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-emberring-tick",
+      "file": "equipment-emberring-tick.png",
+      "url": "/api/equipment/equipment-emberring/1.0.0/effects/equipment-emberring-tick.png",
+      "bytes": 241545,
+      "sha256": "00144a3e8f74bea5f2131ba72e43b295684aa08c51530c3e6c69a4b2491d9fb9",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.18,
+        "height": 1.18
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "equipment-emberring-expire",
+      "file": "equipment-emberring-expire.png",
+      "url": "/api/equipment/equipment-emberring/1.0.0/effects/equipment-emberring-expire.png",
+      "bytes": 215445,
+      "sha256": "400fcd37f35da57f04fb89d6dee66fe737ad869843481d952d899804e6339cbc",
+      "contentType": "image/png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 30,
+      "duration": 0.4,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.2,
+        "height": 1.2
+      },
+      "layer": "actor"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "equipment-emberring-ignite",
+      "file": "equipment-emberring-ignite.mp3",
+      "url": "/api/equipment/equipment-emberring/1.0.0/sounds/equipment-emberring-ignite.mp3",
+      "bytes": 7389,
+      "sha256": "a55e1e77785314bba7a4933881b074ecaf04a0140dcd95ca53cee3888359715c",
+      "contentType": "audio/mpeg",
+      "event": "ignite",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.57
+    },
+    {
+      "id": "equipment-emberring-refresh",
+      "file": "equipment-emberring-refresh.mp3",
+      "url": "/api/equipment/equipment-emberring/1.0.0/sounds/equipment-emberring-refresh.mp3",
+      "bytes": 4365,
+      "sha256": "c8e2895338300639c5afbe1047215b6362386f21253284d18edf01a18cc59f48",
+      "contentType": "audio/mpeg",
+      "event": "refresh",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.29
+    },
+    {
+      "id": "equipment-emberring-tick",
+      "file": "equipment-emberring-tick.mp3",
+      "url": "/api/equipment/equipment-emberring/1.0.0/sounds/equipment-emberring-tick.mp3",
+      "bytes": 3501,
+      "sha256": "ebb4a36cf377ed7371081647b9d7dd8e503a058c946802fe927b3ee4f63fb710",
+      "contentType": "audio/mpeg",
+      "event": "tick",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.22
+    },
+    {
+      "id": "equipment-emberring-expire",
+      "file": "equipment-emberring-expire.mp3",
+      "url": "/api/equipment/equipment-emberring/1.0.0/sounds/equipment-emberring-expire.mp3",
+      "bytes": 5661,
+      "sha256": "094a485ab95d1d4e55e4029b125649279650cda55f46892fe8973a5087f3c2d7",
+      "contentType": "audio/mpeg",
+      "event": "expire",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.4
+    }
+  ],
+  "implementation": {
+    "url": "/api/equipment/equipment-emberring/1.0.0/implementation",
+    "bytes": 3886,
+    "sha256": "f860b8a1d30cfc468270d142de3a3059d48638f30302a04c496e38e18a589fa6",
+    "contentType": "application/javascript"
+  },
+  "manifestUrl": "/api/equipment/equipment-emberring/1.0.0",
+  "downloadUrl": "/api/equipment/equipment-emberring/1.0.0/download",
+  "previewUrl": "/equipment/emberring"
+}

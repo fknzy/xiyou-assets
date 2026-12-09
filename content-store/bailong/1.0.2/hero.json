@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "id": "bailong",
+  "name": "小白龙",
+  "version": "1.0.2",
+  "status": "prototype",
+  "modelId": "bailong",
+  "modelVersion": "1.0.0",
+  "role": "射手",
+  "materials": [
+    "小",
+    "白",
+    "龙"
+  ],
+  "summonThreshold": 12,
+  "stats": {
+    "hp": 730,
+    "attack": 44,
+    "armor": 12,
+    "interval": 1.15,
+    "range": 3,
+    "speed": 1.2,
+    "maxEnergy": 100,
+    "energyPerAttack": 20
+  },
+  "basicAttack": {
+    "damageMultiplier": 1,
+    "projectile": {
+      "type": "homing",
+      "speed": 7.5,
+      "maxLifetime": 2.0,
+      "onTargetLost": "cancel",
+      "visualEffect": "ice-arrow",
+      "targetAnchor": {
+        "x": 0,
+        "y": -0.32
+      }
+    },
+    "presentation": {
+      "actorAnimation": {
+        "row": 2,
+        "frames": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fps": 12
+      },
+      "events": [
+        {
+          "event": "onLaunch",
+          "effect": "bow-charge",
+          "attach": "muzzle"
+        },
+        {
+          "event": "onImpact",
+          "effect": "ice-impact",
+          "attach": "eachTarget",
+          "offsetWorld": {
+            "x": 0,
+            "y": -0.32
+          }
+        }
+      ]
+    },
+    "audioEvents": [
+      {
+        "event": "basic_attack_start",
+        "trackIds": [
+          "basic-start-a",
+          "basic-start-b"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      },
+      {
+        "event": "basic_attack_hit",
+        "trackIds": [
+          "basic-hit"
+        ],
+        "selection": "random_one",
+        "gain": 0.12,
+        "cooldownSeconds": 0.075,
+        "scope": "execution",
+        "coalesceTargets": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "freeze",
+      "name": "寒潭龙息",
+      "type": "active",
+      "description": "满能量时朝射程内目标发射冰箭；命中时以目标当前位置为中心，1.7格内所有敌人受到130%攻击伤害；其中距中心最近的最多3名敌人冰冻0.8秒，解冻后2秒免疫再次控制；首领仅受伤害。",
+      "trigger": {
+        "event": "energy_full",
+        "cost": 100,
+        "requiresTarget": true
+      },
+      "selector": {
+        "type": "circleAtImpact",
+        "radius": 1.7,
+        "limit": 3,
+        "sort": [
+          "distance",
+          "id"
+        ],
+        "team": "enemy"
+      },
+      "projectile": {
+        "type": "homing",
+        "speed": 4.5,
+        "maxLifetime": 2.0,
+        "onTargetLost": "cancel",
+        "visualEffect": "ice-arrow",
+        "targetAnchor": {
+          "x": 0,
+          "y": -0.32
+        }
+      },
+      "effects": [
+        {
+          "op": "damage",
+          "target": "selected",
+          "amount": {
+            "stat": "attack",
+            "multiplier": 1.3
+          },
+          "triggersHit": false,
+          "allAreaTargets": true
+        },
+        {
+          "op": "apply_status",
+          "target": "selected",
+          "status": {
+            "id": "freeze",
+            "duration": 0.8,
+            "stacking": "blocked_during_immunity",
+            "immunityAfter": 2,
+            "bossImmune": true,
+            "disableMovement": true,
+            "disableAttack": true
+          }
+        }
+      ],
+      "presentation": {
+        "actorAnimation": {
+          "row": 2,
+          "frames": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "fps": 12
+        },
+        "events": [
+          {
+            "event": "onLaunch",
+            "effect": "bow-charge",
+            "attach": "muzzle"
+          },
+          {
+            "event": "onImpact",
+            "effect": "frost-burst",
+            "attach": "impactPosition"
+          },
+          {
+            "event": "status_active",
+            "effect": "freeze-shell",
+            "attach": "eachTarget",
+            "status": "freeze",
+            "loop": true,
+            "stop": "status_expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "skill_cast",
+          "trackIds": [
+            "skill-freeze-cast"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        },
+        {
+          "event": "skill_impact",
+          "trackIds": [
+            "skill-freeze-impact"
+          ],
+          "selection": "random_one",
+          "gain": 0.15,
+          "cooldownSeconds": 0.1,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "slow",
+      "name": "凝霜",
+      "type": "passive",
+      "description": "普攻命中敌人后减速20%，持续2秒。相同减速刷新，多个减速取最大。",
+      "trigger": {
+        "event": "basic_attack_hit"
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "hitTarget",
+          "status": {
+            "id": "slow",
+            "duration": 2,
+            "stacking": "refresh_same_strength_max_across_strength",
+            "modifiers": [
+              {
+                "stat": "moveSpeed",
+                "operation": "multiply",
+                "value": 0.8
+              }
+            ],
+            "percent": 0.2
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "status_active",
+            "effect": "slow-mark",
+            "attach": "eachTarget",
+            "status": "slow",
+            "loop": true,
+            "stop": "status_expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-slow-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    },
+    {
+      "id": "chill",
+      "name": "寒鳞",
+      "type": "passive",
+      "description": "被射程不超过2格的近战普攻击中时，使攻击者减速25%，持续2秒，冷却3秒。",
+      "trigger": {
+        "event": "damage_received",
+        "damageKind": "basic_attack",
+        "condition": {
+          "attackerRangeMax": 2
+        },
+        "cooldown": 3
+      },
+      "effects": [
+        {
+          "op": "apply_status",
+          "target": "attacker",
+          "status": {
+            "id": "slow",
+            "duration": 2,
+            "stacking": "refresh_same_strength_max_across_strength",
+            "modifiers": [
+              {
+                "stat": "moveSpeed",
+                "operation": "multiply",
+                "value": 0.75
+              }
+            ],
+            "percent": 0.25
+          }
+        }
+      ],
+      "presentation": {
+        "events": [
+          {
+            "event": "onApply",
+            "effect": "ice-impact",
+            "attach": "attacker",
+            "offsetWorld": {
+              "x": 0,
+              "y": -0.3
+            }
+          },
+          {
+            "event": "status_active",
+            "effect": "slow-mark",
+            "attach": "attacker",
+            "status": "slow",
+            "loop": true,
+            "stop": "status_expired"
+          }
+        ]
+      },
+      "audioEvents": [
+        {
+          "event": "passive_proc",
+          "trackIds": [
+            "skill-chill-proc"
+          ],
+          "selection": "random_one",
+          "gain": 0.1,
+          "cooldownSeconds": 0.25,
+          "scope": "execution",
+          "coalesceTargets": true
+        }
+      ]
+    }
+  ],
+  "visualEffects": [
+    {
+      "id": "bow-charge",
+      "file": "bow-charge.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.18,
+      "fps": 66.66666666666667,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.7,
+        "height": 0.7
+      },
+      "sha256": "21fcc313539a1603ed9ee944dd7af0817b63761477c9f1fd79a54df9e1819b3f"
+    },
+    {
+      "id": "ice-arrow",
+      "file": "ice-arrow.png",
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.4,
+      "fps": 30.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.94,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.85,
+        "height": 0.32
+      },
+      "sha256": "8c5ab20bbfcc739e92018a50a4ae2b30232de7329afdf8c2454b04560a00374d"
+    },
+    {
+      "id": "ice-impact",
+      "file": "ice-impact.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.26,
+      "fps": 46.15384615384615,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 0.75,
+        "height": 0.75
+      },
+      "sha256": "47e2617505267a1a0319980a54659707330a624e6645d8cadbde8dff3a7d74fe"
+    },
+    {
+      "id": "frost-burst",
+      "file": "frost-burst.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.52,
+      "fps": 23.076923076923077,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.4,
+        "height": 3.4
+      },
+      "sha256": "a33537861aa01c3cc1f3b13ef87828e4f62f03e3abcc1313319952ef05985e43"
+    },
+    {
+      "id": "freeze-shell",
+      "file": "freeze-shell.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.6,
+      "fps": 20.0,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "worldSize": {
+        "width": 0.82,
+        "height": 1.05
+      },
+      "sha256": "b447a392f953bd3ab914c0ef2507c679359832cfec9e8f5677f5e9264d2c7ecb"
+    },
+    {
+      "id": "slow-mark",
+      "file": "slow-mark.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "duration": 0.7,
+      "fps": 17.142857142857142,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.73
+      },
+      "worldSize": {
+        "width": 1.05,
+        "height": 1.05
+      },
+      "sha256": "11666882a53e3025d6992197571826b7aca553b7d5fb4a49289a99d6fc4cf15a"
+    }
+  ],
+  "preview": {
+    "engine": "projectile_v1",
+    "critical": false,
+    "gameplayNote": "技能倍率、范围和控制规则来源于现有英雄；本内容包试验版改为弹道命中时结算（旧游戏为即时伤害），用于验证动态弹道和目标跟随。游戏端迁移时须固定版本并明确采用此规则。"
+  },
+  "audioEvents": [
+    {
+      "event": "damage_received",
+      "trackIds": [
+        "receive-hit"
+      ],
+      "selection": "random_one",
+      "gain": 0.08,
+      "cooldownSeconds": 0.14,
+      "scope": "actor",
+      "coalesceTargets": true
+    },
+    {
+      "event": "death",
+      "trackIds": [
+        "fall"
+      ],
+      "selection": "random_one",
+      "gain": 0.13,
+      "cooldownSeconds": 0.25,
+      "scope": "actor",
+      "coalesceTargets": true
+    }
+  ],
+  "audioPack": {
+    "id": "bailong",
+    "version": "1.0.0",
+    "manifestUrl": "/api/audio/heroes/bailong/1.0.0",
+    "downloadUrl": "/api/audio/heroes/bailong/1.0.0/download",
+    "sha256": "5b8b3b56a20e5d6712825ab9038d6445186be5b9840b2a8a0ab23050ada71d60"
+  }
+}

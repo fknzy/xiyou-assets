@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "nezha-lotus-flame-portrait",
+  "name": "哪吒莲火",
+  "category": "高清英雄立绘",
+  "orientation": "portrait",
+  "version": "1.0.0",
+  "status": "ready",
+  "description": "哪吒火莲、红绫、暗红云宫与莲池",
+  "width": 941,
+  "height": 1672,
+  "aspectRatio": "9:16",
+  "heroId": "nezha",
+  "artStyle": "hd-illustration",
+  "recommendedOverlayOpacity": 0.15,
+  "manifestUrl": "/api/backgrounds/nezha-lotus-flame-portrait/1.0.0",
+  "image": {
+    "url": "/api/backgrounds/nezha-lotus-flame-portrait/1.0.0/image.png",
+    "bytes": 2146455,
+    "sha256": "00f0efe5335d4ae0416a87de352a4db5869237d1f8cdce1b7c71551c2d1223b8",
+    "contentType": "image/png"
+  },
+  "thumbnail": {
+    "url": "/api/backgrounds/nezha-lotus-flame-portrait/1.0.0/thumb.webp",
+    "bytes": 26620,
+    "sha256": "8b8e79b873d2b316a3148eea75f24843d01a784cfa05363dd258df0b98add349",
+    "contentType": "image/webp"
+  },
+  "previewUrl": "/backgrounds",
+  "downloadUrl": "/api/backgrounds/nezha-lotus-flame-portrait/1.0.0/image.png"
+}

@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "id": "augment-moon-resonance",
+  "name": "月轮回响",
+  "version": "1.0.0",
+  "category": "护盾辅助",
+  "type": "reinforcement",
+  "heroIndependent": true,
+  "compatibility": "extension-required",
+  "description": "在当前敌方攻击目标初始位置生成半径1.6格月轮灵阵，持续4秒。阵中友方英雄每次实际治疗的30%转换为临时护盾，当前护盾上限为施法者80%攻击力/英雄。离开阵不获得新盾但保留现有盾；结束清除并冷却16秒。",
+  "rules": {
+    "type": "moonResonance",
+    "radius": 1.6,
+    "duration": 4,
+    "shieldRatio": 0.3,
+    "shieldCapMultiplier": 0.8,
+    "cooldown": 16,
+    "cooldownStarts": "onExpiration",
+    "cooldownAffectedBySkillCooldown": true,
+    "heroOnly": true,
+    "includeCaster": true,
+    "fixedTargetInitialPosition": true,
+    "effectiveHealingOnly": true,
+    "shieldRetainedOutside": true,
+    "shieldExpiresWithField": true,
+    "noRecursiveTrigger": true,
+    "attackSnapshot": true,
+    "energyCost": 0
+  },
+  "presentation": {
+    "open": "augment-moon-resonance-open",
+    "field": "augment-moon-resonance-field",
+    "shield": "augment-moon-resonance-shield",
+    "gain": "augment-moon-resonance-gain",
+    "absorb": "augment-moon-resonance-absorb",
+    "fade": "augment-moon-resonance-fade"
+  },
+  "visualEffects": [
+    {
+      "id": "augment-moon-resonance-open",
+      "file": "augment-moon-resonance-open.png",
+      "bytes": 1230054,
+      "sha256": "f34e4bcf01fe04dfff446bbb2d5292a6dd506274e7ce04fec18993e47768bd82",
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/effects/augment-moon-resonance-open.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 6,
+      "frames": 22,
+      "fps": 30,
+      "duration": 0.7333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.55,
+        "height": 3.55
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-moon-resonance-field",
+      "file": "augment-moon-resonance-field.png",
+      "bytes": 2209499,
+      "sha256": "bf78698a2351c8e8c3b58c7617568bd68be9eb9b164716e54b069dc6aee0877c",
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/effects/augment-moon-resonance-field.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 5,
+      "frames": 40,
+      "fps": 24,
+      "duration": 1.6666666666666667,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.55,
+        "height": 3.55
+      },
+      "layer": "ground"
+    },
+    {
+      "id": "augment-moon-resonance-shield",
+      "file": "augment-moon-resonance-shield.png",
+      "bytes": 662283,
+      "sha256": "c7103e8b572487b3443c23b2cfe00d231fbfecab178b9c115a56d559103c4a1c",
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/effects/augment-moon-resonance-shield.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 8,
+      "rows": 4,
+      "frames": 30,
+      "fps": 24,
+      "duration": 1.25,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.25,
+        "height": 1.25
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-moon-resonance-gain",
+      "file": "augment-moon-resonance-gain.png",
+      "bytes": 512350,
+      "sha256": "ae678c96a31d37c0b9d929ec6c8ed7e2fd962bf4685c47cfb56926c7427ab1ce",
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/effects/augment-moon-resonance-gain.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.45,
+        "height": 1.45
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-moon-resonance-absorb",
+      "file": "augment-moon-resonance-absorb.png",
+      "bytes": 523211,
+      "sha256": "7eeaf49d1b210623cf125e5e14e009b3a85813993f4c91eb5894adb00af60592",
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/effects/augment-moon-resonance-absorb.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "fps": 30,
+      "duration": 0.5333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 1.6,
+        "height": 1.6
+      },
+      "layer": "actor"
+    },
+    {
+      "id": "augment-moon-resonance-fade",
+      "file": "augment-moon-resonance-fade.png",
+      "bytes": 776551,
+      "sha256": "ca9a1d19fc2bae2fb52eb174ae4659f52955e96fcfeb204e5aa8be6d65425fc2",
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/effects/augment-moon-resonance-fade.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "columns": 4,
+      "rows": 5,
+      "frames": 19,
+      "fps": 30,
+      "duration": 0.6333333333333333,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "worldSize": {
+        "width": 3.55,
+        "height": 3.55
+      },
+      "layer": "ground"
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "augment-moon-resonance-open",
+      "file": "augment-moon-resonance-open.mp3",
+      "bytes": 10845,
+      "sha256": "3378486fed4eb250fbfe53a973e6991957decfe1801412e7489fccf775a93151",
+      "event": "open",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.85,
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/sounds/augment-moon-resonance-open.mp3"
+    },
+    {
+      "id": "augment-moon-resonance-gain",
+      "file": "augment-moon-resonance-gain.mp3",
+      "bytes": 6093,
+      "sha256": "a7a53a6b5cf12de5a9f29e2770dcd8f17c645698d9d92761cd22af8986063608",
+      "event": "gain",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.46,
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/sounds/augment-moon-resonance-gain.mp3"
+    },
+    {
+      "id": "augment-moon-resonance-absorb",
+      "file": "augment-moon-resonance-absorb.mp3",
+      "bytes": 4797,
+      "sha256": "4a53677e4d9559e6cd4906e1e4d6c9f69fa2610ff5daa580684a15e367d4d882",
+      "event": "absorb",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.35,
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/sounds/augment-moon-resonance-absorb.mp3"
+    },
+    {
+      "id": "augment-moon-resonance-break",
+      "file": "augment-moon-resonance-break.mp3",
+      "bytes": 6525,
+      "sha256": "2e473b2aaee848025cb7785a1a2bdb0b3fd62fcc2642c16eff347e80b490c07d",
+      "event": "break",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.47,
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/sounds/augment-moon-resonance-break.mp3"
+    },
+    {
+      "id": "augment-moon-resonance-fade",
+      "file": "augment-moon-resonance-fade.mp3",
+      "bytes": 10413,
+      "sha256": "74a288f22b48919500d58d96a68329fb479fb6d54f44d13d864bd626ff7cbd0a",
+      "event": "fade",
+      "kind": "sfx",
+      "format": "mp3",
+      "duration": 0.8,
+      "url": "/api/reinforcements/augment-moon-resonance/1.0.0/sounds/augment-moon-resonance-fade.mp3"
+    }
+  ],
+  "manifestUrl": "/api/reinforcements/augment-moon-resonance/1.0.0",
+  "downloadUrl": "/api/reinforcements/augment-moon-resonance/1.0.0/download",
+  "previewUrl": "/reinforcements/moon-resonance",
+  "implementationUrl": "/api/reinforcements/augment-moon-resonance/1.0.0/implementation",
+  "implementation": {
+    "file": "implementation.mjs",
+    "sha256": "4cc0e11e5c57af4d5d33fcfc1078a11486f712fd5c18379e944a49047c35a1eb",
+    "url": "/api/reinforcements/augment-moon-resonance/1.0.0/implementation",
+    "coordinateUnit": "world-grid",
+    "status": "reference-tested-extension-required"
+  }
+}
