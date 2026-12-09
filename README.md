@@ -6,8 +6,25 @@ Standalone read-only resource service  for Xiyou. The game engine and MCP battle
 
 ## 启动 / Start
 
-需要 Python **3.10+**；服务器仅依赖标准库，无需 API key、数据库、npm 或网络下载。  
-Requires Python **3.10+**, standard library only. No API keys, database, npm or network downloads.
+任选一种实现，两者共用同一套资源文件、版本、HTTP API 和哈希，不需要同时启动。
+
+Choose either implementation. Both serve the same data, versions, HTTP API and hashes. Do not run both on the same port.
+
+### Node.js（与游戏统一运行环境 / same runtime as the game）
+
+需要 Node.js 22+；只依赖一个 ZIP 读取库（yauzl），使用原生异步 zlib 解压。无需 Python。
+
+Requires Node.js 22+ and a single direct ZIP-reader dependency (yauzl); native asynchronous zlib handles decompression. Python is not required.
+
+```sh
+npm ci
+npm start
+# 可选 / Optional: npm start -- --host 127.0.0.1 --port 8765
+```
+
+### Python（无第三方依赖 / no external dependencies）
+
+需要 Python **3.10+**，仅使用标准库。Requires Python 3.10+; standard library only.
 
 ```sh
 python3 -B model_server.py --host 127.0.0.1 --port 8765
@@ -52,12 +69,13 @@ Curated release `1.0.15`, core SDK `1.0.0`, host protocol `1.4.0`. Existing vers
 ## 验收 / Verify
 
 ```sh
-python3 -B tools/verify.py
+npm test                   # Node.js
+python3 -B tools/verify.py  # Python (optional)
 ```
 
-验证器在独立随机本机端口真实读取分离目录、分页、每个英雄定义及全部引用文件的 SHA-256 和字节数；不访问其他服务，也不改原生产目录。资源图片和音频如果已在同一固定版本 ZIP 中逐字节存在，则只存一份，由 `packed_assets.json` 定位。读取时验证哈希，不解压或覆盖已有文件。配置 JSON 仍可单独阅读。若要创作新版本，先从对应 ZIP 中提取素材到独立工作区，生成新版本并重新验证。
+两个验证器均在独立随机本机端口真实读取分离目录、分页、每个英雄定义及全部引用文件的 SHA-256 和字节数；不访问其他服务，也不改原生产目录。资源图片和音频如果已在同一固定版本 ZIP 中逐字节存在，则只存一份，由 `packed_assets.json` 定位。读取时验证哈希，不解压或覆盖已有文件。配置 JSON 仍可单独阅读。若要创作新版本，先从对应 ZIP 中提取素材到独立工作区，生成新版本并重新验证。
 
-The verifier launches a temporary loopback HTTP server and checks catalogue pagination, hero definitions, SHA-256 and file lengths. Identical duplicate media live only in their immutable ZIP package; the packed index records member locations and hashes. No extraction or write is needed on startup.
+Both verifiers launch a temporary loopback HTTP server and checks catalogue pagination, hero definitions, SHA-256 and file lengths. Identical duplicate media live only in their immutable ZIP package; the packed index records member locations and hashes. No extraction or write is needed on startup.
 
 ## 许可证与来源 / Licence and provenance
 

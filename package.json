@@ -1,0 +1,17 @@
+{
+  "name": "xiyou-assets",
+  "version": "1.0.15",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node model-server.mjs",
+    "test": "node --test tools/verify-node.test.mjs"
+  },
+  "dependencies": {
+    "yauzl": "3.2.0"
+  }
+}
