@@ -165,7 +165,8 @@ class Data {
     this.value('/api/ai-allstars/manifest',{schemaVersion:1,models:[]});
     this.rows=Object.values(this.content).map(e=>{
       const m=this.models[e.modelId],base='/api/content/heroes/'+e.id+'/'+e.version;
-      return {...e,manifestUrl:base,definitionUrl:base,detailUrl:base+'/detail',definitionSha256:this.ref('content-store/'+e.id+'/'+e.version+'/hero.json',base,'application/json').sha256,modelVersion:m.version,modelManifestUrl:'/api/models/'+m.id+'/'+m.version};
+      const role=this.read('content-store/'+e.id+'/'+e.version+'/hero.json').role;
+      return {...e,manifestUrl:base,definitionUrl:base,detailUrl:base+'/detail',definitionSha256:this.ref('content-store/'+e.id+'/'+e.version+'/hero.json',base,'application/json').sha256,modelVersion:m.version,modelManifestUrl:'/api/models/'+m.id+'/'+m.version,...(typeof role==='string'&&role?{role}:{})};
     });
   }
   path(rel) {

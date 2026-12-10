@@ -17,6 +17,8 @@ test('Node resource API: pinned definitions, all references, paging and HTTP sem
     const pages=[];let path='/api/content/manifest?limit=7';
     while(path){const p=await js(path);pages.push(...p.heroes);path=p.nextCursor?'/api/content/manifest?limit=7&cursor='+p.nextCursor:null}
     assert.equal(pages.length,catalog.length);assert.deepEqual(pages.map(h=>h.id).sort(),catalog.map(h=>h.id).sort());
+    assert.deepEqual(pages,[...catalog].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0));
+    assert.deepEqual((await js('/api/content/heroes')).heroes,catalog);
     assert.equal((await js('/api/content/manifest?q=孙悟空')).heroes[0].id,'wukong');
     assert.equal((await fetch(base+'/api/content/manifest?limit=0')).status,400);
     assert.equal((await fetch(base+'/api/content/manifest?q=a&q=b')).status,400);
@@ -27,6 +29,7 @@ test('Node resource API: pinned definitions, all references, paging and HTTP sem
     const docs=[release,assets,{heroes:catalog},await js('/api/audio/manifest'),await js('/api/models'),await js('/api/core-sdk/manifest'),await js('/api/commander-sdk/manifest'),await js('/api/commander-sdk/1.0.0/assets')];
     for(const h of catalog){
       const b=await get(h.definitionUrl);assert.equal(sha(b),h.definitionSha256,h.id);assert.equal(h.definitionSha256,routes.heroes[h.id].definitionSha256,h.id);
+      assert.equal(typeof h.role,'string',h.id);assert.equal(h.role,JSON.parse(b).role,h.id);
       docs.push(await js(h.detailUrl),await js(h.modelManifestUrl));
     }
     for(const m of release.modules)docs.push(await js(m.manifestUrl));

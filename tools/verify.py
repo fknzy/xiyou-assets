@@ -26,7 +26,8 @@ def check(root=ROOT):
         while path:
             p=js(path);pages.extend(p['heroes']);path='/api/content/manifest?limit=7&cursor='+p['nextCursor'] if p['nextCursor'] else None
         assert len(pages)==len(catalog)
-        assert set(x['id'] for x in pages)==set(x['id'] for x in catalog)
+        assert sorted(pages,key=lambda r:r['id'])==sorted(catalog,key=lambda r:r['id'])
+        assert js('/api/content/heroes')['heroes']==catalog
         release=js('/api/skill-content/manifest')
         raw=get(release['heroRoutesUrl']);assert sha(raw)==release['heroRoutesSha256']
         raw=get(release['assetsUrl']);assert sha(raw)==release['assetsSha256']
@@ -36,6 +37,7 @@ def check(root=ROOT):
         for h in catalog:
             raw=get(h['definitionUrl'])
             assert sha(raw)==h['definitionSha256']==routes['heroes'][h['id']]['definitionSha256'],h['id']
+            assert isinstance(h['role'],str) and h['role']==json.loads(raw)['role'],h['id']
             docs.append(js(h['detailUrl']));docs.append(js(h['modelManifestUrl']))
         for m in release['modules']:
             raw=get(m['manifestUrl']);docs.append(json.loads(raw))

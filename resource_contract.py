@@ -35,12 +35,22 @@ def hero_detail(key,version):
         tracks=[{**t,**ref(p/t['file'],audio_url+'/tracks/'+t['file'],'audio/mpeg')} for t in a['tracks']]
         audio={**audio,'manifest':ref(p/'audio.json',audio_url,'application/json'),'tracks':tracks}
     return {**d,'definition':definition,'definitionUrl':base,'definitionSha256':definition['sha256'],'modelManifestUrl':f'/api/models/{model_id}/{model_version}' if model_version else None,'visualEffects':fx,'audioPack':audio,'audioTracks':tracks}
+@lru_cache(maxsize=4096)
+def _hero_summary(path,size,mtime):
+    data=path.read_bytes()
+    try: role=json.loads(data).get('role')
+    except (ValueError,AttributeError): role=None
+    return digest(data),role if isinstance(role,str) and role else None
+def hero_summary(path):
+    st=path.stat()
+    return _hero_summary(path,st.st_size,st.st_mtime_ns)
 def directory(content,models,params):
     rows=[]
     for e in content.values():
         key=e['id'];version=e['version'];m=models[e['modelId']]
         base=f'/api/content/heroes/{key}/{version}'
-        rows.append({**e,'manifestUrl':base,'definitionUrl':base,'detailUrl':base+'/detail','definitionSha256':file_hash(ROOT/'content-store'/key/version/'hero.json'),'modelVersion':m['version'],'modelManifestUrl':f"/api/models/{m['id']}/{m['version']}"})
+        sha,role=hero_summary(ROOT/'content-store'/key/version/'hero.json')
+        rows.append({**e,'manifestUrl':base,'definitionUrl':base,'detailUrl':base+'/detail','definitionSha256':sha,'modelVersion':m['version'],'modelManifestUrl':f"/api/models/{m['id']}/{m['version']}",**({'role':role} if role else {})})
     if not params:return {'schemaVersion':1,'heroes':rows}
     if any(len(v)!=1 for v in params.values()):raise ValueError('duplicate_query_parameter')
     q=params.get('q',params.get('search',['']))[0].strip().casefold()

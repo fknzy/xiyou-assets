@@ -54,7 +54,7 @@ Curated release `1.0.15`, core SDK `1.0.0`, host protocol `1.4.0`. Existing vers
 ## API
 
 - GET `/api/health`
-- GET `/api/content/manifest`：全量或 `?q=孙悟空&limit=10`，支持 `nextCursor`
+- GET `/api/content/manifest`：全量或 `?q=孙悟空&limit=10`，支持 `nextCursor`；目录条目附带源英雄定义中的 `role`（存在时），客户端可直接按职业分类，无需逐个请求详情。
 - GET `/api/content/heroes/{id}/{version}` 与 `/detail`
 - GET `/api/models/{id}/{version}`、`/sprite.png`、`/download`
 - GET `/api/core-sdk/manifest`
